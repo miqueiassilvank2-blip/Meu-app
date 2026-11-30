@@ -56086,139 +56086,107 @@
 
     invoke-virtual {v2, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
+    new-instance v6, Landroid/widget/TextView;
+
+    move-object v13, v0
+
+    check-cast v13, Landroid/content/Context;
+
+    invoke-direct {v6, v13}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    .line 6842
+    move-object v13, v6
+
+    .local v13, "$this$renderPlaylistPicker_u24lambda_u24727_u24lambda_u24725\\8":Landroid/widget/TextView;
+    const/16 v17, 0x0
+
+    .line 3410
+    .local v17, "$i$a$-apply-MainActivity$renderPlaylistPicker$3$1\\8\\3410\\5":I
     move-object/from16 v18, v1
 
     .end local v1    # "top":Landroid/widget/LinearLayout;
     .local v18, "top":Landroid/widget/LinearLayout;
-    move-object/from16 v20, v5
-
-    .end local v5    # "scroll":Landroid/widget/ScrollView;
-    .local v20, "scroll":Landroid/widget/ScrollView;
-    new-instance v1, Lbr/com/thomas/assistente/SafeImageView;
-
-    move-object v3, v0
-
-    check-cast v3, Landroid/content/Context;
-
-    invoke-direct {v1, v3}, Lbr/com/thomas/assistente/SafeImageView;-><init>(Landroid/content/Context;)V
-
-    sget-object v3, Landroid/widget/ImageView$ScaleType;->CENTER_CROP:Landroid/widget/ImageView$ScaleType;
-
-    invoke-virtual {v1, v3}, Lbr/com/thomas/assistente/SafeImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
-
-    move-object v3, v1
-
-    check-cast v3, Landroid/view/View;
-
-    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/16 v6, 0x38
-
-    invoke-direct {v0, v6}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
-
-    move-result v6
-
-    invoke-direct {v0, v6}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
-
-    move-result v6
-
-    invoke-direct {v5, v6, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    check-cast v5, Landroid/view/ViewGroup$LayoutParams;
-
-    invoke-virtual {v2, v3, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    invoke-direct {v0, v14, v1}, Lbr/com/thomas/assistente/MainActivity;->loadCover(Lbr/com/thomas/assistente/Track;Landroid/widget/ImageView;)V
-
-    new-instance v6, Landroid/widget/LinearLayout;
-
-    move-object v3, v0
-
-    check-cast v3, Landroid/content/Context;
-
-    invoke-direct {v6, v3}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-
-    const/4 v3, 0x1
-
-    invoke-virtual {v6, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
-
-    move-object v3, v6
-
-    check-cast v3, Landroid/view/View;
-
-    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/4 v13, 0x0
-
-    const/high16 v15, 0x3f800000    # 1.0f
-
-    const/4 v8, -0x1
-
-    invoke-direct {v5, v8, v13, v15}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
-
-    check-cast v5, Landroid/view/ViewGroup$LayoutParams;
-
-    invoke-virtual {v2, v3, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    new-instance v13, Landroid/widget/TextView;
-
-    move-object v3, v0
-
-    check-cast v3, Landroid/content/Context;
-
-    invoke-direct {v13, v3}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-
     invoke-direct {v0, v14}, Lbr/com/thomas/assistente/MainActivity;->displayTitle(Lbr/com/thomas/assistente/Track;)Ljava/lang/String;
 
-    move-result-object v3
+    move-result-object v1
 
-    invoke-virtual {v13, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    sget-object v3, Lbr/com/thomas/assistente/AppTheme;->INSTANCE:Lbr/com/thomas/assistente/AppTheme;
-
-    move-object v5, v0
-
-    check-cast v5, Landroid/content/Context;
-
-    invoke-virtual {v3, v5}, Lbr/com/thomas/assistente/AppTheme;->textPrimary(Landroid/content/Context;)I
-
-    move-result v3
-
-    invoke-virtual {v13, v3}, Landroid/widget/TextView;->setTextColor(I)V
-
-    invoke-virtual {v6, v13}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    new-instance v5, Landroid/widget/TextView;
-
-    move-object v3, v0
-
-    check-cast v3, Landroid/content/Context;
-
-    invoke-direct {v5, v3}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    move-object/from16 v19, v3
 
     invoke-virtual {v14}, Lbr/com/thomas/assistente/Track;->getArtist()Ljava/lang/String;
 
     move-result-object v3
 
-    invoke-virtual {v5, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    move-object/from16 v20, v5
 
-    sget-object v3, Lbr/com/thomas/assistente/AppTheme;->INSTANCE:Lbr/com/thomas/assistente/AppTheme;
+    .end local v5    # "scroll":Landroid/widget/ScrollView;
+    .local v20, "scroll":Landroid/widget/ScrollView;
+    new-instance v5, Ljava/lang/StringBuilder;
 
-    move-object v8, v0
+    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
 
-    check-cast v8, Landroid/content/Context;
+    invoke-virtual {v5, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v3, v8}, Lbr/com/thomas/assistente/AppTheme;->textSecondary(Landroid/content/Context;)I
+    move-result-object v1
+
+    const-string v5, " \u00b7 "
+
+    invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/lang/CharSequence;
+
+    invoke-virtual {v13, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    sget-object v1, Lbr/com/thomas/assistente/AppTheme;->INSTANCE:Lbr/com/thomas/assistente/AppTheme;
+
+    move-object v3, v0
+
+    check-cast v3, Landroid/content/Context;
+
+    invoke-virtual {v1, v3}, Lbr/com/thomas/assistente/AppTheme;->textPrimary(Landroid/content/Context;)I
+
+    move-result v1
+
+    invoke-virtual {v13, v1}, Landroid/widget/TextView;->setTextColor(I)V
+
+    const/16 v1, 0x8
+
+    invoke-direct {v0, v1}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
+
+    move-result v1
+
+    const/16 v3, 0xc
+
+    invoke-direct {v0, v3}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
+
+    move-result v5
+
+    invoke-direct {v0, v3}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
 
     move-result v3
 
-    invoke-virtual {v5, v3}, Landroid/widget/TextView;->setTextColor(I)V
+    move-object/from16 v21, v6
 
-    const/high16 v3, 0x3f400000    # 0.75f
+    const/4 v6, 0x0
 
-    invoke-virtual {v5, v3}, Landroid/widget/TextView;->setAlpha(F)V
+    invoke-virtual {v13, v1, v5, v6, v3}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    invoke-virtual {v6, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    .end local v13    # "$this$renderPlaylistPicker_u24lambda_u24727_u24lambda_u24725\\8":Landroid/widget/TextView;
+    .end local v17    # "$i$a$-apply-MainActivity$renderPlaylistPicker$3$1\\8\\3410\\5":I
+    move-object/from16 v1, v21
+
+    check-cast v1, Landroid/view/View;
+
+    invoke-virtual {v2, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     new-instance v1, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda114;
 
@@ -56237,7 +56205,7 @@
     .end local v12    # "cb\\5":Landroid/widget/CheckBox;
     .end local v14    # "t\\5":Lbr/com/thomas/assistente/Track;
     .end local v15    # "$i$a$-forEach-MainActivity$renderPlaylistPicker$3\\5\\7011\\0":I
-    const/4 v13, 0x0
+    move v13, v6
 
     move-object/from16 v1, v18
 
