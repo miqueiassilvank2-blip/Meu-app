@@ -59049,14 +59049,6 @@
 
     .line 6895
     .local v13, "$i$f$filterTo\\3\\6894":I
-    const-string v16, "library"
-    const/4 v17, 0x0
-    invoke-virtual {v1, v16, v17}, Lbr/com/thomas/assistente/MainActivity;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
-    move-result-object v16
-    const-string v17, "hiddenTracks"
-    const/16 v18, 0x0
-    invoke-interface {v16, v17, v18}, Landroid/content/SharedPreferences;->getStringSet(Ljava/lang/String;Ljava/util/Set;)Ljava/util/Set;
-    move-result-object v16
     invoke-interface {v12}, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;
 
     move-result-object v14
@@ -59150,19 +59142,6 @@
     .end local v17    # "$i$a$-filter-MainActivity$renderTracks$4\\4\\6895\\0":I
     .end local v18    # "it\\4":Lbr/com/thomas/assistente/Track;
     :goto_7
-    if-eqz v3, :cond_hidden_check_done
-    if-eqz v16, :cond_hidden_check_done
-    invoke-virtual/range {v18 .. v18}, Lbr/com/thomas/assistente/Track;->getId()J
-    move-result-wide v17
-    invoke-static/range {v17 .. v18}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
-    move-result-object v17
-    invoke-virtual/range {v17 .. v17}, Ljava/lang/Long;->toString()Ljava/lang/String;
-    move-result-object v17
-    invoke-interface {v16, v17}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
-    move-result v17
-    if-eqz v17, :cond_hidden_check_done
-    const/4 v3, 0x0
-    :cond_hidden_check_done
     if-eqz v3, :cond_20
 
     invoke-interface {v11, v15}, Ljava/util/Collection;->add(Ljava/lang/Object;)Z
