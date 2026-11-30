@@ -59029,25 +59029,6 @@
 
     .line 2188
     .local v17, "$i$a$-filter-MainActivity$renderTracks$4\\4\\6895\\0":I
-    const-string v6, "library"
-    const/4 v7, 0x0
-    invoke-virtual {v1, v6, v7}, Lbr/com/thomas/assistente/MainActivity;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
-    move-result-object v6
-    const-string v7, "hiddenTracks"
-    new-instance v8, Ljava/util/HashSet;
-    invoke-direct {v8}, Ljava/util/HashSet;-><init>()V
-    invoke-interface {v6, v7, v8}, Landroid/content/SharedPreferences;->getStringSet(Ljava/lang/String;Ljava/util/Set;)Ljava/util/Set;
-    move-result-object v6
-    invoke-virtual {v3}, Lbr/com/thomas/assistente/Track;->getId()J
-    move-result-wide v7
-    invoke-static {v7, v8}, Ljava/lang/String;->valueOf(J)Ljava/lang/String;
-    move-result-object v7
-    invoke-interface {v6, v7}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
-    move-result v6
-    if-eqz v6, :not_hidden_track
-    const/4 v3, 0x0
-    goto :goto_7
-    :not_hidden_track
     iget-object v6, v1, Lbr/com/thomas/assistente/MainActivity;->filter:Ljava/lang/String;
 
     check-cast v6, Ljava/lang/CharSequence;
