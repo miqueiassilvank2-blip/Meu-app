@@ -1,0 +1,24 @@
+name: Build APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Baixar apktool
+        run: wget -q https://github.com/iBotPeaches/Apktool/releases/download/v2.9.3/apktool_2.9.3.jar -O apktool.jar
+      - name: Compilar
+        run: java -jar apktool.jar b smali -o app.apk
+      - name: Assinar
+        run: |
+          keytool -genkey -v -keystore k.jks -alias key -keyalg RSA -keysize 2048 -validity 10000 -storepass 123456 -keypass 123456 -dname "CN=App"
+          BT=$(ls $ANDROID_HOME/build-tools | sort -V | tail -1)
+          $ANDROID_HOME/build-tools/$BT/apksigner sign --ks k.jks --ks-pass pass:123456 --out app-signed.apk app.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-signed
+          path: app-signed.apk
