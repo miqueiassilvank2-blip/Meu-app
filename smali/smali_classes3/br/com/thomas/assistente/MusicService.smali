@@ -4117,6 +4117,10 @@
 
     .line 49
     .local v0, "player":Landroidx/media3/exoplayer/ExoPlayer;
+    const/4 v1, 0x1
+
+    invoke-interface {v0, v1}, Landroidx/media3/exoplayer/ExoPlayer;->setHandleAudioBecomingNoisy(Z)V
+
     const/4 v1, 0x2
 
     invoke-interface {v0, v1}, Landroidx/media3/exoplayer/ExoPlayer;->setRepeatMode(I)V
