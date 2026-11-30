@@ -56086,6 +56086,70 @@
 
     invoke-virtual {v2, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
+    move-object/from16 v18, v1
+
+    move-object/from16 v19, v3
+
+    move-object/from16 v20, v5
+
+    new-instance v1, Lbr/com/thomas/assistente/SafeImageView;
+
+    move-object v3, v0
+
+    check-cast v3, Landroid/content/Context;
+
+    invoke-direct {v1, v3}, Lbr/com/thomas/assistente/SafeImageView;-><init>(Landroid/content/Context;)V
+
+    sget-object v3, Landroid/widget/ImageView$ScaleType;->CENTER_CROP:Landroid/widget/ImageView$ScaleType;
+
+    invoke-virtual {v1, v3}, Lbr/com/thomas/assistente/SafeImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
+
+    const v3, -0xe4e4e3
+
+    const/16 v6, 0xc
+
+    invoke-direct {v0, v3, v6}, Lbr/com/thomas/assistente/MainActivity;->roundBg(II)Landroid/graphics/drawable/GradientDrawable;
+
+    move-result-object v3
+
+    check-cast v3, Landroid/graphics/drawable/Drawable;
+
+    invoke-virtual {v1, v3}, Lbr/com/thomas/assistente/SafeImageView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    const/4 v3, 0x1
+
+    invoke-virtual {v1, v3}, Lbr/com/thomas/assistente/SafeImageView;->setClipToOutline(Z)V
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v1, v3}, Lbr/com/thomas/assistente/SafeImageView;->setClickable(Z)V
+
+    invoke-virtual {v1, v3}, Lbr/com/thomas/assistente/SafeImageView;->setFocusable(Z)V
+
+    move-object v3, v1
+
+    check-cast v3, Landroid/view/View;
+
+    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/16 v6, 0x38
+
+    invoke-direct {v0, v6}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
+
+    move-result v6
+
+    invoke-direct {v5, v6, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    check-cast v5, Landroid/view/ViewGroup$LayoutParams;
+
+    invoke-virtual {v2, v3, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    move-object v3, v1
+
+    check-cast v3, Landroid/widget/ImageView;
+
+    invoke-direct {v0, v14, v3}, Lbr/com/thomas/assistente/MainActivity;->loadCover(Lbr/com/thomas/assistente/Track;Landroid/widget/ImageView;)V
+
     new-instance v6, Landroid/widget/TextView;
 
     move-object v13, v0
@@ -56102,21 +56166,15 @@
 
     .line 3410
     .local v17, "$i$a$-apply-MainActivity$renderPlaylistPicker$3$1\\8\\3410\\5":I
-    move-object/from16 v18, v1
-
     .end local v1    # "top":Landroid/widget/LinearLayout;
     .local v18, "top":Landroid/widget/LinearLayout;
     invoke-direct {v0, v14}, Lbr/com/thomas/assistente/MainActivity;->displayTitle(Lbr/com/thomas/assistente/Track;)Ljava/lang/String;
 
     move-result-object v1
 
-    move-object/from16 v19, v3
-
     invoke-virtual {v14}, Lbr/com/thomas/assistente/Track;->getArtist()Ljava/lang/String;
 
     move-result-object v3
-
-    move-object/from16 v20, v5
 
     .end local v5    # "scroll":Landroid/widget/ScrollView;
     .local v20, "scroll":Landroid/widget/ScrollView;
