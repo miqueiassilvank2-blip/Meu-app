@@ -9738,28 +9738,6 @@
 
     invoke-virtual {v5, v3, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    new-instance v8, Landroid/widget/TextView;
-    move-object v9, v0
-    check-cast v9, Landroid/content/Context;
-    invoke-direct {v8, v9}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-    const-string v9, "Ocultar"
-    invoke-virtual {v8, v9}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-    new-instance v9, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda999;
-    invoke-direct {v9, v0}, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda999;-><init>(Lbr/com/thomas/assistente/MainActivity;)V
-    invoke-virtual {v8, v9}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-    const/16 v9, 0x11
-    invoke-virtual {v8, v9}, Landroid/widget/TextView;->setGravity(I)V
-    move-object v3, v8
-    check-cast v3, Landroid/view/View;
-    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
-    const/4 v6, -0x2
-    const/16 v7, 0x34
-    invoke-direct {v0, v7}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
-    move-result v7
-    invoke-direct {v4, v6, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-    check-cast v4, Landroid/view/ViewGroup$LayoutParams;
-    invoke-virtual {v5, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
     .line 629
     nop
 
@@ -116064,57 +116042,6 @@
     sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
 
     return-object v0
-.end method
-
-.method public final hideSelectedTracks()V
-    .locals 9
-    const-string v0, "library"
-    const/4 v1, 0x0
-    invoke-virtual {p0, v0, v1}, Lbr/com/thomas/assistente/MainActivity;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
-    move-result-object v0
-    const-string v1, "hiddenTracks"
-    new-instance v2, Ljava/util/HashSet;
-    invoke-direct {v2}, Ljava/util/HashSet;-><init>()V
-    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getStringSet(Ljava/lang/String;Ljava/util/Set;)Ljava/util/Set;
-    move-result-object v2
-    new-instance v3, Ljava/util/HashSet;
-    invoke-direct {v3, v2}, Ljava/util/HashSet;-><init>(Ljava/util/Collection;)V
-    iget-object v4, p0, Lbr/com/thomas/assistente/MainActivity;->tracks:Ljava/util/List;
-    invoke-interface {v4}, Ljava/util/List;->iterator()Ljava/util/Iterator;
-    move-result-object v4
-    :hide_loop
-    invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
-    move-result v5
-    if-eqz v5, :hide_done
-    invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-    move-result-object v5
-    check-cast v5, Lbr/com/thomas/assistente/Track;
-    iget-object v6, p0, Lbr/com/thomas/assistente/MainActivity;->selectedTrackIds:Ljava/util/LinkedHashSet;
-    invoke-virtual {v5}, Lbr/com/thomas/assistente/Track;->getId()J
-    move-result-wide v7
-    invoke-static {v7, v8}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
-    move-result-object v7
-    invoke-virtual {v6, v7}, Ljava/util/LinkedHashSet;->contains(Ljava/lang/Object;)Z
-    move-result v6
-    if-eqz v6, :hide_loop
-    invoke-virtual {v5}, Lbr/com/thomas/assistente/Track;->getId()J
-    move-result-wide v5
-    invoke-static {v5, v6}, Ljava/lang/String;->valueOf(J)Ljava/lang/String;
-    move-result-object v5
-    invoke-interface {v3, v5}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
-    goto :hide_loop
-    :hide_done
-    invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
-    move-result-object v0
-    invoke-interface {v0, v1, v3}, Landroid/content/SharedPreferences$Editor;->putStringSet(Ljava/lang/String;Ljava/util/Set;)Landroid/content/SharedPreferences$Editor;
-    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
-    iget-object v0, p0, Lbr/com/thomas/assistente/MainActivity;->selectedTrackIds:Ljava/util/LinkedHashSet;
-    invoke-virtual {v0}, Ljava/util/LinkedHashSet;->clear()V
-    const/4 v0, 0x0
-    iput-boolean v0, p0, Lbr/com/thomas/assistente/MainActivity;->trackSelectionMode:Z
-    iput-object v0, p0, Lbr/com/thomas/assistente/MainActivity;->cachedTrackListKey:Lbr/com/thomas/assistente/MainActivity$TrackListCacheKey;
-    invoke-direct {p0}, Lbr/com/thomas/assistente/MainActivity;->renderTracks()V
-    return-void
 .end method
 
 .method private final updateSelectionBar(Ljava/util/List;)V
