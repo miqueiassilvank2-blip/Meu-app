@@ -31096,8 +31096,7 @@
 
     .line 3364
     .local v5, "$i$a$-runCatching-MainActivity$loadPlaylistAndPlay$1$1$1$1$1\\2\\3363\\1":I
-    invoke-direct {v0}, Lbr/com/thomas/assistente/MainActivity;->getVisibleLibraryTracks()Ljava/util/List;
-    move-result-object v6
+    iget-object v6, v0, Lbr/com/thomas/assistente/MainActivity;->tracks:Ljava/util/List;
 
     check-cast v6, Ljava/lang/Iterable;
 
@@ -38208,11 +38207,6 @@
     .param p1, "track"    # Lbr/com/thomas/assistente/Track;
 
     .line 5407
-    invoke-direct {p0, p1}, Lbr/com/thomas/assistente/MainActivity;->isTrackHidden(Lbr/com/thomas/assistente/Track;)Z
-    move-result v0
-    if-eqz v0, :play_track_visible
-    return-void
-    :play_track_visible
     iget-object v0, p0, Lbr/com/thomas/assistente/MainActivity;->trackAdapter:Lbr/com/thomas/assistente/MainActivity$TrackAdapter;
 
     if-nez v0, :cond_0
@@ -48811,8 +48805,7 @@
     move-result v1
 
     .local v1, "albumsMode":Z
-    invoke-direct {p0}, Lbr/com/thomas/assistente/MainActivity;->getVisibleLibraryTracks()Ljava/util/List;
-    move-result-object v0
+    iget-object v0, p0, Lbr/com/thomas/assistente/MainActivity;->tracks:Ljava/util/List;
 
     check-cast v0, Ljava/lang/Iterable;
 
@@ -56078,8 +56071,7 @@
     invoke-virtual {v8, v9, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 3410
-    invoke-direct {v0}, Lbr/com/thomas/assistente/MainActivity;->getVisibleLibraryTracks()Ljava/util/List;
-    move-result-object v8
+    iget-object v8, v0, Lbr/com/thomas/assistente/MainActivity;->tracks:Ljava/util/List;
 
     check-cast v8, Ljava/lang/Iterable;
 
@@ -59551,8 +59543,7 @@
 
     .end local v1    # "ids":Ljava/util/List;
     .local v16, "ids":Ljava/util/List;
-    invoke-direct {v0}, Lbr/com/thomas/assistente/MainActivity;->getVisibleLibraryTracks()Ljava/util/List;
-    move-result-object v1
+    iget-object v1, v0, Lbr/com/thomas/assistente/MainActivity;->tracks:Ljava/util/List;
 
     check-cast v1, Ljava/lang/Iterable;
 
@@ -74188,50 +74179,6 @@
     return-void
 .end method
 
-.method private final isTrackHidden(Lbr/com/thomas/assistente/Track;)Z
-    .locals 3
-    const-string v0, "library"
-    const/4 v1, 0x0
-    invoke-virtual {p0, v0, v1}, Lbr/com/thomas/assistente/MainActivity;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
-    move-result-object v0
-    const-string v1, "hiddenTracks"
-    new-instance v2, Ljava/util/HashSet;
-    invoke-direct {v2}, Ljava/util/HashSet;-><init>()V
-    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getStringSet(Ljava/lang/String;Ljava/util/Set;)Ljava/util/Set;
-    move-result-object v0
-    invoke-virtual {p1}, Lbr/com/thomas/assistente/Track;->getId()J
-    move-result-wide v1
-    invoke-static {v1, v2}, Ljava/lang/String;->valueOf(J)Ljava/lang/String;
-    move-result-object v1
-    invoke-interface {v0, v1}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
-    move-result v0
-    return v0
-.end method
-
-.method private final getVisibleLibraryTracks()Ljava/util/List;
-    .locals 4
-    new-instance v0, Ljava/util/ArrayList;
-    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
-    iget-object v1, p0, Lbr/com/thomas/assistente/MainActivity;->tracks:Ljava/util/List;
-    invoke-interface {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
-    move-result-object v1
-    :visible_lib_loop
-    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
-    move-result v2
-    if-eqz v2, :visible_lib_done
-    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-    move-result-object v2
-    check-cast v2, Lbr/com/thomas/assistente/Track;
-    invoke-direct {p0, v2}, Lbr/com/thomas/assistente/MainActivity;->isTrackHidden(Lbr/com/thomas/assistente/Track;)Z
-    move-result v3
-    if-nez v3, :visible_lib_loop
-    invoke-virtual {v0, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-    goto :visible_lib_loop
-    :visible_lib_done
-    check-cast v0, Ljava/util/List;
-    return-object v0
-.end method
-
 .method private final getHiddenTracks()Ljava/util/List;
     .locals 8
     const-string v0, "library"
@@ -74304,8 +74251,6 @@
     invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
     const/4 v0, 0x0
     iput-object v0, p0, Lbr/com/thomas/assistente/MainActivity;->cachedTrackListKey:Lbr/com/thomas/assistente/MainActivity$TrackListCacheKey;
-    iget-object v1, p0, Lbr/com/thomas/assistente/MainActivity;->collectionCache:Ljava/util/Map;
-    invoke-interface {v1}, Ljava/util/Map;->clear()V
     invoke-direct {p0}, Lbr/com/thomas/assistente/MainActivity;->renderTracks()V
     invoke-direct {p0}, Lbr/com/thomas/assistente/MainActivity;->buildHiddenTracksScreen()V
     return-void
@@ -116876,8 +116821,6 @@
     const/4 v0, 0x0
     iput-boolean v0, p0, Lbr/com/thomas/assistente/MainActivity;->trackSelectionMode:Z
     iput-object v0, p0, Lbr/com/thomas/assistente/MainActivity;->cachedTrackListKey:Lbr/com/thomas/assistente/MainActivity$TrackListCacheKey;
-    iget-object v1, p0, Lbr/com/thomas/assistente/MainActivity;->collectionCache:Ljava/util/Map;
-    invoke-interface {v1}, Ljava/util/Map;->clear()V
     invoke-direct {p0}, Lbr/com/thomas/assistente/MainActivity;->renderTracks()V
     return-void
 .end method
