@@ -9908,6 +9908,10 @@
 
     iput-object v4, v0, Lbr/com/thomas/assistente/MainActivity;->collectionAdapter:Lbr/com/thomas/assistente/MainActivity$CollectionAdapter;
 
+    const/4 v6, 0x0
+
+    iput-object v6, v0, Lbr/com/thomas/assistente/MainActivity;->submittedTrackListKey:Lbr/com/thomas/assistente/MainActivity$TrackListCacheKey;
+
     iget-object v4, v0, Lbr/com/thomas/assistente/MainActivity;->musicRecycler:Landroidx/recyclerview/widget/RecyclerView;
 
     if-nez v4, :cond_4
