@@ -38518,6 +38518,68 @@
     .end local p2    # "track":Lbr/com/thomas/assistente/Track;
     .restart local v6    # "visibleTracks":Ljava/util/List;
     .restart local v8    # "track":Lbr/com/thomas/assistente/Track;
+    invoke-interface {v0}, Landroidx/media3/common/Player;->getCurrentMediaItem()Landroidx/media3/common/MediaItem;
+
+    move-result-object v1
+
+    if-eqz v1, :play_same_different
+
+    iget-object v2, v1, Landroidx/media3/common/MediaItem;->mediaId:Ljava/lang/String;
+
+    invoke-virtual {v8}, Lbr/com/thomas/assistente/Track;->getId()J
+
+    move-result-wide v3
+
+    invoke-static {v3, v4}, Ljava/lang/String;->valueOf(J)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-static {v2, v3}, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-nez v2, :play_same_track
+
+    iget-object v2, v1, Landroidx/media3/common/MediaItem;->localConfiguration:Landroidx/media3/common/MediaItem$LocalConfiguration;
+
+    if-eqz v2, :play_no_current_uri
+
+    iget-object v2, v2, Landroidx/media3/common/MediaItem$LocalConfiguration;->uri:Landroid/net/Uri;
+
+    if-eqz v2, :play_no_current_uri
+
+    invoke-virtual {v2}, Landroid/net/Uri;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    goto :play_compare_uri
+
+    :play_no_current_uri
+    const/4 v2, 0x0
+
+    :play_compare_uri
+    invoke-virtual {v8}, Lbr/com/thomas/assistente/Track;->getUri()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-static {v2, v3}, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :play_same_different
+
+    :play_same_track
+    invoke-interface {v0}, Landroidx/media3/common/Player;->isPlaying()Z
+
+    move-result v1
+
+    if-nez v1, :goto_3
+
+    invoke-interface {v0}, Landroidx/media3/common/Player;->play()V
+
+    goto :goto_3
+
+    :play_same_different
     invoke-direct {p0, v6, v7, v8}, Lbr/com/thomas/assistente/MainActivity;->replacePlaybackQueue(Ljava/util/List;ILbr/com/thomas/assistente/Track;)V
 
     .line 5431
@@ -97712,102 +97774,6 @@
     .end local v3    # "retry":Landroid/widget/TextView;
     .end local v9    # "text":Ljava/lang/String;
     :goto_4
-    new-instance v0, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda345;
-
-    invoke-direct {v0, v1, v4, v10, v11}, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda345;-><init>(Lbr/com/thomas/assistente/MainActivity;Lbr/com/thomas/assistente/Track;Ljava/lang/String;Ljava/lang/String;)V
-
-    const-string v3, "Escolher outra letra"
-
-    invoke-direct {v1, v3, v0}, Lbr/com/thomas/assistente/MainActivity;->themedAction(Ljava/lang/String;Lkotlin/jvm/functions/Function0;)Landroid/widget/TextView;
-
-    move-result-object v0
-
-    check-cast v0, Landroid/view/View;
-
-    invoke-virtual {v2, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 6015
-    new-instance v0, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda346;
-
-    invoke-direct {v0, v1, v4}, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda346;-><init>(Lbr/com/thomas/assistente/MainActivity;Lbr/com/thomas/assistente/Track;)V
-
-    const-string v3, "Buscar manualmente"
-
-    invoke-direct {v1, v3, v0}, Lbr/com/thomas/assistente/MainActivity;->themedAction(Ljava/lang/String;Lkotlin/jvm/functions/Function0;)Landroid/widget/TextView;
-
-    move-result-object v0
-
-    check-cast v0, Landroid/view/View;
-
-    invoke-virtual {v2, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 6018
-    new-instance v0, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda347;
-
-    move-object/from16 v9, p2
-
-    invoke-direct {v0, v1, v4, v9}, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda347;-><init>(Lbr/com/thomas/assistente/MainActivity;Lbr/com/thomas/assistente/Track;Lbr/com/thomas/assistente/RemoteLyrics;)V
-
-    const-string v3, "Colar letra"
-
-    invoke-direct {v1, v3, v0}, Lbr/com/thomas/assistente/MainActivity;->themedAction(Ljava/lang/String;Lkotlin/jvm/functions/Function0;)Landroid/widget/TextView;
-
-    move-result-object v0
-
-    check-cast v0, Landroid/view/View;
-
-    invoke-virtual {v2, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 6021
-    new-instance v0, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda348;
-
-    invoke-direct {v0, v1, v4}, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda348;-><init>(Lbr/com/thomas/assistente/MainActivity;Lbr/com/thomas/assistente/Track;)V
-
-    const-string v3, "Importar arquivo"
-
-    invoke-direct {v1, v3, v0}, Lbr/com/thomas/assistente/MainActivity;->themedAction(Ljava/lang/String;Lkotlin/jvm/functions/Function0;)Landroid/widget/TextView;
-
-    move-result-object v0
-
-    check-cast v0, Landroid/view/View;
-
-    invoke-virtual {v2, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 6024
-    if-eqz v9, :cond_a
-
-    .line 6025
-    new-instance v0, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda349;
-
-    invoke-direct {v0, v1, v4, v9}, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda349;-><init>(Lbr/com/thomas/assistente/MainActivity;Lbr/com/thomas/assistente/Track;Lbr/com/thomas/assistente/RemoteLyrics;)V
-
-    const-string v3, "Editar letra"
-
-    invoke-direct {v1, v3, v0}, Lbr/com/thomas/assistente/MainActivity;->themedAction(Ljava/lang/String;Lkotlin/jvm/functions/Function0;)Landroid/widget/TextView;
-
-    move-result-object v0
-
-    check-cast v0, Landroid/view/View;
-
-    invoke-virtual {v2, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 6029
-    :cond_a
-    new-instance v0, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda339;
-
-    invoke-direct {v0, v1, v4, v10, v11}, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda339;-><init>(Lbr/com/thomas/assistente/MainActivity;Lbr/com/thomas/assistente/Track;Ljava/lang/String;Ljava/lang/String;)V
-
-    const-string v3, "Apagar letra salva"
-
-    invoke-direct {v1, v3, v0}, Lbr/com/thomas/assistente/MainActivity;->themedAction(Ljava/lang/String;Lkotlin/jvm/functions/Function0;)Landroid/widget/TextView;
-
-    move-result-object v0
-
-    check-cast v0, Landroid/view/View;
-
-    invoke-virtual {v2, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 6034
     move-object v0, v2
 
     check-cast v0, Landroid/view/View;
