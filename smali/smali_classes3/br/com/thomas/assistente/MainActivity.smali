@@ -11524,7 +11524,7 @@
     iput v0, p0, Lkotlin/jvm/internal/Ref$IntRef;->element:I
 
     .line 565
-    invoke-direct {p1}, Lbr/com/thomas/assistente/MainActivity;->showCoverVerification()V
+    invoke-direct {p1}, Lbr/com/thomas/assistente/MainActivity;->buildHiddenTracksScreen()V
 
     goto :goto_0
 
@@ -73567,6 +73567,695 @@
     return-void
 .end method
 
+.method private final buildHiddenTracksScreen()V
+    .locals 22
+
+    .line 3408
+    move-object/from16 v0, p0
+
+    iget-object v1, v0, Lbr/com/thomas/assistente/MainActivity;->musicRecycler:Landroidx/recyclerview/widget/RecyclerView;
+    if-eqz v1, :hidden_no_recycler
+    const/16 v2, 0x8
+    invoke-virtual {v1, v2}, Landroidx/recyclerview/widget/RecyclerView;->setVisibility(I)V
+    :hidden_no_recycler
+    iget-object v1, v0, Lbr/com/thomas/assistente/MainActivity;->listArea:Landroid/widget/LinearLayout;
+    if-eqz v1, :hidden_no_area
+    const/4 v2, 0x0
+    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setVisibility(I)V
+    :hidden_no_area
+    iget-object v1, v0, Lbr/com/thomas/assistente/MainActivity;->listArea:Landroid/widget/LinearLayout;
+
+    const-string v3, "listArea"
+
+    if-nez v1, :cond_0
+
+    invoke-static {v3}, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V
+
+    const/4 v1, 0x0
+
+    :cond_0
+    invoke-virtual {v1}, Landroid/widget/LinearLayout;->removeAllViews()V
+
+    new-instance v1, Landroid/widget/LinearLayout;
+
+    move-object v4, v0
+
+    check-cast v4, Landroid/content/Context;
+
+    invoke-direct {v1, v4}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    move-object v4, v1
+
+    .line 6842
+    .local v4, "$this$buildHiddenTracksScreen_u24lambda_u24718\\1":Landroid/widget/LinearLayout;
+    const/4 v5, 0x0
+
+    .line 3408
+    .local v5, "$i$a$-apply-MainActivity$buildHiddenTracksScreen$top$1\\1\\3408\\0":I
+    const/16 v6, 0x10
+
+    invoke-virtual {v4, v6}, Landroid/widget/LinearLayout;->setGravity(I)V
+
+    .end local v4    # "$this$buildHiddenTracksScreen_u24lambda_u24718\\1":Landroid/widget/LinearLayout;
+    .end local v5    # "$i$a$-apply-MainActivity$buildHiddenTracksScreen$top$1\\1\\3408\\0":I
+    .local v1, "top":Landroid/widget/LinearLayout;
+    new-instance v4, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda0;
+
+    invoke-direct {v4, v0}, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda0;-><init>(Lbr/com/thomas/assistente/MainActivity;)V
+
+    const-string v5, "\u2039"
+
+    const-string v7, "Voltar"
+
+    invoke-direct {v0, v5, v7, v4}, Lbr/com/thomas/assistente/MainActivity;->textIcon(Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;)Landroid/widget/TextView;
+
+    move-result-object v4
+
+    check-cast v4, Landroid/view/View;
+
+    invoke-virtual {v1, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    new-instance v4, Landroid/widget/TextView;
+
+    move-object v5, v0
+
+    check-cast v5, Landroid/content/Context;
+
+    invoke-direct {v4, v5}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    .line 6842
+    move-object v5, v4
+
+    .local v5, "$this$buildHiddenTracksScreen_u24lambda_u24720\\2":Landroid/widget/TextView;
+    const/4 v7, 0x0
+
+    .line 3408
+    .local v7, "$i$a$-apply-MainActivity$buildHiddenTracksScreen$2\\2\\3408\\0":I
+    const-string v8, "M\u00fasicas ocultas"
+
+    check-cast v8, Ljava/lang/CharSequence;
+
+    invoke-virtual {v5, v8}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    const/high16 v8, 0x41a00000    # 20.0f
+
+    invoke-virtual {v5, v8}, Landroid/widget/TextView;->setTextSize(F)V
+
+    sget-object v8, Lbr/com/thomas/assistente/AppTheme;->INSTANCE:Lbr/com/thomas/assistente/AppTheme;
+
+    move-object v9, v0
+
+    check-cast v9, Landroid/content/Context;
+
+    invoke-virtual {v8, v9}, Lbr/com/thomas/assistente/AppTheme;->textPrimary(Landroid/content/Context;)I
+
+    move-result v8
+
+    invoke-virtual {v5, v8}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .end local v5    # "$this$buildHiddenTracksScreen_u24lambda_u24720\\2":Landroid/widget/TextView;
+    .end local v7    # "$i$a$-apply-MainActivity$buildHiddenTracksScreen$2\\2\\3408\\0":I
+    check-cast v4, Landroid/view/View;
+
+    invoke-virtual {v1, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    iget-object v4, v0, Lbr/com/thomas/assistente/MainActivity;->listArea:Landroid/widget/LinearLayout;
+
+    if-nez v4, :cond_1
+
+    invoke-static {v3}, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V
+
+    const/4 v4, 0x0
+
+    :cond_1
+    move-object v5, v1
+
+    check-cast v5, Landroid/view/View;
+
+    invoke-virtual {v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 3409
+    new-instance v4, Ljava/util/LinkedHashSet;
+
+    invoke-direct {v4}, Ljava/util/LinkedHashSet;-><init>()V
+
+    .local v4, "picked":Ljava/util/LinkedHashSet;
+    new-instance v5, Landroid/widget/ScrollView;
+
+    move-object v7, v0
+
+    check-cast v7, Landroid/content/Context;
+
+    invoke-direct {v5, v7}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
+
+    .local v5, "scroll":Landroid/widget/ScrollView;
+    new-instance v7, Landroid/widget/LinearLayout;
+
+    move-object v8, v0
+
+    check-cast v8, Landroid/content/Context;
+
+    invoke-direct {v7, v8}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    move-object v8, v7
+
+    .line 6842
+    .local v8, "$this$buildHiddenTracksScreen_u24lambda_u24721\\3":Landroid/widget/LinearLayout;
+    const/4 v9, 0x0
+
+    .line 3409
+    .local v9, "$i$a$-apply-MainActivity$buildHiddenTracksScreen$col$1\\3\\3409\\0":I
+    const/4 v10, 0x1
+
+    invoke-virtual {v8, v10}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    .end local v8    # "$this$buildHiddenTracksScreen_u24lambda_u24721\\3":Landroid/widget/LinearLayout;
+    .end local v9    # "$i$a$-apply-MainActivity$buildHiddenTracksScreen$col$1\\3\\3409\\0":I
+    .local v7, "col":Landroid/widget/LinearLayout;
+    move-object v8, v7
+
+    check-cast v8, Landroid/view/View;
+
+    invoke-virtual {v5, v8}, Landroid/widget/ScrollView;->addView(Landroid/view/View;)V
+
+    iget-object v8, v0, Lbr/com/thomas/assistente/MainActivity;->listArea:Landroid/widget/LinearLayout;
+
+    if-nez v8, :cond_2
+
+    invoke-static {v3}, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V
+
+    const/4 v8, 0x0
+
+    :cond_2
+    move-object v9, v5
+
+    check-cast v9, Landroid/view/View;
+
+    new-instance v10, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/high16 v11, 0x3f800000    # 1.0f
+
+    const/4 v12, -0x1
+
+    const/4 v13, 0x0
+
+    invoke-direct {v10, v12, v13, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    check-cast v10, Landroid/view/ViewGroup$LayoutParams;
+
+    invoke-virtual {v8, v9, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 3410
+    invoke-direct {v0}, Lbr/com/thomas/assistente/MainActivity;->getHiddenTracks()Ljava/util/List;
+    move-result-object v8
+
+    check-cast v8, Ljava/lang/Iterable;
+
+    .local v8, "$this$forEach\\4":Ljava/lang/Iterable;
+    const/4 v9, 0x0
+
+    .line 7011
+    .local v9, "$i$f$forEach\\4\\3410":I
+    invoke-interface {v8}, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;
+
+    move-result-object v10
+
+    :goto_0
+    invoke-interface {v10}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v11
+
+    if-eqz v11, :cond_3
+
+    invoke-interface {v10}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v11
+
+    .local v11, "element\\4":Ljava/lang/Object;
+    move-object v14, v11
+
+    check-cast v14, Lbr/com/thomas/assistente/Track;
+
+    .local v14, "t\\5":Lbr/com/thomas/assistente/Track;
+    const/4 v15, 0x0
+
+    .line 3410
+    .local v15, "$i$a$-forEach-MainActivity$buildHiddenTracksScreen$3\\5\\7011\\0":I
+    new-instance v2, Landroid/widget/LinearLayout;
+
+    move-object v12, v0
+
+    check-cast v12, Landroid/content/Context;
+
+    invoke-direct {v2, v12}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    move-object v12, v2
+
+    .line 6842
+    .local v12, "$this$buildHiddenTracksScreen_u24lambda_u24727_u24lambda_u24722\\6":Landroid/widget/LinearLayout;
+    const/16 v16, 0x0
+
+    .line 3410
+    .local v16, "$i$a$-apply-MainActivity$buildHiddenTracksScreen$3$row$1\\6\\3410\\5":I
+    invoke-virtual {v12, v6}, Landroid/widget/LinearLayout;->setGravity(I)V
+
+    .end local v12    # "$this$buildHiddenTracksScreen_u24lambda_u24727_u24lambda_u24722\\6":Landroid/widget/LinearLayout;
+    .end local v16    # "$i$a$-apply-MainActivity$buildHiddenTracksScreen$3$row$1\\6\\3410\\5":I
+    .local v2, "row\\5":Landroid/widget/LinearLayout;
+    new-instance v12, Landroid/widget/CheckBox;
+
+    move-object v6, v0
+
+    check-cast v6, Landroid/content/Context;
+
+    invoke-direct {v12, v6}, Landroid/widget/CheckBox;-><init>(Landroid/content/Context;)V
+
+    move-object v6, v12
+
+    .line 6842
+    .local v6, "$this$buildHiddenTracksScreen_u24lambda_u24727_u24lambda_u24724\\7":Landroid/widget/CheckBox;
+    const/16 v17, 0x0
+
+    .line 3410
+    .local v17, "$i$a$-apply-MainActivity$buildHiddenTracksScreen$3$cb$1\\7\\3410\\5":I
+    invoke-direct {v0}, Lbr/com/thomas/assistente/MainActivity;->getBlue()I
+
+    move-result v18
+
+    invoke-static/range {v18 .. v18}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
+
+    move-result-object v13
+
+    invoke-virtual {v6, v13}, Landroid/widget/CheckBox;->setButtonTintList(Landroid/content/res/ColorStateList;)V
+
+    new-instance v13, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda113;
+
+    invoke-direct {v13, v4, v14}, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda113;-><init>(Ljava/util/LinkedHashSet;Lbr/com/thomas/assistente/Track;)V
+
+    invoke-virtual {v6, v13}, Landroid/widget/CheckBox;->setOnCheckedChangeListener(Landroid/widget/CompoundButton$OnCheckedChangeListener;)V
+
+    .end local v6    # "$this$buildHiddenTracksScreen_u24lambda_u24727_u24lambda_u24724\\7":Landroid/widget/CheckBox;
+    .end local v17    # "$i$a$-apply-MainActivity$buildHiddenTracksScreen$3$cb$1\\7\\3410\\5":I
+    .local v12, "cb\\5":Landroid/widget/CheckBox;
+    move-object v6, v12
+
+    check-cast v6, Landroid/view/View;
+
+    invoke-virtual {v2, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    move-object/from16 v18, v1
+
+    move-object/from16 v19, v3
+
+    move-object/from16 v20, v5
+
+    new-instance v1, Lbr/com/thomas/assistente/SafeImageView;
+
+    move-object v3, v0
+
+    check-cast v3, Landroid/content/Context;
+
+    invoke-direct {v1, v3}, Lbr/com/thomas/assistente/SafeImageView;-><init>(Landroid/content/Context;)V
+
+    sget-object v3, Landroid/widget/ImageView$ScaleType;->CENTER_CROP:Landroid/widget/ImageView$ScaleType;
+
+    invoke-virtual {v1, v3}, Lbr/com/thomas/assistente/SafeImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
+
+    const v3, -0xe4e4e3
+
+    const/16 v6, 0xc
+
+    invoke-direct {v0, v3, v6}, Lbr/com/thomas/assistente/MainActivity;->roundBg(II)Landroid/graphics/drawable/GradientDrawable;
+
+    move-result-object v3
+
+    check-cast v3, Landroid/graphics/drawable/Drawable;
+
+    invoke-virtual {v1, v3}, Lbr/com/thomas/assistente/SafeImageView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    const/4 v3, 0x1
+
+    invoke-virtual {v1, v3}, Lbr/com/thomas/assistente/SafeImageView;->setClipToOutline(Z)V
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v1, v3}, Lbr/com/thomas/assistente/SafeImageView;->setClickable(Z)V
+
+    invoke-virtual {v1, v3}, Lbr/com/thomas/assistente/SafeImageView;->setFocusable(Z)V
+
+    move-object v3, v1
+
+    check-cast v3, Landroid/view/View;
+
+    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/16 v6, 0x38
+
+    invoke-direct {v0, v6}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
+
+    move-result v6
+
+    invoke-direct {v5, v6, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    check-cast v5, Landroid/view/ViewGroup$LayoutParams;
+
+    invoke-virtual {v2, v3, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    move-object v3, v1
+
+    check-cast v3, Landroid/widget/ImageView;
+
+    invoke-direct {v0, v14, v3}, Lbr/com/thomas/assistente/MainActivity;->loadCover(Lbr/com/thomas/assistente/Track;Landroid/widget/ImageView;)V
+
+    new-instance v6, Landroid/widget/TextView;
+
+    move-object v13, v0
+
+    check-cast v13, Landroid/content/Context;
+
+    invoke-direct {v6, v13}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    .line 6842
+    move-object v13, v6
+
+    .local v13, "$this$buildHiddenTracksScreen_u24lambda_u24727_u24lambda_u24725\\8":Landroid/widget/TextView;
+    const/16 v17, 0x0
+
+    .line 3410
+    .local v17, "$i$a$-apply-MainActivity$buildHiddenTracksScreen$3$1\\8\\3410\\5":I
+    .end local v1    # "top":Landroid/widget/LinearLayout;
+    .local v18, "top":Landroid/widget/LinearLayout;
+    invoke-direct {v0, v14}, Lbr/com/thomas/assistente/MainActivity;->displayTitle(Lbr/com/thomas/assistente/Track;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v14}, Lbr/com/thomas/assistente/Track;->getArtist()Ljava/lang/String;
+
+    move-result-object v3
+
+    .end local v5    # "scroll":Landroid/widget/ScrollView;
+    .local v20, "scroll":Landroid/widget/ScrollView;
+    new-instance v5, Ljava/lang/StringBuilder;
+
+    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v5, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v5, " \u00b7 "
+
+    invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/lang/CharSequence;
+
+    invoke-virtual {v13, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    sget-object v1, Lbr/com/thomas/assistente/AppTheme;->INSTANCE:Lbr/com/thomas/assistente/AppTheme;
+
+    move-object v3, v0
+
+    check-cast v3, Landroid/content/Context;
+
+    invoke-virtual {v1, v3}, Lbr/com/thomas/assistente/AppTheme;->textPrimary(Landroid/content/Context;)I
+
+    move-result v1
+
+    invoke-virtual {v13, v1}, Landroid/widget/TextView;->setTextColor(I)V
+
+    const/16 v1, 0x8
+
+    invoke-direct {v0, v1}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
+
+    move-result v1
+
+    const/16 v3, 0xc
+
+    invoke-direct {v0, v3}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
+
+    move-result v5
+
+    invoke-direct {v0, v3}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
+
+    move-result v3
+
+    move-object/from16 v21, v6
+
+    const/4 v6, 0x0
+
+    invoke-virtual {v13, v1, v5, v6, v3}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    .end local v13    # "$this$buildHiddenTracksScreen_u24lambda_u24727_u24lambda_u24725\\8":Landroid/widget/TextView;
+    .end local v17    # "$i$a$-apply-MainActivity$buildHiddenTracksScreen$3$1\\8\\3410\\5":I
+    move-object/from16 v1, v21
+
+    check-cast v1, Landroid/view/View;
+
+    invoke-virtual {v2, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    new-instance v1, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda114;
+
+    invoke-direct {v1, v12}, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda114;-><init>(Landroid/widget/CheckBox;)V
+
+    invoke-virtual {v2, v1}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    move-object v1, v2
+
+    check-cast v1, Landroid/view/View;
+
+    invoke-virtual {v7, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 7011
+    .end local v2    # "row\\5":Landroid/widget/LinearLayout;
+    .end local v12    # "cb\\5":Landroid/widget/CheckBox;
+    .end local v14    # "t\\5":Lbr/com/thomas/assistente/Track;
+    .end local v15    # "$i$a$-forEach-MainActivity$buildHiddenTracksScreen$3\\5\\7011\\0":I
+    move v13, v6
+
+    move-object/from16 v1, v18
+
+    move-object/from16 v3, v19
+
+    move-object/from16 v5, v20
+
+    const/16 v6, 0x10
+
+    const/4 v12, -0x1
+
+    .end local v11    # "element\\4":Ljava/lang/Object;
+    goto/16 :goto_0
+
+    .line 7012
+    .end local v18    # "top":Landroid/widget/LinearLayout;
+    .end local v20    # "scroll":Landroid/widget/ScrollView;
+    .restart local v1    # "top":Landroid/widget/LinearLayout;
+    .restart local v5    # "scroll":Landroid/widget/ScrollView;
+    :cond_3
+    move-object/from16 v18, v1
+
+    move-object/from16 v19, v3
+
+    move-object/from16 v20, v5
+
+    .line 3411
+    .end local v1    # "top":Landroid/widget/LinearLayout;
+    .end local v5    # "scroll":Landroid/widget/ScrollView;
+    .end local v8    # "$this$forEach\\4":Ljava/lang/Iterable;
+    .end local v9    # "$i$f$forEach\\4\\3410":I
+    .restart local v18    # "top":Landroid/widget/LinearLayout;
+    .restart local v20    # "scroll":Landroid/widget/ScrollView;
+    iget-object v1, v0, Lbr/com/thomas/assistente/MainActivity;->listArea:Landroid/widget/LinearLayout;
+
+    if-nez v1, :cond_4
+
+    invoke-static/range {v19 .. v19}, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V
+
+    const/4 v2, 0x0
+
+    goto :goto_1
+
+    :cond_4
+    move-object v2, v1
+
+    :goto_1
+    new-instance v1, Landroid/widget/TextView;
+
+    move-object v3, v0
+
+    check-cast v3, Landroid/content/Context;
+
+    invoke-direct {v1, v3}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    .line 6842
+    move-object v3, v1
+
+    .local v3, "$this$buildHiddenTracksScreen_u24lambda_u24732\\9":Landroid/widget/TextView;
+    const/4 v5, 0x0
+
+    .line 3411
+    .local v5, "$i$a$-apply-MainActivity$buildHiddenTracksScreen$4\\9\\3411\\0":I
+    invoke-direct {v0}, Lbr/com/thomas/assistente/MainActivity;->getHiddenTracks()Ljava/util/List;
+    move-result-object v6
+    check-cast v6, Ljava/util/Collection;
+    invoke-interface {v6}, Ljava/util/Collection;->isEmpty()Z
+    move-result v6
+    if-eqz v6, :hidden_tracks_nonempty
+    const-string v6, "Nenhuma m\u00fasica oculta"
+    goto :hidden_tracks_footer_label
+    :hidden_tracks_nonempty
+    const-string v6, "Mostrar selecionadas"
+    :hidden_tracks_footer_label
+    check-cast v6, Ljava/lang/CharSequence;
+
+    invoke-virtual {v3, v6}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    const/16 v6, 0x11
+
+    invoke-virtual {v3, v6}, Landroid/widget/TextView;->setGravity(I)V
+
+    sget-object v6, Lbr/com/thomas/assistente/AppTheme;->INSTANCE:Lbr/com/thomas/assistente/AppTheme;
+
+    move-object v8, v0
+
+    check-cast v8, Landroid/content/Context;
+
+    invoke-virtual {v6, v8}, Lbr/com/thomas/assistente/AppTheme;->textPrimary(Landroid/content/Context;)I
+
+    move-result v6
+
+    invoke-virtual {v3, v6}, Landroid/widget/TextView;->setTextColor(I)V
+
+    invoke-direct {v0}, Lbr/com/thomas/assistente/MainActivity;->getBlue()I
+
+    move-result v6
+
+    const/16 v8, 0x10
+
+    invoke-direct {v0, v6, v8}, Lbr/com/thomas/assistente/MainActivity;->roundBg(II)Landroid/graphics/drawable/GradientDrawable;
+
+    move-result-object v6
+
+    check-cast v6, Landroid/graphics/drawable/Drawable;
+
+    invoke-virtual {v3, v6}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    new-instance v6, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda998;
+
+    invoke-direct {v6, v0, v4}, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda998;-><init>(Lbr/com/thomas/assistente/MainActivity;Ljava/util/LinkedHashSet;)V
+
+    invoke-virtual {v3, v6}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .end local v3    # "$this$buildHiddenTracksScreen_u24lambda_u24732\\9":Landroid/widget/TextView;
+    .end local v5    # "$i$a$-apply-MainActivity$buildHiddenTracksScreen$4\\9\\3411\\0":I
+    check-cast v1, Landroid/view/View;
+
+    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/16 v5, 0x34
+
+    invoke-direct {v0, v5}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
+
+    move-result v5
+
+    const/4 v6, -0x1
+
+    invoke-direct {v3, v6, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    check-cast v3, Landroid/view/ViewGroup$LayoutParams;
+
+    invoke-virtual {v2, v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 3412
+    return-void
+.end method
+
+.method private final getHiddenTracks()Ljava/util/List;
+    .locals 8
+    const-string v0, "library"
+    const/4 v1, 0x0
+    invoke-virtual {p0, v0, v1}, Lbr/com/thomas/assistente/MainActivity;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
+    move-result-object v0
+    const-string v1, "hiddenTracks"
+    new-instance v2, Ljava/util/HashSet;
+    invoke-direct {v2}, Ljava/util/HashSet;-><init>()V
+    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getStringSet(Ljava/lang/String;Ljava/util/Set;)Ljava/util/Set;
+    move-result-object v2
+    new-instance v3, Ljava/util/ArrayList;
+    invoke-direct {v3}, Ljava/util/ArrayList;-><init>()V
+    iget-object v4, p0, Lbr/com/thomas/assistente/MainActivity;->tracks:Ljava/util/List;
+    invoke-interface {v4}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+    move-result-object v4
+    :hidden_tracks_loop
+    invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
+    move-result v5
+    if-eqz v5, :hidden_tracks_done
+    invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    move-result-object v5
+    check-cast v5, Lbr/com/thomas/assistente/Track;
+    invoke-virtual {v5}, Lbr/com/thomas/assistente/Track;->getId()J
+    move-result-wide v6
+    invoke-static {v6, v7}, Ljava/lang/String;->valueOf(J)Ljava/lang/String;
+    move-result-object v6
+    invoke-interface {v2, v6}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+    move-result v6
+    if-eqz v6, :hidden_tracks_loop
+    invoke-virtual {v3, v5}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    goto :hidden_tracks_loop
+    :hidden_tracks_done
+    check-cast v3, Ljava/util/List;
+    return-object v3
+.end method
+
+.method public final showSelectedHiddenTracks(Ljava/util/LinkedHashSet;)V
+    .locals 8
+    const-string v0, "library"
+    const/4 v1, 0x0
+    invoke-virtual {p0, v0, v1}, Lbr/com/thomas/assistente/MainActivity;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
+    move-result-object v0
+    const-string v1, "hiddenTracks"
+    new-instance v2, Ljava/util/HashSet;
+    invoke-direct {v2}, Ljava/util/HashSet;-><init>()V
+    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getStringSet(Ljava/lang/String;Ljava/util/Set;)Ljava/util/Set;
+    move-result-object v2
+    new-instance v3, Ljava/util/HashSet;
+    invoke-direct {v3, v2}, Ljava/util/HashSet;-><init>(Ljava/util/Collection;)V
+    invoke-virtual {p1}, Ljava/util/LinkedHashSet;->iterator()Ljava/util/Iterator;
+    move-result-object v4
+    :unhide_loop
+    invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
+    move-result v5
+    if-eqz v5, :unhide_done
+    invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    move-result-object v5
+    check-cast v5, Ljava/lang/Long;
+    invoke-virtual {v5}, Ljava/lang/Long;->longValue()J
+    move-result-wide v6
+    invoke-static {v6, v7}, Ljava/lang/String;->valueOf(J)Ljava/lang/String;
+    move-result-object v5
+    invoke-interface {v3, v5}, Ljava/util/Set;->remove(Ljava/lang/Object;)Z
+    goto :unhide_loop
+    :unhide_done
+    invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+    move-result-object v0
+    invoke-interface {v0, v1, v3}, Landroid/content/SharedPreferences$Editor;->putStringSet(Ljava/lang/String;Ljava/util/Set;)Landroid/content/SharedPreferences$Editor;
+    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
+    const/4 v0, 0x0
+    iput-object v0, p0, Lbr/com/thomas/assistente/MainActivity;->cachedTrackListKey:Lbr/com/thomas/assistente/MainActivity$TrackListCacheKey;
+    invoke-direct {p0}, Lbr/com/thomas/assistente/MainActivity;->renderTracks()V
+    invoke-direct {p0}, Lbr/com/thomas/assistente/MainActivity;->buildHiddenTracksScreen()V
+    return-void
+.end method
+
 .method private final showCoverVerification()V
     .locals 16
 
@@ -107872,7 +108561,7 @@
     iput v0, p0, Lkotlin/jvm/internal/Ref$IntRef;->element:I
 
     .line 768
-    invoke-direct {p1}, Lbr/com/thomas/assistente/MainActivity;->showCoverVerification()V
+    invoke-direct {p1}, Lbr/com/thomas/assistente/MainActivity;->buildHiddenTracksScreen()V
 
     goto :goto_0
 
