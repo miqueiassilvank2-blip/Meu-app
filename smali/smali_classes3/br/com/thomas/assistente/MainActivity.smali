@@ -8248,8 +8248,6 @@
 
     .line 1750
     :cond_3
-    invoke-direct {p0}, Lbr/com/thomas/assistente/MainActivity;->renderTracks()V
-
     .line 1751
     return-void
 .end method
