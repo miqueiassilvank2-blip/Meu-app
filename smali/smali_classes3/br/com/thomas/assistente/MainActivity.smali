@@ -1310,6 +1310,9 @@
 .field private sortButton:Landroid/view/View;
 
 .field private submittedTrackListKey:Lbr/com/thomas/assistente/MainActivity$TrackListCacheKey;
+.field private hiddenTrackSelection:Ljava/util/HashSet;
+.field private hiddenSelectionBar:Landroid/widget/LinearLayout;
+.field private hiddenSelectionCount:Landroid/widget/TextView;
 
 .field private syncedActive:I
 
@@ -73779,6 +73782,7 @@
     move-result-object v5
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
     invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-direct {p0, v3}, Lbr/com/thomas/assistente/MainActivity;->createHiddenSelectionBar(Landroid/widget/LinearLayout;)V
     invoke-direct {p0, v3}, Lbr/com/thomas/assistente/MainActivity;->addHiddenTrackRows(Landroid/widget/LinearLayout;)V
     new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
     invoke-direct {v4, v6, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
@@ -73853,6 +73857,88 @@
     return-void
 .end method
 
+.method private final createHiddenSelectionBar(Landroid/widget/LinearLayout;)V
+    .locals 8
+    :try_start_selbar
+    if-eqz p1, :selbar_done
+    new-instance v0, Ljava/util/HashSet;
+    invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
+    iput-object v0, p0, Lbr/com/thomas/assistente/MainActivity;->hiddenTrackSelection:Ljava/util/HashSet;
+    new-instance v0, Landroid/widget/LinearLayout;
+    invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    const/4 v1, 0x0
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setVisibility(I)V
+    new-instance v1, Landroid/widget/TextView;
+    invoke-direct {v1, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    iput-object v1, p0, Lbr/com/thomas/assistente/MainActivity;->hiddenSelectionCount:Landroid/widget/TextView;
+    const-string v2, "0 selecionadas"
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    new-instance v1, Landroid/widget/TextView;
+    invoke-direct {v1, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    const-string v2, "Selecionar todas"
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    new-instance v2, Lbr/com/thomas/assistente/HiddenTrackSelectAllClickListener;
+    invoke-direct {v2, p0}, Lbr/com/thomas/assistente/HiddenTrackSelectAllClickListener;-><init>(Lbr/com/thomas/assistente/MainActivity;)V
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    new-instance v1, Landroid/widget/TextView;
+    invoke-direct {v1, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    const-string v2, "Desocultar"
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    new-instance v2, Lbr/com/thomas/assistente/HiddenTrackUnhideSelectedClickListener;
+    invoke-direct {v2, p0}, Lbr/com/thomas/assistente/HiddenTrackUnhideSelectedClickListener;-><init>(Lbr/com/thomas/assistente/MainActivity;)V
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    iput-object v0, p0, Lbr/com/thomas/assistente/MainActivity;->hiddenSelectionBar:Landroid/widget/LinearLayout;
+    const/16 v1, 0x8
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setVisibility(I)V
+    invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    :selbar_done
+    :try_end_selbar
+    .catch Ljava/lang/Throwable; {:try_start_selbar .. :try_end_selbar} :selbar_catch
+    return-void
+    :selbar_catch
+    move-exception v0
+    return-void
+.end method
+
+.method private final addHiddenTrackSelectButton(Landroid/widget/LinearLayout;Lbr/com/thomas/assistente/Track;)V
+    .locals 8
+    :try_start_selbtn
+    if-eqz p1, :selbtn_done
+    if-eqz p2, :selbtn_done
+    new-instance v0, Landroid/widget/TextView;
+    invoke-direct {v0, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    invoke-virtual {p2}, Lbr/com/thomas/assistente/Track;->getId()J
+    move-result-wide v1
+    invoke-static {v1, v2}, Ljava/lang/String;->valueOf(J)Ljava/lang/String;
+    move-result-object v1
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTag(Ljava/lang/Object;)V
+    const-string v2, "○"
+    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    const/16 v2, 0x11
+    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setGravity(I)V
+    const/16 v2, 0x2c
+    invoke-direct {p0, v2}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
+    move-result v2
+    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
+    invoke-direct {v3, v2, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    const/4 v4, 0x0
+    invoke-virtual {p1, v0, v4, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
+    new-instance v2, Lbr/com/thomas/assistente/HiddenTrackSelectClickListener;
+    invoke-direct {v2, p0, v0, v1}, Lbr/com/thomas/assistente/HiddenTrackSelectClickListener;-><init>(Lbr/com/thomas/assistente/MainActivity;Landroid/widget/TextView;Ljava/lang/String;)V
+    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    :selbtn_done
+    :try_end_selbtn
+    .catch Ljava/lang/Throwable; {:try_start_selbtn .. :try_end_selbtn} :selbtn_catch
+    return-void
+    :selbtn_catch
+    move-exception v0
+    return-void
+.end method
+
 .method private final buildHiddenTrackRow(Lbr/com/thomas/assistente/Track;)Landroid/widget/LinearLayout;
     .locals 8
     :try_start_hidden_row
@@ -73865,6 +73951,7 @@
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
     const/16 v1, 0x10
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
+    invoke-direct {p0, v0, p1}, Lbr/com/thomas/assistente/MainActivity;->addHiddenTrackSelectButton(Landroid/widget/LinearLayout;Lbr/com/thomas/assistente/Track;)V
     new-instance v1, Lbr/com/thomas/assistente/SafeImageView;
     invoke-direct {v1, p0}, Lbr/com/thomas/assistente/SafeImageView;-><init>(Landroid/content/Context;)V
     sget-object v2, Landroid/widget/ImageView$ScaleType;->CENTER_CROP:Landroid/widget/ImageView$ScaleType;
@@ -73918,6 +74005,238 @@
     move-exception v0
     const/4 v0, 0x0
     return-object v0
+.end method
+
+.method public final toggleHiddenTrackSelection(Landroid/widget/TextView;Ljava/lang/String;)V
+    .locals 8
+    :try_start_togsel
+    if-eqz p1, :togsel_done
+    if-eqz p2, :togsel_done
+    iget-object v0, p0, Lbr/com/thomas/assistente/MainActivity;->hiddenTrackSelection:Ljava/util/HashSet;
+    if-eqz v0, :togsel_done
+    invoke-virtual {v0, p2}, Ljava/util/HashSet;->contains(Ljava/lang/Object;)Z
+    move-result v1
+    if-eqz v1, :togsel_add
+    invoke-virtual {v0, p2}, Ljava/util/HashSet;->remove(Ljava/lang/Object;)Z
+    const-string v1, "○"
+    const v2, -0x1000000
+    goto :togsel_set
+    :togsel_add
+    invoke-virtual {v0, p2}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+    const-string v1, "✓"
+    const v2, -0xffff01
+    :togsel_set
+    invoke-virtual {p1, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {p1, v2}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-direct {p0}, Lbr/com/thomas/assistente/MainActivity;->updateHiddenSelectionBar()V
+    :togsel_done
+    :try_end_togsel
+    .catch Ljava/lang/Throwable; {:try_start_togsel .. :try_end_togsel} :togsel_catch
+    return-void
+    :togsel_catch
+    move-exception v0
+    return-void
+.end method
+
+.method private final updateHiddenSelectionBar()V
+    .locals 5
+    :try_start_updbar
+    iget-object v0, p0, Lbr/com/thomas/assistente/MainActivity;->hiddenTrackSelection:Ljava/util/HashSet;
+    iget-object v1, p0, Lbr/com/thomas/assistente/MainActivity;->hiddenSelectionBar:Landroid/widget/LinearLayout;
+    iget-object v2, p0, Lbr/com/thomas/assistente/MainActivity;->hiddenSelectionCount:Landroid/widget/TextView;
+    if-eqz v0, :updbar_done
+    if-eqz v1, :updbar_done
+    if-eqz v2, :updbar_done
+    invoke-virtual {v0}, Ljava/util/HashSet;->size()I
+    move-result v3
+    if-lez v3, :updbar_hide
+    const/4 v4, 0x0
+    invoke-virtual {v1, v4}, Landroid/widget/LinearLayout;->setVisibility(I)V
+    new-instance v4, Ljava/lang/StringBuilder;
+    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    const-string v3, " selecionadas"
+    invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object v3
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    goto :updbar_done
+    :updbar_hide
+    const/16 v3, 0x8
+    invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->setVisibility(I)V
+    :updbar_done
+    :try_end_updbar
+    .catch Ljava/lang/Throwable; {:try_start_updbar .. :try_end_updbar} :updbar_catch
+    return-void
+    :updbar_catch
+    move-exception v0
+    return-void
+.end method
+
+.method public final selectAllHiddenTracks()V
+    .locals 6
+    :try_start_allsel
+    sget-object v0, Lbr/com/thomas/assistente/AppTheme;->INSTANCE:Lbr/com/thomas/assistente/AppTheme;
+    move-object v1, p0
+    check-cast v1, Landroid/content/Context;
+    invoke-virtual {v0, v1}, Lbr/com/thomas/assistente/AppTheme;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
+    move-result-object v0
+    if-eqz v0, :allsel_done
+    const-string v1, "hiddenTracks"
+    const/4 v2, 0x0
+    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getStringSet(Ljava/lang/String;Ljava/util/Set;)Ljava/util/Set;
+    move-result-object v0
+    iget-object v1, p0, Lbr/com/thomas/assistente/MainActivity;->hiddenTrackSelection:Ljava/util/HashSet;
+    if-eqz v0, :allsel_done
+    if-eqz v1, :allsel_done
+    invoke-virtual {v1, v0}, Ljava/util/HashSet;->addAll(Ljava/util/Collection;)Z
+    invoke-direct {p0}, Lbr/com/thomas/assistente/MainActivity;->refreshHiddenSelectionButtons()V
+    invoke-direct {p0}, Lbr/com/thomas/assistente/MainActivity;->updateHiddenSelectionBar()V
+    :allsel_done
+    :try_end_allsel
+    .catch Ljava/lang/Throwable; {:try_start_allsel .. :try_end_allsel} :allsel_catch
+    return-void
+    :allsel_catch
+    move-exception v0
+    return-void
+.end method
+
+.method private final refreshHiddenSelectionButtons()V
+    .locals 8
+    :try_start_refreshsel
+    iget-object v0, p0, Lbr/com/thomas/assistente/MainActivity;->listArea:Landroid/widget/LinearLayout;
+    iget-object v1, p0, Lbr/com/thomas/assistente/MainActivity;->hiddenTrackSelection:Ljava/util/HashSet;
+    if-eqz v0, :refreshsel_done
+    if-eqz v1, :refreshsel_done
+    const/4 v2, 0x0
+    invoke-virtual {v0}, Landroid/widget/LinearLayout;->getChildCount()I
+    move-result v3
+    :refreshsel_loop
+    if-ge v2, v3, :refreshsel_done
+    invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
+    move-result-object v4
+    instance-of v5, v4, Landroid/view/ViewGroup;
+    if-eqz v5, :refreshsel_next
+    check-cast v4, Landroid/view/ViewGroup;
+    invoke-direct {p0, v4, v1}, Lbr/com/thomas/assistente/MainActivity;->refreshHiddenSelectionGroup(Landroid/view/ViewGroup;Ljava/util/HashSet;)V
+    :refreshsel_next
+    add-int/lit8 v2, v2, 0x1
+    goto :refreshsel_loop
+    :refreshsel_done
+    :try_end_refreshsel
+    .catch Ljava/lang/Throwable; {:try_start_refreshsel .. :try_end_refreshsel} :refreshsel_catch
+    return-void
+    :refreshsel_catch
+    move-exception v0
+    return-void
+.end method
+
+.method private final refreshHiddenSelectionGroup(Landroid/view/ViewGroup;Ljava/util/HashSet;)V
+    .locals 8
+    :try_start_refreshgrp
+    if-eqz p1, :refreshgrp_done
+    const/4 v0, 0x0
+    invoke-virtual {p1}, Landroid/view/ViewGroup;->getChildCount()I
+    move-result v1
+    :refreshgrp_loop
+    if-ge v0, v1, :refreshgrp_done
+    invoke-virtual {p1, v0}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+    move-result-object v2
+    instance-of v3, v2, Landroid/widget/TextView;
+    if-eqz v3, :refreshgrp_sub
+    invoke-virtual {v2}, Landroid/view/View;->getTag()Ljava/lang/Object;
+    move-result-object v3
+    instance-of v4, v3, Ljava/lang/String;
+    if-eqz v4, :refreshgrp_sub
+    check-cast v2, Landroid/widget/TextView;
+    check-cast v3, Ljava/lang/String;
+    invoke-virtual {p2, v3}, Ljava/util/HashSet;->contains(Ljava/lang/Object;)Z
+    move-result v4
+    if-eqz v4, :refreshgrp_unchecked
+    const-string v4, "✓"
+    invoke-virtual {v2, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    const v4, -0xffff01
+    invoke-virtual {v2, v4}, Landroid/widget/TextView;->setTextColor(I)V
+    goto :refreshgrp_sub
+    :refreshgrp_unchecked
+    const-string v4, "○"
+    invoke-virtual {v2, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    const v4, -0x1000000
+    invoke-virtual {v2, v4}, Landroid/widget/TextView;->setTextColor(I)V
+    :refreshgrp_sub
+    instance-of v3, v2, Landroid/view/ViewGroup;
+    if-eqz v3, :refreshgrp_next
+    check-cast v2, Landroid/view/ViewGroup;
+    invoke-direct {p0, v2, p2}, Lbr/com/thomas/assistente/MainActivity;->refreshHiddenSelectionGroup(Landroid/view/ViewGroup;Ljava/util/HashSet;)V
+    :refreshgrp_next
+    add-int/lit8 v0, v0, 0x1
+    goto :refreshgrp_loop
+    :refreshgrp_done
+    :try_end_refreshgrp
+    .catch Ljava/lang/Throwable; {:try_start_refreshgrp .. :try_end_refreshgrp} :refreshgrp_catch
+    return-void
+    :refreshgrp_catch
+    move-exception v0
+    return-void
+.end method
+
+.method public final unhideSelectedTracks()V
+    .locals 8
+    :try_start_unhideselected
+    iget-object v0, p0, Lbr/com/thomas/assistente/MainActivity;->hiddenTrackSelection:Ljava/util/HashSet;
+    if-eqz v0, :unhideselected_done
+    invoke-virtual {v0}, Ljava/util/HashSet;->size()I
+    move-result v6
+    if-lez v6, :unhideselected_done
+    sget-object v1, Lbr/com/thomas/assistente/AppTheme;->INSTANCE:Lbr/com/thomas/assistente/AppTheme;
+    move-object v2, p0
+    check-cast v2, Landroid/content/Context;
+    invoke-virtual {v1, v2}, Lbr/com/thomas/assistente/AppTheme;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
+    move-result-object v1
+    if-eqz v1, :unhideselected_done
+    const-string v2, "hiddenTracks"
+    const/4 v3, 0x0
+    invoke-interface {v1, v2, v3}, Landroid/content/SharedPreferences;->getStringSet(Ljava/lang/String;Ljava/util/Set;)Ljava/util/Set;
+    move-result-object v3
+    if-eqz v3, :unhideselected_done
+    new-instance v4, Ljava/util/HashSet;
+    invoke-direct {v4, v3}, Ljava/util/HashSet;-><init>(Ljava/util/Collection;)V
+    invoke-virtual {v4, v0}, Ljava/util/HashSet;->removeAll(Ljava/util/Collection;)Z
+    move-result v3
+    if-eqz v3, :unhideselected_done
+    invoke-interface {v1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+    move-result-object v1
+    if-eqz v1, :unhideselected_done
+    const-string v2, "hiddenTracks"
+    invoke-interface {v1, v2, v4}, Landroid/content/SharedPreferences$Editor;->putStringSet(Ljava/lang/String;Ljava/util/Set;)Landroid/content/SharedPreferences$Editor;
+    move-result-object v1
+    if-eqz v1, :unhideselected_done
+    invoke-interface {v1}, Landroid/content/SharedPreferences$Editor;->apply()V
+    move-object v1, p0
+    check-cast v1, Landroid/content/Context;
+    new-instance v2, Ljava/lang/StringBuilder;
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-virtual {v2, v6}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    const-string v3, " músicas desocultadas"
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object v2
+    const/4 v3, 0x0
+    invoke-static {v1, v2, v3}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+    move-result-object v1
+    invoke-virtual {v1}, Landroid/widget/Toast;->show()V
+    invoke-virtual {v0}, Ljava/util/HashSet;->clear()V
+    const/4 v1, 0x0
+    iput-object v1, p0, Lbr/com/thomas/assistente/MainActivity;->submittedTrackListKey:Lbr/com/thomas/assistente/MainActivity$TrackListCacheKey;
+    invoke-direct {p0}, Lbr/com/thomas/assistente/MainActivity;->renderTracks()V
+    invoke-direct {p0}, Lbr/com/thomas/assistente/MainActivity;->showCoverVerification()V
+    :unhideselected_done
+    :try_end_unhideselected
+    .catch Ljava/lang/Throwable; {:try_start_unhideselected .. :try_end_unhideselected} :unhideselected_catch
+    return-void
+    :unhideselected_catch
+    move-exception v0
+    return-void
 .end method
 
 .method private final applyHiddenTrackClickListener(Landroid/view/View;Lbr/com/thomas/assistente/Track;)V
