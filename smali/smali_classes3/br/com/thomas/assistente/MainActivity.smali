@@ -73905,6 +73905,7 @@
     const/high16 v7, 0x3f800000    # 1.0f
     invoke-direct {v3, v6, v4, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
     invoke-virtual {v0, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-direct {p0, v0, p1}, Lbr/com/thomas/assistente/MainActivity;->addHiddenTrackMenu(Landroid/widget/LinearLayout;Lbr/com/thomas/assistente/Track;)V
     invoke-direct {p0, p1, v1}, Lbr/com/thomas/assistente/MainActivity;->loadCover(Lbr/com/thomas/assistente/Track;Landroid/widget/ImageView;)V
     goto :hidden_row_return
     :hidden_row_null
@@ -73936,6 +73937,93 @@
     .catch Ljava/lang/Throwable; {:try_start_hidden_listener .. :try_end_hidden_listener} :hidden_listener_catch
     return-void
     :hidden_listener_catch
+    move-exception v0
+    return-void
+.end method
+
+.method private final addHiddenTrackMenu(Landroid/widget/LinearLayout;Lbr/com/thomas/assistente/Track;)V
+    .locals 6
+    :try_start_hidden_menu_view
+    if-eqz p1, :hidden_menu_view_done
+    if-eqz p2, :hidden_menu_view_done
+    new-instance v0, Landroid/widget/TextView;
+    invoke-direct {v0, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    const-string v1, "⋮"
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    const/high16 v1, 0x42100000    # 36.0f
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextSize(F)V
+    const v1, -0x777778
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
+    const/16 v1, 0x11
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setGravity(I)V
+    const/16 v1, 0x28
+    invoke-direct {p0, v1}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
+    move-result v1
+    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
+    invoke-direct {v2, v1, v1}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-virtual {p1, v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    new-instance v1, Lbr/com/thomas/assistente/HiddenTrackMenuClickListener;
+    invoke-virtual {p2}, Lbr/com/thomas/assistente/Track;->getId()J
+    move-result-wide v2
+    invoke-static {v2, v3}, Ljava/lang/String;->valueOf(J)Ljava/lang/String;
+    move-result-object v2
+    invoke-direct {v1, p0, v2}, Lbr/com/thomas/assistente/HiddenTrackMenuClickListener;-><init>(Lbr/com/thomas/assistente/MainActivity;Ljava/lang/String;)V
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    :hidden_menu_view_done
+    :try_end_hidden_menu_view
+    .catch Ljava/lang/Throwable; {:try_start_hidden_menu_view .. :try_end_hidden_menu_view} :hidden_menu_view_catch
+    return-void
+    :hidden_menu_view_catch
+    move-exception v0
+    return-void
+.end method
+
+.method public final unhideTrack(Ljava/lang/String;)V
+    .locals 8
+    :try_start_unhide_track
+    if-eqz p1, :unhide_track_done
+    sget-object v0, Lbr/com/thomas/assistente/AppTheme;->INSTANCE:Lbr/com/thomas/assistente/AppTheme;
+    move-object v1, p0
+    check-cast v1, Landroid/content/Context;
+    invoke-virtual {v0, v1}, Lbr/com/thomas/assistente/AppTheme;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
+    move-result-object v0
+    if-eqz v0, :unhide_track_done
+    const-string v1, "hiddenTracks"
+    const/4 v2, 0x0
+    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getStringSet(Ljava/lang/String;Ljava/util/Set;)Ljava/util/Set;
+    move-result-object v2
+    if-eqz v2, :unhide_track_done
+    new-instance v3, Ljava/util/HashSet;
+    invoke-direct {v3, v2}, Ljava/util/HashSet;-><init>(Ljava/util/Collection;)V
+    invoke-interface {v3, p1}, Ljava/util/Set;->remove(Ljava/lang/Object;)Z
+    move-result v2
+    if-eqz v2, :unhide_track_done
+    invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+    move-result-object v0
+    if-eqz v0, :unhide_track_done
+    const-string v1, "hiddenTracks"
+    invoke-interface {v0, v1, v3}, Landroid/content/SharedPreferences$Editor;->putStringSet(Ljava/lang/String;Ljava/util/Set;)Landroid/content/SharedPreferences$Editor;
+    move-result-object v0
+    if-eqz v0, :unhide_track_done
+    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
+    move-object v0, p0
+    check-cast v0, Landroid/content/Context;
+    const-string v1, "Música desocultada"
+    const/4 v2, 0x0
+    invoke-static {v0, v1, v2}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+    move-result-object v0
+    if-eqz v0, :unhide_track_render
+    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
+    :unhide_track_render
+    const/4 v0, 0x0
+    iput-object v0, p0, Lbr/com/thomas/assistente/MainActivity;->submittedTrackListKey:Lbr/com/thomas/assistente/MainActivity$TrackListCacheKey;
+    invoke-direct {p0}, Lbr/com/thomas/assistente/MainActivity;->renderTracks()V
+    invoke-direct {p0}, Lbr/com/thomas/assistente/MainActivity;->showCoverVerification()V
+    :unhide_track_done
+    :try_end_unhide_track
+    .catch Ljava/lang/Throwable; {:try_start_unhide_track .. :try_end_unhide_track} :unhide_track_catch
+    return-void
+    :unhide_track_catch
     move-exception v0
     return-void
 .end method
