@@ -73859,6 +73859,7 @@
     if-eqz p1, :hidden_row_null
     new-instance v0, Landroid/widget/LinearLayout;
     invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    invoke-direct {p0, v0, p1}, Lbr/com/thomas/assistente/MainActivity;->applyHiddenTrackClickListener(Landroid/view/View;Lbr/com/thomas/assistente/Track;)V
     const/4 v1, 0x0
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
     const/16 v1, 0x10
@@ -73916,6 +73917,62 @@
     move-exception v0
     const/4 v0, 0x0
     return-object v0
+.end method
+
+.method private final applyHiddenTrackClickListener(Landroid/view/View;Lbr/com/thomas/assistente/Track;)V
+    .locals 3
+    :try_start_hidden_listener
+    if-eqz p1, :hidden_listener_done
+    if-eqz p2, :hidden_listener_done
+    invoke-virtual {p2}, Lbr/com/thomas/assistente/Track;->getId()J
+    move-result-wide v0
+    invoke-static {v0, v1}, Ljava/lang/String;->valueOf(J)Ljava/lang/String;
+    move-result-object v0
+    new-instance v1, Lbr/com/thomas/assistente/HideTracksClickListener;
+    invoke-direct {v1, p0, v0}, Lbr/com/thomas/assistente/HideTracksClickListener;-><init>(Lbr/com/thomas/assistente/MainActivity;Ljava/lang/String;)V
+    invoke-virtual {p1, v1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    :hidden_listener_done
+    :try_end_hidden_listener
+    .catch Ljava/lang/Throwable; {:try_start_hidden_listener .. :try_end_hidden_listener} :hidden_listener_catch
+    return-void
+    :hidden_listener_catch
+    move-exception v0
+    return-void
+.end method
+
+.method public final playHiddenTrack(Ljava/lang/String;)V
+    .locals 5
+    :try_start_play_hidden
+    if-eqz p1, :play_hidden_done
+    iget-object v0, p0, Lbr/com/thomas/assistente/MainActivity;->tracks:Ljava/util/List;
+    if-eqz v0, :play_hidden_done
+    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+    move-result-object v1
+    :play_hidden_loop
+    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+    move-result v2
+    if-eqz v2, :play_hidden_done
+    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    move-result-object v2
+    check-cast v2, Lbr/com/thomas/assistente/Track;
+    if-eqz v2, :play_hidden_loop
+    invoke-virtual {v2}, Lbr/com/thomas/assistente/Track;->getId()J
+    move-result-wide v3
+    invoke-static {v3, v4}, Ljava/lang/String;->valueOf(J)Ljava/lang/String;
+    move-result-object v3
+    invoke-static {p1, v3}, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+    move-result v3
+    if-eqz v3, :play_hidden_loop
+    invoke-static {v2}, Lkotlin/collections/CollectionsKt;->listOf(Ljava/lang/Object;)Ljava/util/List;
+    move-result-object v0
+    invoke-direct {p0, v0, v2}, Lbr/com/thomas/assistente/MainActivity;->playVisibleTracks(Ljava/util/List;Lbr/com/thomas/assistente/Track;)V
+    :play_hidden_done
+    :try_end_play_hidden
+    .catch Ljava/lang/Throwable; {:try_start_play_hidden .. :try_end_play_hidden} :play_hidden_catch
+    return-void
+    :play_hidden_catch
+    move-exception v0
+    return-void
 .end method
 
 .method public final hiddenTrackCountLabel()Ljava/lang/String;
