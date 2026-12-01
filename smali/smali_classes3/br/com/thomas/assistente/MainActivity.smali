@@ -73860,6 +73860,7 @@
     new-instance v0, Landroid/widget/LinearLayout;
     invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
     invoke-direct {p0, v0, p1}, Lbr/com/thomas/assistente/MainActivity;->applyHiddenTrackClickListener(Landroid/view/View;Lbr/com/thomas/assistente/Track;)V
+    invoke-direct {p0, v0, p1}, Lbr/com/thomas/assistente/MainActivity;->applyHiddenTrackLongClickListener(Landroid/view/View;Lbr/com/thomas/assistente/Track;)V
     const/4 v1, 0x0
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
     const/16 v1, 0x10
@@ -73905,7 +73906,6 @@
     const/high16 v7, 0x3f800000    # 1.0f
     invoke-direct {v3, v6, v4, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
     invoke-virtual {v0, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-    invoke-direct {p0, v0, p1}, Lbr/com/thomas/assistente/MainActivity;->addHiddenTrackMenu(Landroid/widget/LinearLayout;Lbr/com/thomas/assistente/Track;)V
     invoke-direct {p0, p1, v1}, Lbr/com/thomas/assistente/MainActivity;->loadCover(Lbr/com/thomas/assistente/Track;Landroid/widget/ImageView;)V
     goto :hidden_row_return
     :hidden_row_null
@@ -73937,6 +73937,27 @@
     .catch Ljava/lang/Throwable; {:try_start_hidden_listener .. :try_end_hidden_listener} :hidden_listener_catch
     return-void
     :hidden_listener_catch
+    move-exception v0
+    return-void
+.end method
+
+.method private final applyHiddenTrackLongClickListener(Landroid/view/View;Lbr/com/thomas/assistente/Track;)V
+    .locals 3
+    :try_start_hidden_long_listener
+    if-eqz p1, :hidden_long_done
+    if-eqz p2, :hidden_long_done
+    invoke-virtual {p2}, Lbr/com/thomas/assistente/Track;->getId()J
+    move-result-wide v0
+    invoke-static {v0, v1}, Ljava/lang/String;->valueOf(J)Ljava/lang/String;
+    move-result-object v0
+    new-instance v1, Lbr/com/thomas/assistente/HiddenTrackLongClickListener;
+    invoke-direct {v1, p0, v0}, Lbr/com/thomas/assistente/HiddenTrackLongClickListener;-><init>(Lbr/com/thomas/assistente/MainActivity;Ljava/lang/String;)V
+    invoke-virtual {p1, v1}, Landroid/view/View;->setOnLongClickListener(Landroid/view/View$OnLongClickListener;)V
+    :hidden_long_done
+    :try_end_hidden_long_listener
+    .catch Ljava/lang/Throwable; {:try_start_hidden_long_listener .. :try_end_hidden_long_listener} :hidden_long_catch
+    return-void
+    :hidden_long_catch
     move-exception v0
     return-void
 .end method
