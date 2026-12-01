@@ -73718,6 +73718,9 @@
     .locals 8
 
     :try_start_hidden_screen
+    new-instance v0, Ljava/util/HashSet;
+    invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
+    iput-object v0, p0, Lbr/com/thomas/assistente/MainActivity;->hiddenTrackSelection:Ljava/util/HashSet;
     iget-boolean v0, p0, Lbr/com/thomas/assistente/MainActivity;->coverRepairScreenOpen:Z
     if-nez v0, :position_saved
     invoke-direct {p0}, Lbr/com/thomas/assistente/MainActivity;->saveListPosition()V
