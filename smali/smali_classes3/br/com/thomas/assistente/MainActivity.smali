@@ -9738,6 +9738,8 @@
 
     invoke-virtual {v5, v3, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
+    invoke-direct {v0, v5}, Lbr/com/thomas/assistente/MainActivity;->addHideButton(Landroid/widget/LinearLayout;)V
+
     .line 629
     nop
 
@@ -24636,6 +24638,126 @@
     invoke-direct {p0}, Lbr/com/thomas/assistente/MainActivity;->renderTracks()V
 
     .line 2223
+    return-void
+.end method
+
+.method private final addHideButton(Landroid/widget/LinearLayout;)V
+    .locals 8
+
+    :try_start_hide_button
+    if-eqz p1, :hide_button_done
+    new-instance v0, Landroid/widget/TextView;
+    move-object v1, p0
+    check-cast v1, Landroid/content/Context;
+    invoke-direct {v0, v1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    const-string v1, "Ocultar"
+    check-cast v1, Ljava/lang/CharSequence;
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    const/high16 v1, 0x41600000    # 14.0f
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextSize(F)V
+    const v1, -0xe18401
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
+    const/16 v1, 0x11
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setGravity(I)V
+    new-instance v1, Lbr/com/thomas/assistente/HideTracksClickListener;
+    invoke-direct {v1, p0}, Lbr/com/thomas/assistente/HideTracksClickListener;-><init>(Lbr/com/thomas/assistente/MainActivity;)V
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
+    const/4 v3, -0x2
+    const/16 v4, 0x34
+    invoke-direct {p0, v4}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
+    move-result v4
+    invoke-direct {v2, v3, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    const/4 v3, 0x6
+    invoke-direct {p0, v3}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
+    move-result v3
+    iput v3, v2, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+    check-cast v0, Landroid/view/View;
+    check-cast v2, Landroid/view/ViewGroup$LayoutParams;
+    invoke-virtual {p1, v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    :hide_button_done
+    :try_end_hide_button
+    .catch Ljava/lang/Throwable; {:try_start_hide_button .. :try_end_hide_button} :hide_button_catch
+    return-void
+    :hide_button_catch
+    move-exception v0
+    return-void
+.end method
+
+.method public final hideSelectedTracks()V
+    .locals 8
+
+    :try_start_hide_tracks
+    sget-object v0, Lbr/com/thomas/assistente/AppTheme;->INSTANCE:Lbr/com/thomas/assistente/AppTheme;
+    move-object v1, p0
+    check-cast v1, Landroid/content/Context;
+    invoke-virtual {v0, v1}, Lbr/com/thomas/assistente/AppTheme;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
+    move-result-object v0
+    if-eqz v0, :hide_tracks_done
+    const-string v1, "hiddenTracks"
+    const/4 v2, 0x0
+    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getStringSet(Ljava/lang/String;Ljava/util/Set;)Ljava/util/Set;
+    move-result-object v1
+    if-eqz v1, :hide_tracks_empty_set
+    new-instance v2, Ljava/util/HashSet;
+    invoke-direct {v2, v1}, Ljava/util/HashSet;-><init>(Ljava/util/Collection;)V
+    goto :hide_tracks_set_ready
+    :hide_tracks_empty_set
+    new-instance v2, Ljava/util/HashSet;
+    invoke-direct {v2}, Ljava/util/HashSet;-><init>()V
+    :hide_tracks_set_ready
+    iget-object v3, p0, Lbr/com/thomas/assistente/MainActivity;->selectedTrackIds:Ljava/util/LinkedHashSet;
+    if-eqz v3, :hide_tracks_count
+    invoke-virtual {v3}, Ljava/util/LinkedHashSet;->iterator()Ljava/util/Iterator;
+    move-result-object v4
+    :hide_tracks_loop
+    invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
+    move-result v5
+    if-eqz v5, :hide_tracks_count
+    invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    move-result-object v5
+    if-eqz v5, :hide_tracks_loop
+    invoke-static {v5}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+    move-result-object v6
+    invoke-virtual {v2, v6}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+    goto :hide_tracks_loop
+    :hide_tracks_count
+    const/4 v4, 0x0
+    if-eqz v3, :hide_tracks_count_ready
+    invoke-virtual {v3}, Ljava/util/LinkedHashSet;->size()I
+    move-result v4
+    :hide_tracks_count_ready
+    invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+    move-result-object v0
+    if-eqz v0, :hide_tracks_done
+    const-string v1, "hiddenTracks"
+    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences$Editor;->putStringSet(Ljava/lang/String;Ljava/util/Set;)Landroid/content/SharedPreferences$Editor;
+    move-result-object v0
+    if-eqz v0, :hide_tracks_done
+    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
+    invoke-direct {p0}, Lbr/com/thomas/assistente/MainActivity;->exitTrackSelection()V
+    new-instance v1, Ljava/lang/StringBuilder;
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    move-result-object v1
+    const-string v2, " músicas ocultadas"
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    move-result-object v1
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object v1
+    move-object v2, p0
+    check-cast v2, Landroid/content/Context;
+    const/4 v3, 0x0
+    invoke-static {v2, v1, v3}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+    move-result-object v7
+    if-eqz v7, :hide_tracks_done
+    invoke-virtual {v7}, Landroid/widget/Toast;->show()V
+    :hide_tracks_done
+    :try_end_hide_tracks
+    .catch Ljava/lang/Throwable; {:try_start_hide_tracks .. :try_end_hide_tracks} :hide_tracks_catch
+    return-void
+    :hide_tracks_catch
+    move-exception v0
     return-void
 .end method
 
