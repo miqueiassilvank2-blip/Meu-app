@@ -74342,7 +74342,7 @@
     const/4 v1, 0x0
     iput-object v1, p0, Lbr/com/thomas/assistente/MainActivity;->submittedTrackListKey:Lbr/com/thomas/assistente/MainActivity$TrackListCacheKey;
     invoke-direct {p0}, Lbr/com/thomas/assistente/MainActivity;->renderTracks()V
-    invoke-direct {p0}, Lbr/com/thomas/assistente/MainActivity;->showCoverVerification()V
+    invoke-direct {p0}, Lbr/com/thomas/assistente/MainActivity;->refreshHiddenScreenAfterChange()V
     :unhideselected_done
     :try_end_unhideselected
     .catch Ljava/lang/Throwable; {:try_start_unhideselected .. :try_end_unhideselected} :unhideselected_catch
@@ -74471,7 +74471,7 @@
     const/4 v0, 0x0
     iput-object v0, p0, Lbr/com/thomas/assistente/MainActivity;->submittedTrackListKey:Lbr/com/thomas/assistente/MainActivity$TrackListCacheKey;
     invoke-direct {p0}, Lbr/com/thomas/assistente/MainActivity;->renderTracks()V
-    invoke-direct {p0}, Lbr/com/thomas/assistente/MainActivity;->showCoverVerification()V
+    invoke-direct {p0}, Lbr/com/thomas/assistente/MainActivity;->refreshHiddenScreenAfterChange()V
     :unhide_track_done
     :try_end_unhide_track
     .catch Ljava/lang/Throwable; {:try_start_unhide_track .. :try_end_unhide_track} :unhide_track_catch
@@ -74582,11 +74582,50 @@
     const/4 v0, 0x0
     iput-object v0, p0, Lbr/com/thomas/assistente/MainActivity;->submittedTrackListKey:Lbr/com/thomas/assistente/MainActivity$TrackListCacheKey;
     invoke-direct {p0}, Lbr/com/thomas/assistente/MainActivity;->renderTracks()V
+    invoke-direct {p0}, Lbr/com/thomas/assistente/MainActivity;->refreshHiddenScreenAfterChange()V
     :restore_done
     :try_end_restore
     .catch Ljava/lang/Throwable; {:try_start_restore .. :try_end_restore} :restore_catch
     return-void
     :restore_catch
+    move-exception v0
+    return-void
+.end method
+
+.method private final refreshHiddenScreenAfterChange()V
+    .locals 5
+    :try_start_refresh_hidden
+    iget-object v0, p0, Lbr/com/thomas/assistente/MainActivity;->hiddenTrackSelection:Ljava/util/HashSet;
+    if-eqz v0, :refresh_hidden_check
+    invoke-virtual {v0}, Ljava/util/HashSet;->clear()V
+    :refresh_hidden_check
+    sget-object v0, Lbr/com/thomas/assistente/AppTheme;->INSTANCE:Lbr/com/thomas/assistente/AppTheme;
+    move-object v1, p0
+    check-cast v1, Landroid/content/Context;
+    invoke-virtual {v0, v1}, Lbr/com/thomas/assistente/AppTheme;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
+    move-result-object v0
+    if-eqz v0, :refresh_hidden_empty
+    const-string v1, "hiddenTracks"
+    const/4 v2, 0x0
+    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getStringSet(Ljava/lang/String;Ljava/util/Set;)Ljava/util/Set;
+    move-result-object v0
+    if-eqz v0, :refresh_hidden_empty
+    invoke-interface {v0}, Ljava/util/Set;->isEmpty()Z
+    move-result v0
+    if-nez v0, :refresh_hidden_empty
+    iget-object v0, p0, Lbr/com/thomas/assistente/MainActivity;->listArea:Landroid/widget/LinearLayout;
+    if-eqz v0, :refresh_hidden_rebuild
+    invoke-virtual {v0}, Landroid/widget/LinearLayout;->removeAllViews()V
+    :refresh_hidden_rebuild
+    invoke-direct {p0}, Lbr/com/thomas/assistente/MainActivity;->showCoverVerification()V
+    goto :refresh_hidden_done
+    :refresh_hidden_empty
+    invoke-static {p0}, Lbr/com/thomas/assistente/MainActivity;->showCoverVerification$lambda$448(Lbr/com/thomas/assistente/MainActivity;)Lkotlin/Unit;
+    :refresh_hidden_done
+    :try_end_refresh_hidden
+    .catch Ljava/lang/Throwable; {:try_start_refresh_hidden .. :try_end_refresh_hidden} :refresh_hidden_catch
+    return-void
+    :refresh_hidden_catch
     move-exception v0
     return-void
 .end method
