@@ -73770,8 +73770,14 @@
     invoke-direct {v1, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
     const/16 v2, 0x10
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setGravity(I)V
-    invoke-direct {p0}, Lbr/com/thomas/assistente/MainActivity;->buildHiddenBackIcon()Landroid/widget/ImageView;
+    new-instance v2, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda0;
+    invoke-direct {v2, p0}, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda0;-><init>(Lbr/com/thomas/assistente/MainActivity;)V
+    const-string v3, "◉̸"
+    const-string v4, "Voltar"
+    invoke-direct {p0, v3, v4, v2}, Lbr/com/thomas/assistente/MainActivity;->textIcon(Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;)Landroid/widget/TextView;
     move-result-object v2
+    const v3, -0xd1195a
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTextColor(I)V
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
     new-instance v2, Landroid/widget/TextView;
     invoke-direct {v2, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
@@ -74025,10 +74031,9 @@
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTag(Ljava/lang/Object;)V
     const-string v2, "○"
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-    invoke-direct {p0, v0}, Lbr/com/thomas/assistente/MainActivity;->styleHiddenSelectButton(Landroid/widget/TextView;)V
     const/16 v2, 0x11
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setGravity(I)V
-    const/16 v2, 0x28
+    const/16 v2, 0x2c
     invoke-direct {p0, v2}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
     move-result v2
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
@@ -74043,110 +74048,6 @@
     .catch Ljava/lang/Throwable; {:try_start_selbtn .. :try_end_selbtn} :selbtn_catch
     return-void
     :selbtn_catch
-    move-exception v0
-    return-void
-.end method
-
-.method private final buildHiddenBackIcon()Landroid/widget/ImageView;
-    .locals 8
-    :try_start_hidden_icon
-    new-instance v0, Landroid/widget/ImageView;
-    invoke-direct {v0, p0}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
-    invoke-virtual {p0}, Lbr/com/thomas/assistente/MainActivity;->getResources()Landroid/content/res/Resources;
-    move-result-object v1
-    const-string v2, "ic_eye_off"
-    const-string v3, "drawable"
-    invoke-virtual {p0}, Lbr/com/thomas/assistente/MainActivity;->getPackageName()Ljava/lang/String;
-    move-result-object v4
-    invoke-virtual {v1, v2, v3, v4}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
-    move-result v1
-    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageResource(I)V
-    const/16 v1, 0x1c
-    invoke-direct {p0, v1}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
-    move-result v1
-    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
-    invoke-direct {v2, v1, v1}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-    const/16 v1, 0x8
-    invoke-direct {p0, v1}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
-    move-result v1
-    invoke-virtual {v2, v1, v1, v1, v1}, Landroid/view/ViewGroup$MarginLayoutParams;->setMargins(IIII)V
-    invoke-virtual {v0, v2}, Landroid/widget/ImageView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
-    new-instance v1, Lbr/com/thomas/assistente/HiddenScreenBackClickListener;
-    invoke-direct {v1, p0}, Lbr/com/thomas/assistente/HiddenScreenBackClickListener;-><init>(Lbr/com/thomas/assistente/MainActivity;)V
-    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-    goto :hidden_icon_done
-    :try_end_hidden_icon
-    .catch Ljava/lang/Throwable; {:try_start_hidden_icon .. :try_end_hidden_icon} :hidden_icon_catch
-    :hidden_icon_done
-    return-object v0
-    :hidden_icon_catch
-    move-exception v0
-    const/4 v0, 0x0
-    return-object v0
-.end method
-
-.method private final styleHiddenSelectButton(Landroid/widget/TextView;)V
-    .locals 2
-    :try_start_hidden_select_style
-    const/high16 v0, 0x41100000    # 9.0f
-    invoke-virtual {p1, v0}, Landroid/widget/TextView;->setTextSize(F)V
-    const/4 v0, 0x0
-    invoke-virtual {p1, v0}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
-    const v0, -0x333334
-    invoke-virtual {p1, v0}, Landroid/widget/TextView;->setTextColor(I)V
-    :try_end_hidden_select_style
-    .catch Ljava/lang/Throwable; {:try_start_hidden_select_style .. :try_end_hidden_select_style} :hidden_select_style_catch
-    return-void
-    :hidden_select_style_catch
-    move-exception v0
-    return-void
-.end method
-
-.method private final applyHiddenRowStyle(Landroid/widget/LinearLayout;Landroid/widget/ImageView;Landroid/widget/TextView;Landroid/widget/TextView;)V
-    .locals 8
-    :try_start_hidden_style
-    const/16 v0, 0x40
-    invoke-direct {p0, v0}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
-    move-result v0
-    invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->setMinimumHeight(I)V
-    new-instance v0, Landroid/graphics/drawable/GradientDrawable;
-    invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
-    const/4 v1, 0x0
-    invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
-    const/16 v1, 0x8
-    invoke-direct {p0, v1}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
-    move-result v1
-    int-to-float v1, v1
-    invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
-    invoke-virtual {p2, v0}, Landroid/widget/ImageView;->setBackground(Landroid/graphics/drawable/Drawable;)V
-    const/4 v0, 0x1
-    invoke-virtual {p2, v0}, Landroid/widget/ImageView;->setClipToOutline(Z)V
-    sget-object v0, Lbr/com/thomas/assistente/AppTheme;->INSTANCE:Lbr/com/thomas/assistente/AppTheme;
-    move-object v1, p0
-    check-cast v1, Landroid/content/Context;
-    invoke-virtual {v0, v1}, Lbr/com/thomas/assistente/AppTheme;->listTextSize(Landroid/content/Context;)F
-    move-result v2
-    invoke-virtual {p3, v2}, Landroid/widget/TextView;->setTextSize(F)V
-    invoke-virtual {v0, v1}, Lbr/com/thomas/assistente/AppTheme;->textPrimary(Landroid/content/Context;)I
-    move-result v2
-    invoke-virtual {p3, v2}, Landroid/widget/TextView;->setTextColor(I)V
-    const/4 v2, 0x1
-    invoke-virtual {p3, v2}, Landroid/widget/TextView;->setMaxLines(I)V
-    sget-object v2, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
-    invoke-virtual {p3, v2}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
-    const/high16 v2, 0x41700000    # 15.0f
-    invoke-virtual {p4, v2}, Landroid/widget/TextView;->setTextSize(F)V
-    invoke-virtual {v0, v1}, Lbr/com/thomas/assistente/AppTheme;->textSecondary(Landroid/content/Context;)I
-    move-result v0
-    invoke-virtual {p4, v0}, Landroid/widget/TextView;->setTextColor(I)V
-    const/4 v0, 0x1
-    invoke-virtual {p4, v0}, Landroid/widget/TextView;->setMaxLines(I)V
-    sget-object v0, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
-    invoke-virtual {p4, v0}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
-    :try_end_hidden_style
-    .catch Ljava/lang/Throwable; {:try_start_hidden_style .. :try_end_hidden_style} :hidden_style_catch
-    return-void
-    :hidden_style_catch
     move-exception v0
     return-void
 .end method
@@ -74174,7 +74075,7 @@
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
     const/4 v4, -0x2
     invoke-direct {v3, v2, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-    const/16 v2, 0xc
+    const/16 v2, 0x10
     invoke-direct {p0, v2}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
     move-result v2
     const/4 v5, 0x0
@@ -74189,16 +74090,17 @@
     invoke-virtual {p1}, Lbr/com/thomas/assistente/Track;->getTitle()Ljava/lang/String;
     move-result-object v6
     invoke-virtual {v3, v6}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-    move-object v6, v3
+    const/high16 v6, 0x41800000    # 16.0f
+    invoke-virtual {v3, v6}, Landroid/widget/TextView;->setTextSize(F)V
     invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
     new-instance v3, Landroid/widget/TextView;
     invoke-direct {v3, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
     invoke-direct {p0, p1}, Lbr/com/thomas/assistente/MainActivity;->displayArtist(Lbr/com/thomas/assistente/Track;)Ljava/lang/String;
     move-result-object v6
     invoke-virtual {v3, v6}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-    move-object v7, v3
+    const/high16 v6, 0x3f000000    # 0.5f
+    invoke-virtual {v3, v6}, Landroid/widget/TextView;->setAlpha(F)V
     invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-    invoke-direct {p0, v0, v1, v6, v7}, Lbr/com/thomas/assistente/MainActivity;->applyHiddenRowStyle(Landroid/widget/LinearLayout;Landroid/widget/ImageView;Landroid/widget/TextView;Landroid/widget/TextView;)V
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
     const/4 v6, 0x0
     const/high16 v7, 0x3f800000    # 1.0f
@@ -74366,13 +74268,13 @@
     if-eqz v4, :refreshgrp_unchecked
     const-string v4, "✓"
     invoke-virtual {v2, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-    const v4, 0xff2ee6a6
+    const v4, -0xffff01
     invoke-virtual {v2, v4}, Landroid/widget/TextView;->setTextColor(I)V
     goto :refreshgrp_sub
     :refreshgrp_unchecked
     const-string v4, "○"
     invoke-virtual {v2, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-    const v4, -0x333334
+    const v4, -0x1000000
     invoke-virtual {v2, v4}, Landroid/widget/TextView;->setTextColor(I)V
     :refreshgrp_sub
     instance-of v3, v2, Landroid/view/ViewGroup;
@@ -74440,7 +74342,7 @@
     const/4 v1, 0x0
     iput-object v1, p0, Lbr/com/thomas/assistente/MainActivity;->submittedTrackListKey:Lbr/com/thomas/assistente/MainActivity$TrackListCacheKey;
     invoke-direct {p0}, Lbr/com/thomas/assistente/MainActivity;->renderTracks()V
-    invoke-direct {p0}, Lbr/com/thomas/assistente/MainActivity;->refreshHiddenScreenAfterChange()V
+    invoke-direct {p0}, Lbr/com/thomas/assistente/MainActivity;->showCoverVerification()V
     :unhideselected_done
     :try_end_unhideselected
     .catch Ljava/lang/Throwable; {:try_start_unhideselected .. :try_end_unhideselected} :unhideselected_catch
@@ -74680,62 +74582,11 @@
     const/4 v0, 0x0
     iput-object v0, p0, Lbr/com/thomas/assistente/MainActivity;->submittedTrackListKey:Lbr/com/thomas/assistente/MainActivity$TrackListCacheKey;
     invoke-direct {p0}, Lbr/com/thomas/assistente/MainActivity;->renderTracks()V
-    invoke-direct {p0}, Lbr/com/thomas/assistente/MainActivity;->refreshHiddenScreenAfterChange()V
     :restore_done
     :try_end_restore
     .catch Ljava/lang/Throwable; {:try_start_restore .. :try_end_restore} :restore_catch
     return-void
     :restore_catch
-    move-exception v0
-    return-void
-.end method
-
-.method public final closeHiddenTracksScreen()V
-    .locals 2
-    :try_start_close_hidden
-    iget-object v0, p0, Lbr/com/thomas/assistente/MainActivity;->hiddenTrackSelection:Ljava/util/HashSet;
-    if-eqz v0, :close_hidden_action
-    invoke-virtual {v0}, Ljava/util/HashSet;->clear()V
-    :close_hidden_action
-    invoke-static {p0}, Lbr/com/thomas/assistente/MainActivity;->showCoverVerification$lambda$448(Lbr/com/thomas/assistente/MainActivity;)Lkotlin/Unit;
-    :try_end_close_hidden
-    .catch Ljava/lang/Throwable; {:try_start_close_hidden .. :try_end_close_hidden} :close_hidden_catch
-    return-void
-    :close_hidden_catch
-    move-exception v0
-    return-void
-.end method
-
-.method private final refreshHiddenScreenAfterChange()V
-    .locals 5
-    :try_start_refresh_hidden
-    iget-object v0, p0, Lbr/com/thomas/assistente/MainActivity;->hiddenTrackSelection:Ljava/util/HashSet;
-    if-eqz v0, :refresh_hidden_count
-    invoke-virtual {v0}, Ljava/util/HashSet;->clear()V
-    :refresh_hidden_count
-    sget-object v0, Lbr/com/thomas/assistente/AppTheme;->INSTANCE:Lbr/com/thomas/assistente/AppTheme;
-    move-object v1, p0
-    check-cast v1, Landroid/content/Context;
-    invoke-virtual {v0, v1}, Lbr/com/thomas/assistente/AppTheme;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
-    move-result-object v0
-    if-eqz v0, :refresh_hidden_close
-    const-string v1, "hiddenTracks"
-    const/4 v2, 0x0
-    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getStringSet(Ljava/lang/String;Ljava/util/Set;)Ljava/util/Set;
-    move-result-object v0
-    if-eqz v0, :refresh_hidden_close
-    invoke-interface {v0}, Ljava/util/Set;->isEmpty()Z
-    move-result v0
-    if-nez v0, :refresh_hidden_close
-    invoke-direct {p0}, Lbr/com/thomas/assistente/MainActivity;->showCoverVerification()V
-    goto :refresh_hidden_done
-    :refresh_hidden_close
-    invoke-virtual {p0}, Lbr/com/thomas/assistente/MainActivity;->closeHiddenTracksScreen()V
-    :refresh_hidden_done
-    :try_end_refresh_hidden
-    .catch Ljava/lang/Throwable; {:try_start_refresh_hidden .. :try_end_refresh_hidden} :refresh_hidden_catch
-    return-void
-    :refresh_hidden_catch
     move-exception v0
     return-void
 .end method
