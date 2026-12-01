@@ -73770,14 +73770,8 @@
     invoke-direct {v1, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
     const/16 v2, 0x10
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setGravity(I)V
-    new-instance v2, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda0;
-    invoke-direct {v2, p0}, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda0;-><init>(Lbr/com/thomas/assistente/MainActivity;)V
-    const-string v3, "◉̸"
-    const-string v4, "Voltar"
-    invoke-direct {p0, v3, v4, v2}, Lbr/com/thomas/assistente/MainActivity;->textIcon(Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;)Landroid/widget/TextView;
+    invoke-direct {p0}, Lbr/com/thomas/assistente/MainActivity;->buildHiddenBackIcon()Lbr/com/thomas/assistente/EyeOffView;
     move-result-object v2
-    const v3, -0xd1195a
-    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTextColor(I)V
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
     new-instance v2, Landroid/widget/TextView;
     invoke-direct {v2, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
@@ -73883,6 +73877,46 @@
     move-exception v0
     const/4 v0, 0x0
     return-object v0
+.end method
+
+.method private final buildHiddenBackIcon()Lbr/com/thomas/assistente/EyeOffView;
+    .locals 5
+    const/4 v0, 0x0
+    :try_start_hidden_back_icon
+    new-instance v0, Lbr/com/thomas/assistente/EyeOffView;
+    invoke-direct {v0, p0}, Lbr/com/thomas/assistente/EyeOffView;-><init>(Landroid/content/Context;)V
+    new-instance v1, Lbr/com/thomas/assistente/HiddenScreenBackClickListener;
+    invoke-direct {v1, p0}, Lbr/com/thomas/assistente/HiddenScreenBackClickListener;-><init>(Lbr/com/thomas/assistente/MainActivity;)V
+    invoke-virtual {v0, v1}, Lbr/com/thomas/assistente/EyeOffView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    const/16 v1, 0x1c
+    invoke-direct {p0, v1}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
+    move-result v1
+    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
+    invoke-direct {v2, v1, v1}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    const/16 v1, 0x8
+    invoke-direct {p0, v1}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
+    move-result v1
+    const/4 v3, 0x0
+    invoke-virtual {v2, v3, v3, v1, v3}, Landroid/view/ViewGroup$MarginLayoutParams;->setMargins(IIII)V
+    invoke-virtual {v0, v2}, Lbr/com/thomas/assistente/EyeOffView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+    :try_end_hidden_back_icon
+    .catch Ljava/lang/Throwable; {:try_start_hidden_back_icon .. :try_end_hidden_back_icon} :hidden_back_icon_catch
+    return-object v0
+    :hidden_back_icon_catch
+    move-exception v1
+    return-object v0
+.end method
+
+.method public final closeHiddenTracksScreen()V
+    .locals 1
+    :try_start_close_hidden_screen
+    invoke-static {p0}, Lbr/com/thomas/assistente/MainActivity;->showCoverVerification$lambda$448(Lbr/com/thomas/assistente/MainActivity;)Lkotlin/Unit;
+    :try_end_close_hidden_screen
+    .catch Ljava/lang/Throwable; {:try_start_close_hidden_screen .. :try_end_close_hidden_screen} :close_hidden_screen_catch
+    return-void
+    :close_hidden_screen_catch
+    move-exception v0
+    return-void
 .end method
 
 .method private final addHiddenTrackRows(Landroid/widget/LinearLayout;)V
