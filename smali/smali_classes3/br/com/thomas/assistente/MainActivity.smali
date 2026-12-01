@@ -73649,1178 +73649,157 @@
 .end method
 
 .method private final showCoverVerification()V
-    .locals 16
+    .locals 8
 
-    .line 2402
-    move-object/from16 v0, p0
-
-    iget-boolean v1, v0, Lbr/com/thomas/assistente/MainActivity;->coverRepairScreenOpen:Z
-
-    if-nez v1, :cond_0
-
-    invoke-direct {v0}, Lbr/com/thomas/assistente/MainActivity;->saveListPosition()V
-
-    .line 2403
-    :cond_0
-    const/4 v1, 0x1
-
-    iput-boolean v1, v0, Lbr/com/thomas/assistente/MainActivity;->coverRepairScreenOpen:Z
-
-    .line 2404
-    iget-object v2, v0, Lbr/com/thomas/assistente/MainActivity;->musicRecycler:Landroidx/recyclerview/widget/RecyclerView;
-
-    if-nez v2, :cond_1
-
-    const-string v2, "musicRecycler"
-
-    invoke-static {v2}, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V
-
+    :try_start_hidden_screen
+    iget-boolean v0, p0, Lbr/com/thomas/assistente/MainActivity;->coverRepairScreenOpen:Z
+    if-nez v0, :position_saved
+    invoke-direct {p0}, Lbr/com/thomas/assistente/MainActivity;->saveListPosition()V
+    :position_saved
+    const/4 v0, 0x1
+    iput-boolean v0, p0, Lbr/com/thomas/assistente/MainActivity;->coverRepairScreenOpen:Z
+    iget-object v1, p0, Lbr/com/thomas/assistente/MainActivity;->musicRecycler:Landroidx/recyclerview/widget/RecyclerView;
+    if-eqz v1, :skip_recycler
+    const/16 v2, 0x8
+    invoke-virtual {v1, v2}, Landroidx/recyclerview/widget/RecyclerView;->setVisibility(I)V
+    :skip_recycler
+    iget-object v1, p0, Lbr/com/thomas/assistente/MainActivity;->listArea:Landroid/widget/LinearLayout;
+    if-eqz v1, :hidden_screen_done
     const/4 v2, 0x0
-
-    :cond_1
-    const/16 v4, 0x8
-
-    invoke-virtual {v2, v4}, Landroidx/recyclerview/widget/RecyclerView;->setVisibility(I)V
-
-    .line 2405
-    iget-object v2, v0, Lbr/com/thomas/assistente/MainActivity;->listArea:Landroid/widget/LinearLayout;
-
-    const-string v5, "listArea"
-
-    if-nez v2, :cond_2
-
-    invoke-static {v5}, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V
-
-    const/4 v2, 0x0
-
-    :cond_2
-    const/4 v6, 0x0
-
-    invoke-virtual {v2, v6}, Landroid/widget/LinearLayout;->setVisibility(I)V
-
-    .line 2406
-    iget-object v2, v0, Lbr/com/thomas/assistente/MainActivity;->listArea:Landroid/widget/LinearLayout;
-
-    if-nez v2, :cond_3
-
-    invoke-static {v5}, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V
-
-    const/4 v2, 0x0
-
-    :cond_3
-    invoke-virtual {v2}, Landroid/widget/LinearLayout;->removeAllViews()V
-
-    .line 2408
-    new-instance v2, Landroid/widget/LinearLayout;
-
-    move-object v7, v0
-
-    check-cast v7, Landroid/content/Context;
-
-    invoke-direct {v2, v7}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-
-    move-object v7, v2
-
-    .local v7, "$this$showCoverVerification_u24lambda_u24446\\1":Landroid/widget/LinearLayout;
-    const/4 v8, 0x0
-
-    .line 2409
-    .local v8, "$i$a$-apply-MainActivity$showCoverVerification$page$1\\1\\2408\\0":I
-    invoke-virtual {v7, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
-
-    .line 2410
-    const/16 v9, 0x10
-
-    invoke-direct {v0, v9}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
-
-    move-result v10
-
-    const/16 v11, 0xc
-
-    invoke-direct {v0, v11}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
-
-    move-result v12
-
-    invoke-direct {v0, v9}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
-
-    move-result v13
-
-    invoke-direct {v0, v11}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
-
-    move-result v14
-
-    invoke-virtual {v7, v10, v12, v13, v14}, Landroid/widget/LinearLayout;->setPadding(IIII)V
-
-    .line 2411
-    nop
-
-    .line 2408
-    .end local v7    # "$this$showCoverVerification_u24lambda_u24446\\1":Landroid/widget/LinearLayout;
-    .end local v8    # "$i$a$-apply-MainActivity$showCoverVerification$page$1\\1\\2408\\0":I
-    nop
-
-    .line 2412
-    .local v2, "page":Landroid/widget/LinearLayout;
-    new-instance v7, Landroid/widget/LinearLayout;
-
-    move-object v8, v0
-
-    check-cast v8, Landroid/content/Context;
-
-    invoke-direct {v7, v8}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-
-    move-object v8, v7
-
-    .local v8, "$this$showCoverVerification_u24lambda_u24447\\2":Landroid/widget/LinearLayout;
-    const/4 v10, 0x0
-
-    .line 2413
-    .local v10, "$i$a$-apply-MainActivity$showCoverVerification$header$1\\2\\2412\\0":I
-    invoke-virtual {v8, v9}, Landroid/widget/LinearLayout;->setGravity(I)V
-
-    .line 2414
-    nop
-
-    .line 2412
-    .end local v8    # "$this$showCoverVerification_u24lambda_u24447\\2":Landroid/widget/LinearLayout;
-    .end local v10    # "$i$a$-apply-MainActivity$showCoverVerification$header$1\\2\\2412\\0":I
-    nop
-
-    .line 2415
-    .local v7, "header":Landroid/widget/LinearLayout;
-    new-instance v8, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda0;
-
-    invoke-direct {v8, v0}, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda0;-><init>(Lbr/com/thomas/assistente/MainActivity;)V
-
-    const-string v10, "\u2039"
-
-    const-string v12, "Voltar"
-
-    invoke-direct {v0, v10, v12, v8}, Lbr/com/thomas/assistente/MainActivity;->textIcon(Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;)Landroid/widget/TextView;
-
-    move-result-object v8
-
-    check-cast v8, Landroid/view/View;
-
-    invoke-virtual {v7, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 2424
-    new-instance v8, Landroid/widget/TextView;
-
-    move-object v10, v0
-
-    check-cast v10, Landroid/content/Context;
-
-    invoke-direct {v8, v10}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-
-    move-object v10, v8
-
-    .local v10, "$this$showCoverVerification_u24lambda_u24449\\3":Landroid/widget/TextView;
-    const/4 v12, 0x0
-
-    .line 2425
-    .local v12, "$i$a$-apply-MainActivity$showCoverVerification$2\\3\\2424\\0":I
-    const-string v13, "Verificar capas"
-
-    check-cast v13, Ljava/lang/CharSequence;
-
-    invoke-virtual {v10, v13}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 2426
-    const/high16 v13, 0x41a00000    # 20.0f
-
-    invoke-virtual {v10, v13}, Landroid/widget/TextView;->setTextSize(F)V
-
-    .line 2427
-    sget-object v13, Lbr/com/thomas/assistente/AppTheme;->INSTANCE:Lbr/com/thomas/assistente/AppTheme;
-
-    move-object v14, v0
-
-    check-cast v14, Landroid/content/Context;
-
-    invoke-virtual {v13, v14}, Lbr/com/thomas/assistente/AppTheme;->font(Landroid/content/Context;)Landroid/graphics/Typeface;
-
-    move-result-object v13
-
-    invoke-virtual {v10, v13}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
-
-    .line 2428
-    sget-object v13, Lbr/com/thomas/assistente/AppTheme;->INSTANCE:Lbr/com/thomas/assistente/AppTheme;
-
-    move-object v14, v0
-
-    check-cast v14, Landroid/content/Context;
-
-    invoke-virtual {v13, v14}, Lbr/com/thomas/assistente/AppTheme;->textPrimary(Landroid/content/Context;)I
-
-    move-result v13
-
-    invoke-virtual {v10, v13}, Landroid/widget/TextView;->setTextColor(I)V
-
-    .line 2429
-    invoke-direct {v0, v11}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
-
-    move-result v13
-
-    invoke-virtual {v10, v13, v6, v6, v6}, Landroid/widget/TextView;->setPadding(IIII)V
-
-    .line 2430
-    nop
-
-    .line 2424
-    .end local v10    # "$this$showCoverVerification_u24lambda_u24449\\3":Landroid/widget/TextView;
-    .end local v12    # "$i$a$-apply-MainActivity$showCoverVerification$2\\3\\2424\\0":I
-    check-cast v8, Landroid/view/View;
-
-    invoke-virtual {v7, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 2431
-    move-object v8, v7
-
-    check-cast v8, Landroid/view/View;
-
-    new-instance v10, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/16 v12, 0x34
-
-    invoke-direct {v0, v12}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
-
-    move-result v12
-
-    const/4 v13, -0x1
-
-    invoke-direct {v10, v13, v12}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    check-cast v10, Landroid/view/ViewGroup$LayoutParams;
-
-    invoke-virtual {v2, v8, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 2433
-    new-instance v8, Landroid/widget/TextView;
-
-    move-object v10, v0
-
-    check-cast v10, Landroid/content/Context;
-
-    invoke-direct {v8, v10}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-
-    move-object v10, v8
-
-    .local v10, "$this$showCoverVerification_u24lambda_u24450\\4":Landroid/widget/TextView;
-    const/4 v12, 0x0
-
-    .line 2434
-    .local v12, "$i$a$-apply-MainActivity$showCoverVerification$3\\4\\2433\\0":I
-    sget-object v14, Lbr/com/thomas/assistente/CoverRepair;->INSTANCE:Lbr/com/thomas/assistente/CoverRepair;
-
-    move-object v15, v0
-
-    check-cast v15, Landroid/content/Context;
-
-    invoke-virtual {v14, v15}, Lbr/com/thomas/assistente/CoverRepair;->lastAnalysis(Landroid/content/Context;)Ljava/lang/String;
-
-    move-result-object v14
-
-    check-cast v14, Ljava/lang/CharSequence;
-
-    invoke-virtual {v10, v14}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 2435
-    const/high16 v14, 0x41500000    # 13.0f
-
-    invoke-virtual {v10, v14}, Landroid/widget/TextView;->setTextSize(F)V
-
-    .line 2436
-    sget-object v15, Lbr/com/thomas/assistente/AppTheme;->INSTANCE:Lbr/com/thomas/assistente/AppTheme;
-
-    move-object v13, v0
-
-    check-cast v13, Landroid/content/Context;
-
-    invoke-virtual {v15, v13}, Lbr/com/thomas/assistente/AppTheme;->font(Landroid/content/Context;)Landroid/graphics/Typeface;
-
-    move-result-object v13
-
-    invoke-virtual {v10, v13}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
-
-    .line 2437
-    sget-object v13, Lbr/com/thomas/assistente/AppTheme;->INSTANCE:Lbr/com/thomas/assistente/AppTheme;
-
-    move-object v15, v0
-
-    check-cast v15, Landroid/content/Context;
-
-    invoke-virtual {v13, v15}, Lbr/com/thomas/assistente/AppTheme;->textSecondary(Landroid/content/Context;)I
-
-    move-result v13
-
-    invoke-virtual {v10, v13}, Landroid/widget/TextView;->setTextColor(I)V
-
-    .line 2438
-    const/4 v13, 0x4
-
-    invoke-direct {v0, v13}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
-
-    move-result v13
-
-    const/16 v15, 0xa
-
-    invoke-direct {v0, v15}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
-
-    move-result v15
-
-    invoke-virtual {v10, v6, v13, v6, v15}, Landroid/widget/TextView;->setPadding(IIII)V
-
-    .line 2439
-    nop
-
-    .line 2433
-    .end local v10    # "$this$showCoverVerification_u24lambda_u24450\\4":Landroid/widget/TextView;
-    .end local v12    # "$i$a$-apply-MainActivity$showCoverVerification$3\\4\\2433\\0":I
-    check-cast v8, Landroid/view/View;
-
-    invoke-virtual {v2, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 2440
-    new-instance v8, Landroid/widget/TextView;
-
-    move-object v10, v0
-
-    check-cast v10, Landroid/content/Context;
-
-    invoke-direct {v8, v10}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-
-    move-object v10, v8
-
-    .local v10, "$this$showCoverVerification_u24lambda_u24451\\5":Landroid/widget/TextView;
-    const/4 v12, 0x0
-
-    .line 2441
-    .local v12, "$i$a$-apply-MainActivity$showCoverVerification$4\\5\\2440\\0":I
-    invoke-virtual {v10, v14}, Landroid/widget/TextView;->setTextSize(F)V
-
-    .line 2442
-    sget-object v13, Lbr/com/thomas/assistente/AppTheme;->INSTANCE:Lbr/com/thomas/assistente/AppTheme;
-
-    move-object v15, v0
-
-    check-cast v15, Landroid/content/Context;
-
-    invoke-virtual {v13, v15}, Lbr/com/thomas/assistente/AppTheme;->font(Landroid/content/Context;)Landroid/graphics/Typeface;
-
-    move-result-object v13
-
-    invoke-virtual {v10, v13}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
-
-    .line 2443
-    sget-object v13, Lbr/com/thomas/assistente/AppTheme;->INSTANCE:Lbr/com/thomas/assistente/AppTheme;
-
-    move-object v15, v0
-
-    check-cast v15, Landroid/content/Context;
-
-    invoke-virtual {v13, v15}, Lbr/com/thomas/assistente/AppTheme;->textSecondary(Landroid/content/Context;)I
-
-    move-result v13
-
-    invoke-virtual {v10, v13}, Landroid/widget/TextView;->setTextColor(I)V
-
-    .line 2444
-    invoke-virtual {v10, v4}, Landroid/widget/TextView;->setVisibility(I)V
-
-    .line 2445
-    nop
-
-    .line 2440
-    .end local v10    # "$this$showCoverVerification_u24lambda_u24451\\5":Landroid/widget/TextView;
-    .end local v12    # "$i$a$-apply-MainActivity$showCoverVerification$4\\5\\2440\\0":I
-    iput-object v8, v0, Lbr/com/thomas/assistente/MainActivity;->coverRepairMessage:Landroid/widget/TextView;
-
-    .line 2446
-    iget-object v8, v0, Lbr/com/thomas/assistente/MainActivity;->coverRepairMessage:Landroid/widget/TextView;
-
-    check-cast v8, Landroid/view/View;
-
-    invoke-virtual {v2, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 2448
-    new-instance v8, Landroid/widget/LinearLayout;
-
-    move-object v10, v0
-
-    check-cast v10, Landroid/content/Context;
-
-    invoke-direct {v8, v10}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-
-    move-object v10, v8
-
-    .local v10, "$this$showCoverVerification_u24lambda_u24452\\6":Landroid/widget/LinearLayout;
-    const/4 v12, 0x0
-
-    .line 2449
-    .local v12, "$i$a$-apply-MainActivity$showCoverVerification$actions$1\\6\\2448\\0":I
-    invoke-virtual {v10, v9}, Landroid/widget/LinearLayout;->setGravity(I)V
-
-    .line 2450
-    nop
-
-    .line 2448
-    .end local v10    # "$this$showCoverVerification_u24lambda_u24452\\6":Landroid/widget/LinearLayout;
-    .end local v12    # "$i$a$-apply-MainActivity$showCoverVerification$actions$1\\6\\2448\\0":I
-    nop
-
-    .line 2451
-    .local v8, "actions":Landroid/widget/LinearLayout;
-    new-instance v10, Landroid/widget/TextView;
-
-    move-object v12, v0
-
-    check-cast v12, Landroid/content/Context;
-
-    invoke-direct {v10, v12}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-
-    move-object v12, v10
-
-    .local v12, "$this$showCoverVerification_u24lambda_u24454\\7":Landroid/widget/TextView;
-    const/4 v13, 0x0
-
-    .line 2452
-    .local v13, "$i$a$-apply-MainActivity$showCoverVerification$5\\7\\2451\\0":I
-    iget-boolean v15, v0, Lbr/com/thomas/assistente/MainActivity;->coverRepairRunning:Z
-
-    if-eqz v15, :cond_4
-
-    const-string v15, "Cancelar"
-
-    goto :goto_0
-
-    :cond_4
-    const-string v15, "Analisar"
-
-    :goto_0
-    check-cast v15, Ljava/lang/CharSequence;
-
-    invoke-virtual {v12, v15}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 2453
-    const/16 v15, 0x11
-
-    invoke-virtual {v12, v15}, Landroid/widget/TextView;->setGravity(I)V
-
-    .line 2454
-    const/high16 v9, 0x41700000    # 15.0f
-
-    invoke-virtual {v12, v9}, Landroid/widget/TextView;->setTextSize(F)V
-
-    .line 2455
-    sget-object v9, Lbr/com/thomas/assistente/AppTheme;->INSTANCE:Lbr/com/thomas/assistente/AppTheme;
-
-    move-object v3, v0
-
-    check-cast v3, Landroid/content/Context;
-
-    invoke-virtual {v9, v3}, Lbr/com/thomas/assistente/AppTheme;->font(Landroid/content/Context;)Landroid/graphics/Typeface;
-
-    move-result-object v3
-
-    invoke-virtual {v12, v3}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
-
-    .line 2456
-    sget-object v3, Lbr/com/thomas/assistente/AppTheme;->INSTANCE:Lbr/com/thomas/assistente/AppTheme;
-
-    move-object v9, v0
-
-    check-cast v9, Landroid/content/Context;
-
-    invoke-virtual {v3, v9}, Lbr/com/thomas/assistente/AppTheme;->textPrimary(Landroid/content/Context;)I
-
-    move-result v3
-
-    invoke-virtual {v12, v3}, Landroid/widget/TextView;->setTextColor(I)V
-
-    .line 2457
-    sget-object v3, Lbr/com/thomas/assistente/AppTheme;->INSTANCE:Lbr/com/thomas/assistente/AppTheme;
-
-    move-object v9, v0
-
-    check-cast v9, Landroid/content/Context;
-
-    invoke-virtual {v3, v9}, Lbr/com/thomas/assistente/AppTheme;->accent(Landroid/content/Context;)I
-
-    move-result v3
-
-    const/16 v9, 0x18
-
-    invoke-direct {v0, v3, v9}, Lbr/com/thomas/assistente/MainActivity;->roundBg(II)Landroid/graphics/drawable/GradientDrawable;
-
-    move-result-object v3
-
-    check-cast v3, Landroid/graphics/drawable/Drawable;
-
-    invoke-virtual {v12, v3}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    .line 2458
-    new-instance v3, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda111;
-
-    invoke-direct {v3, v0}, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda111;-><init>(Lbr/com/thomas/assistente/MainActivity;)V
-
-    invoke-virtual {v12, v3}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    .line 2464
-    nop
-
-    .line 2451
-    .end local v12    # "$this$showCoverVerification_u24lambda_u24454\\7":Landroid/widget/TextView;
-    .end local v13    # "$i$a$-apply-MainActivity$showCoverVerification$5\\7\\2451\\0":I
-    check-cast v10, Landroid/view/View;
-
-    .line 2464
-    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/16 v12, 0x82
-
-    invoke-direct {v0, v12}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
-
-    move-result v12
-
-    const/16 v13, 0x2e
-
-    invoke-direct {v0, v13}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
-
-    move-result v1
-
-    invoke-direct {v3, v12, v1}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    check-cast v3, Landroid/view/ViewGroup$LayoutParams;
-
-    .line 2451
-    invoke-virtual {v8, v10, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 2465
-    new-instance v1, Landroid/widget/TextView;
-
-    move-object v3, v0
-
-    check-cast v3, Landroid/content/Context;
-
-    invoke-direct {v1, v3}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-
-    move-object v3, v1
-
-    .local v3, "$this$showCoverVerification_u24lambda_u24456\\8":Landroid/widget/TextView;
-    const/4 v10, 0x0
-
-    .line 2466
-    .local v10, "$i$a$-apply-MainActivity$showCoverVerification$6\\8\\2465\\0":I
-    const-string v12, "Embutir capas nos arquivos"
-
-    check-cast v12, Ljava/lang/CharSequence;
-
-    invoke-virtual {v3, v12}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 2467
-    invoke-virtual {v3, v15}, Landroid/widget/TextView;->setGravity(I)V
-
-    .line 2468
-    invoke-virtual {v3, v14}, Landroid/widget/TextView;->setTextSize(F)V
-
-    .line 2469
-    sget-object v12, Lbr/com/thomas/assistente/AppTheme;->INSTANCE:Lbr/com/thomas/assistente/AppTheme;
-
-    move-object v15, v0
-
-    check-cast v15, Landroid/content/Context;
-
-    invoke-virtual {v12, v15}, Lbr/com/thomas/assistente/AppTheme;->font(Landroid/content/Context;)Landroid/graphics/Typeface;
-
-    move-result-object v12
-
-    invoke-virtual {v3, v12}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
-
-    .line 2470
-    sget-object v12, Lbr/com/thomas/assistente/AppTheme;->INSTANCE:Lbr/com/thomas/assistente/AppTheme;
-
-    move-object v15, v0
-
-    check-cast v15, Landroid/content/Context;
-
-    invoke-virtual {v12, v15}, Lbr/com/thomas/assistente/AppTheme;->textPrimary(Landroid/content/Context;)I
-
-    move-result v12
-
-    invoke-virtual {v3, v12}, Landroid/widget/TextView;->setTextColor(I)V
-
-    .line 2471
-    sget-object v12, Lbr/com/thomas/assistente/AppTheme;->INSTANCE:Lbr/com/thomas/assistente/AppTheme;
-
-    move-object v15, v0
-
-    check-cast v15, Landroid/content/Context;
-
-    invoke-virtual {v12, v15}, Lbr/com/thomas/assistente/AppTheme;->surface(Landroid/content/Context;)I
-
-    move-result v12
-
-    invoke-direct {v0, v12, v9}, Lbr/com/thomas/assistente/MainActivity;->roundBg(II)Landroid/graphics/drawable/GradientDrawable;
-
-    move-result-object v9
-
-    check-cast v9, Landroid/graphics/drawable/Drawable;
-
-    invoke-virtual {v3, v9}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    .line 2472
-    invoke-direct {v0, v11}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
-
-    move-result v9
-
-    invoke-direct {v0, v11}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
-
-    move-result v12
-
-    invoke-virtual {v3, v9, v6, v12, v6}, Landroid/widget/TextView;->setPadding(IIII)V
-
-    .line 2473
-    new-instance v9, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda222;
-
-    invoke-direct {v9, v0}, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda222;-><init>(Lbr/com/thomas/assistente/MainActivity;)V
-
-    invoke-virtual {v3, v9}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    .line 2474
-    nop
-
-    .line 2465
-    .end local v3    # "$this$showCoverVerification_u24lambda_u24456\\8":Landroid/widget/TextView;
-    .end local v10    # "$i$a$-apply-MainActivity$showCoverVerification$6\\8\\2465\\0":I
-    check-cast v1, Landroid/view/View;
-
-    .line 2474
-    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
-
-    invoke-direct {v0, v13}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
-
-    move-result v9
-
-    const/4 v10, -0x2
-
-    invoke-direct {v3, v10, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    .line 6842
-    move-object v9, v3
-
-    .local v9, "$this$showCoverVerification_u24lambda_u24457\\9":Landroid/widget/LinearLayout$LayoutParams;
-    const/4 v12, 0x0
-
-    .line 2474
-    .local v12, "$i$a$-apply-MainActivity$showCoverVerification$7\\9\\2474\\0":I
-    invoke-direct {v0, v4}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
-
-    move-result v15
-
-    iput v15, v9, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
-
-    .end local v9    # "$this$showCoverVerification_u24lambda_u24457\\9":Landroid/widget/LinearLayout$LayoutParams;
-    .end local v12    # "$i$a$-apply-MainActivity$showCoverVerification$7\\9\\2474\\0":I
-    sget-object v9, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
-
-    check-cast v3, Landroid/view/ViewGroup$LayoutParams;
-
-    .line 2465
-    invoke-virtual {v8, v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 2475
-    new-instance v1, Landroid/widget/TextView;
-
-    move-object v3, v0
-
-    check-cast v3, Landroid/content/Context;
-
-    invoke-direct {v1, v3}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-
-    move-object v3, v1
-
-    .local v3, "$this$showCoverVerification_u24lambda_u24458\\10":Landroid/widget/TextView;
-    const/4 v9, 0x0
-
-    .line 2476
-    .local v9, "$i$a$-apply-MainActivity$showCoverVerification$8\\10\\2475\\0":I
-    iget-boolean v12, v0, Lbr/com/thomas/assistente/MainActivity;->coverRepairRunning:Z
-
-    if-eqz v12, :cond_5
-
-    const-string v12, "Analisando\u2026"
-
-    goto :goto_1
-
-    :cond_5
-    const-string v12, ""
-
-    :goto_1
-    check-cast v12, Ljava/lang/CharSequence;
-
-    invoke-virtual {v3, v12}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 2477
-    invoke-virtual {v3, v14}, Landroid/widget/TextView;->setTextSize(F)V
-
-    .line 2478
-    sget-object v12, Lbr/com/thomas/assistente/AppTheme;->INSTANCE:Lbr/com/thomas/assistente/AppTheme;
-
-    move-object v14, v0
-
-    check-cast v14, Landroid/content/Context;
-
-    invoke-virtual {v12, v14}, Lbr/com/thomas/assistente/AppTheme;->font(Landroid/content/Context;)Landroid/graphics/Typeface;
-
-    move-result-object v12
-
-    invoke-virtual {v3, v12}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
-
-    .line 2479
-    sget-object v12, Lbr/com/thomas/assistente/AppTheme;->INSTANCE:Lbr/com/thomas/assistente/AppTheme;
-
-    move-object v14, v0
-
-    check-cast v14, Landroid/content/Context;
-
-    invoke-virtual {v12, v14}, Lbr/com/thomas/assistente/AppTheme;->textSecondary(Landroid/content/Context;)I
-
-    move-result v12
-
-    invoke-virtual {v3, v12}, Landroid/widget/TextView;->setTextColor(I)V
-
-    .line 2480
-    invoke-direct {v0, v11}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
-
-    move-result v11
-
-    invoke-virtual {v3, v11, v6, v6, v6}, Landroid/widget/TextView;->setPadding(IIII)V
-
-    .line 2481
-    nop
-
-    .line 2475
-    .end local v3    # "$this$showCoverVerification_u24lambda_u24458\\10":Landroid/widget/TextView;
-    .end local v9    # "$i$a$-apply-MainActivity$showCoverVerification$8\\10\\2475\\0":I
-    iput-object v1, v0, Lbr/com/thomas/assistente/MainActivity;->coverRepairProgressText:Landroid/widget/TextView;
-
-    .line 2482
-    iget-object v1, v0, Lbr/com/thomas/assistente/MainActivity;->coverRepairProgressText:Landroid/widget/TextView;
-
-    check-cast v1, Landroid/view/View;
-
-    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/high16 v9, 0x3f800000    # 1.0f
-
-    invoke-direct {v3, v6, v10, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
-
-    check-cast v3, Landroid/view/ViewGroup$LayoutParams;
-
-    invoke-virtual {v8, v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 2483
-    move-object v1, v8
-
-    check-cast v1, Landroid/view/View;
-
-    invoke-virtual {v2, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 2484
-    new-instance v1, Landroid/widget/LinearLayout;
-
-    move-object v3, v0
-
-    check-cast v3, Landroid/content/Context;
-
-    invoke-direct {v1, v3}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-
-    move-object v3, v1
-
-    .local v3, "$this$showCoverVerification_u24lambda_u24459\\11":Landroid/widget/LinearLayout;
-    const/4 v10, 0x0
-
-    .line 2485
-    .local v10, "$i$a$-apply-MainActivity$showCoverVerification$extraActions$1\\11\\2484\\0":I
-    const/4 v11, 0x1
-
-    invoke-virtual {v3, v11}, Landroid/widget/LinearLayout;->setOrientation(I)V
-
-    .line 2486
-    invoke-direct {v0, v4}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
-
-    move-result v11
-
-    invoke-direct {v0, v4}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
-
-    move-result v12
-
-    invoke-virtual {v3, v6, v11, v6, v12}, Landroid/widget/LinearLayout;->setPadding(IIII)V
-
-    .line 2487
-    nop
-
-    .line 2484
-    .end local v3    # "$this$showCoverVerification_u24lambda_u24459\\11":Landroid/widget/LinearLayout;
-    .end local v10    # "$i$a$-apply-MainActivity$showCoverVerification$extraActions$1\\11\\2484\\0":I
-    nop
-
-    .line 2488
-    .local v1, "extraActions":Landroid/widget/LinearLayout;
-    new-instance v3, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda300;
-
-    invoke-direct {v3, v0}, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda300;-><init>(Lbr/com/thomas/assistente/MainActivity;)V
-
-    const-string v10, "Diagn\u00f3stico de capas"
-
-    invoke-direct {v0, v10, v3}, Lbr/com/thomas/assistente/MainActivity;->repairAction(Ljava/lang/String;Lkotlin/jvm/functions/Function0;)Landroid/widget/TextView;
-
-    move-result-object v3
-
-    check-cast v3, Landroid/view/View;
-
-    invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 2491
-    new-instance v3, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda311;
-
-    invoke-direct {v3, v0}, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda311;-><init>(Lbr/com/thomas/assistente/MainActivity;)V
-
-    const-string v10, "Corrigir nomes e artistas"
-
-    invoke-direct {v0, v10, v3}, Lbr/com/thomas/assistente/MainActivity;->repairAction(Ljava/lang/String;Lkotlin/jvm/functions/Function0;)Landroid/widget/TextView;
-
-    move-result-object v3
-
-    check-cast v3, Landroid/view/View;
-
-    invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 2494
-    new-instance v3, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda322;
-
-    invoke-direct {v3, v0}, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda322;-><init>(Lbr/com/thomas/assistente/MainActivity;)V
-
-    const-string v10, "Limpar capas da galeria"
-
-    invoke-direct {v0, v10, v3}, Lbr/com/thomas/assistente/MainActivity;->repairAction(Ljava/lang/String;Lkotlin/jvm/functions/Function0;)Landroid/widget/TextView;
-
-    move-result-object v3
-
-    check-cast v3, Landroid/view/View;
-
-    invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 2497
-    move-object v3, v1
-
-    check-cast v3, Landroid/view/View;
-
-    invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 2498
-    new-instance v3, Landroid/widget/ProgressBar;
-
-    move-object v10, v0
-
-    check-cast v10, Landroid/content/Context;
-
-    .line 2499
-    nop
-
-    .line 2498
-    const v11, 0x1010078
-
-    const/4 v12, 0x0
-
-    invoke-direct {v3, v10, v12, v11}, Landroid/widget/ProgressBar;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
-
-    .line 2499
-    move-object v10, v3
-
-    .local v10, "$this$showCoverVerification_u24lambda_u24463\\12":Landroid/widget/ProgressBar;
-    const/4 v11, 0x0
-
-    .line 2500
-    .local v11, "$i$a$-apply-MainActivity$showCoverVerification$12\\12\\2499\\0":I
-    iget-object v14, v0, Lbr/com/thomas/assistente/MainActivity;->tracks:Ljava/util/List;
-
-    invoke-interface {v14}, Ljava/util/List;->size()I
-
-    move-result v14
-
-    const/4 v15, 0x1
-
-    invoke-static {v14, v15}, Lkotlin/ranges/RangesKt;->coerceAtLeast(II)I
-
-    move-result v14
-
-    invoke-virtual {v10, v14}, Landroid/widget/ProgressBar;->setMax(I)V
-
-    .line 2501
-    invoke-virtual {v10, v6}, Landroid/widget/ProgressBar;->setProgress(I)V
-
-    .line 2502
-    sget-object v14, Lbr/com/thomas/assistente/AppTheme;->INSTANCE:Lbr/com/thomas/assistente/AppTheme;
-
-    move-object v15, v0
-
-    check-cast v15, Landroid/content/Context;
-
-    invoke-virtual {v14, v15}, Lbr/com/thomas/assistente/AppTheme;->accent(Landroid/content/Context;)I
-
-    move-result v14
-
-    invoke-static {v14}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
-
-    move-result-object v14
-
-    invoke-virtual {v10, v14}, Landroid/widget/ProgressBar;->setProgressTintList(Landroid/content/res/ColorStateList;)V
-
-    .line 2503
-    iget-boolean v14, v0, Lbr/com/thomas/assistente/MainActivity;->coverRepairRunning:Z
-
-    if-eqz v14, :cond_6
-
-    move v14, v6
-
-    goto :goto_2
-
-    :cond_6
-    move v14, v4
-
-    :goto_2
-    invoke-virtual {v10, v14}, Landroid/widget/ProgressBar;->setVisibility(I)V
-
-    .line 2504
-    nop
-
-    .line 2499
-    .end local v10    # "$this$showCoverVerification_u24lambda_u24463\\12":Landroid/widget/ProgressBar;
-    .end local v11    # "$i$a$-apply-MainActivity$showCoverVerification$12\\12\\2499\\0":I
-    nop
-
-    .line 2498
-    iput-object v3, v0, Lbr/com/thomas/assistente/MainActivity;->coverRepairProgress:Landroid/widget/ProgressBar;
-
-    .line 2505
-    iget-object v3, v0, Lbr/com/thomas/assistente/MainActivity;->coverRepairProgress:Landroid/widget/ProgressBar;
-
-    check-cast v3, Landroid/view/View;
-
-    new-instance v10, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/4 v11, 0x5
-
-    invoke-direct {v0, v11}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
-
-    move-result v11
-
-    const/4 v14, -0x1
-
-    invoke-direct {v10, v14, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    check-cast v10, Landroid/view/ViewGroup$LayoutParams;
-
-    invoke-virtual {v2, v3, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 2507
+    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setVisibility(I)V
+    invoke-virtual {v1}, Landroid/widget/LinearLayout;->removeAllViews()V
     new-instance v3, Landroid/widget/LinearLayout;
-
-    move-object v10, v0
-
-    check-cast v10, Landroid/content/Context;
-
-    invoke-direct {v3, v10}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-
-    move-object v10, v3
-
-    .local v10, "$this$showCoverVerification_u24lambda_u24464\\13":Landroid/widget/LinearLayout;
-    const/4 v11, 0x0
-
-    .line 2508
-    .local v11, "$i$a$-apply-MainActivity$showCoverVerification$buttons$1\\13\\2507\\0":I
-    const/16 v14, 0x10
-
-    invoke-virtual {v10, v14}, Landroid/widget/LinearLayout;->setGravity(I)V
-
-    .line 2509
-    nop
-
-    .line 2507
-    .end local v10    # "$this$showCoverVerification_u24lambda_u24464\\13":Landroid/widget/LinearLayout;
-    .end local v11    # "$i$a$-apply-MainActivity$showCoverVerification$buttons$1\\13\\2507\\0":I
-    nop
-
-    .line 2510
-    .local v3, "buttons":Landroid/widget/LinearLayout;
-    new-instance v10, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda333;
-
-    invoke-direct {v10, v0}, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda333;-><init>(Lbr/com/thomas/assistente/MainActivity;)V
-
-    const-string v11, "Aplicar todas"
-
-    invoke-direct {v0, v11, v10}, Lbr/com/thomas/assistente/MainActivity;->repairAction(Ljava/lang/String;Lkotlin/jvm/functions/Function0;)Landroid/widget/TextView;
-
-    move-result-object v10
-
-    check-cast v10, Landroid/view/View;
-
-    .line 2512
-    new-instance v11, Landroid/widget/LinearLayout$LayoutParams;
-
-    invoke-direct {v0, v13}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
-
-    move-result v14
-
-    invoke-direct {v11, v6, v14, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
-
-    check-cast v11, Landroid/view/ViewGroup$LayoutParams;
-
-    .line 2510
-    invoke-virtual {v3, v10, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 2513
-    new-instance v10, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda344;
-
-    invoke-direct {v10, v0}, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda344;-><init>(Lbr/com/thomas/assistente/MainActivity;)V
-
-    const-string v11, "Aplicar s\u00f3 encontradas"
-
-    invoke-direct {v0, v11, v10}, Lbr/com/thomas/assistente/MainActivity;->repairAction(Ljava/lang/String;Lkotlin/jvm/functions/Function0;)Landroid/widget/TextView;
-
-    move-result-object v10
-
-    check-cast v10, Landroid/view/View;
-
-    .line 2517
-    new-instance v11, Landroid/widget/LinearLayout$LayoutParams;
-
-    invoke-direct {v0, v13}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
-
-    move-result v13
-
-    invoke-direct {v11, v6, v13, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
-
-    .line 6842
-    move-object v13, v11
-
-    .local v13, "$this$showCoverVerification_u24lambda_u24469\\14":Landroid/widget/LinearLayout$LayoutParams;
-    const/4 v14, 0x0
-
-    .line 2517
-    .local v14, "$i$a$-apply-MainActivity$showCoverVerification$15\\14\\2517\\0":I
-    invoke-direct {v0, v4}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
-
-    move-result v4
-
-    iput v4, v13, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
-
-    .end local v13    # "$this$showCoverVerification_u24lambda_u24469\\14":Landroid/widget/LinearLayout$LayoutParams;
-    .end local v14    # "$i$a$-apply-MainActivity$showCoverVerification$15\\14\\2517\\0":I
-    sget-object v4, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
-
-    check-cast v11, Landroid/view/ViewGroup$LayoutParams;
-
-    .line 2513
-    invoke-virtual {v3, v10, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 2518
-    move-object v4, v3
-
-    check-cast v4, Landroid/view/View;
-
-    invoke-virtual {v2, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 2520
-    new-instance v4, Landroid/widget/ScrollView;
-
-    move-object v10, v0
-
-    check-cast v10, Landroid/content/Context;
-
-    invoke-direct {v4, v10}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
-
-    .line 2521
-    .local v4, "scroll":Landroid/widget/ScrollView;
-    new-instance v10, Landroid/widget/LinearLayout;
-
-    move-object v11, v0
-
-    check-cast v11, Landroid/content/Context;
-
-    invoke-direct {v10, v11}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-
-    move-object v11, v10
-
-    .local v11, "$this$showCoverVerification_u24lambda_u24470\\15":Landroid/widget/LinearLayout;
-    const/4 v13, 0x0
-
-    .line 2522
-    .local v13, "$i$a$-apply-MainActivity$showCoverVerification$16\\15\\2521\\0":I
-    const/4 v15, 0x1
-
-    invoke-virtual {v11, v15}, Landroid/widget/LinearLayout;->setOrientation(I)V
-
-    .line 2523
-    nop
-
-    .line 2521
-    .end local v11    # "$this$showCoverVerification_u24lambda_u24470\\15":Landroid/widget/LinearLayout;
-    .end local v13    # "$i$a$-apply-MainActivity$showCoverVerification$16\\15\\2521\\0":I
-    iput-object v10, v0, Lbr/com/thomas/assistente/MainActivity;->coverRepairContent:Landroid/widget/LinearLayout;
-
-    .line 2524
-    iget-object v10, v0, Lbr/com/thomas/assistente/MainActivity;->coverRepairContent:Landroid/widget/LinearLayout;
-
-    check-cast v10, Landroid/view/View;
-
-    invoke-virtual {v4, v10}, Landroid/widget/ScrollView;->addView(Landroid/view/View;)V
-
-    .line 2525
-    move-object v10, v4
-
-    check-cast v10, Landroid/view/View;
-
-    new-instance v11, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/4 v14, -0x1
-
-    invoke-direct {v11, v14, v6, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
-
-    check-cast v11, Landroid/view/ViewGroup$LayoutParams;
-
-    invoke-virtual {v2, v10, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 2526
-    iget-object v6, v0, Lbr/com/thomas/assistente/MainActivity;->listArea:Landroid/widget/LinearLayout;
-
-    if-nez v6, :cond_7
-
-    invoke-static {v5}, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V
-
-    move-object v6, v12
-
-    :cond_7
-    move-object v5, v2
-
+    invoke-direct {v3, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    const/4 v4, 0x1
+    invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    new-instance v4, Landroid/widget/LinearLayout;
+    invoke-direct {v4, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    const/16 v5, 0x10
+    invoke-virtual {v4, v5}, Landroid/widget/LinearLayout;->setGravity(I)V
+    new-instance v5, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda0;
+    invoke-direct {v5, p0}, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda0;-><init>(Lbr/com/thomas/assistente/MainActivity;)V
+    const-string v6, "‹"
+    const-string v7, "Voltar"
+    invoke-direct {p0, v6, v7, v5}, Lbr/com/thomas/assistente/MainActivity;->textIcon(Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;)Landroid/widget/TextView;
+    move-result-object v5
     check-cast v5, Landroid/view/View;
+    invoke-virtual {v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    new-instance v5, Landroid/widget/TextView;
+    invoke-direct {v5, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    const-string v6, "Músicas ocultas"
+    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    const/high16 v6, 0x41a00000    # 20.0f
+    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setTextSize(F)V
+    invoke-virtual {v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
+    const/4 v6, -0x1
+    const/16 v7, 0x34
+    invoke-direct {p0, v7}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
+    move-result v7
+    invoke-direct {v5, v6, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-virtual {v3, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    new-instance v4, Landroid/widget/TextView;
+    invoke-direct {v4, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    const-string v5, "Mostrar todas as músicas ocultas"
+    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    new-instance v5, Lbr/com/thomas/assistente/RestoreHiddenTracksClickListener;
+    invoke-direct {v5, p0}, Lbr/com/thomas/assistente/RestoreHiddenTracksClickListener;-><init>(Lbr/com/thomas/assistente/MainActivity;)V
+    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
+    const/4 v6, -0x1
+    const/4 v7, -0x2
+    invoke-direct {v5, v6, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-virtual {v3, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    new-instance v4, Landroid/widget/TextView;
+    invoke-direct {v4, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    invoke-virtual {p0}, Lbr/com/thomas/assistente/MainActivity;->hiddenTrackCountLabel()Ljava/lang/String;
+    move-result-object v5
+    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
+    invoke-direct {v4, v6, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-virtual {v1, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    :hidden_screen_done
+    :try_end_hidden_screen
+    .catch Ljava/lang/Throwable; {:try_start_hidden_screen .. :try_end_hidden_screen} :hidden_screen_catch
+    return-void
+    :hidden_screen_catch
+    move-exception v0
+    return-void
+.end method
 
-    new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
+.method public final hiddenTrackCountLabel()Ljava/lang/String;
+    .locals 5
+    :try_start_count
+    sget-object v0, Lbr/com/thomas/assistente/AppTheme;->INSTANCE:Lbr/com/thomas/assistente/AppTheme;
+    move-object v1, p0
+    check-cast v1, Landroid/content/Context;
+    invoke-virtual {v0, v1}, Lbr/com/thomas/assistente/AppTheme;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
+    move-result-object v0
+    if-eqz v0, :count_none
+    const-string v1, "hiddenTracks"
+    const/4 v2, 0x0
+    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getStringSet(Ljava/lang/String;Ljava/util/Set;)Ljava/util/Set;
+    move-result-object v0
+    if-eqz v0, :count_none
+    invoke-interface {v0}, Ljava/util/Set;->size()I
+    move-result v1
+    if-lez v1, :count_none
+    new-instance v2, Ljava/lang/StringBuilder;
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    const-string v3, " músicas ocultas"
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object v0
+    goto :count_return
+    :count_none
+    const-string v0, "Nenhuma música oculta"
+    :count_return
+    :try_end_count
+    .catch Ljava/lang/Throwable; {:try_start_count .. :try_end_count} :count_error
+    return-object v0
+    :count_error
+    move-exception v0
+    const-string v0, "Nenhuma música oculta"
+    return-object v0
+.end method
 
-    const/4 v14, -0x1
-
-    invoke-direct {v9, v14, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    check-cast v9, Landroid/view/ViewGroup$LayoutParams;
-
-    invoke-virtual {v6, v5, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 2527
-    invoke-direct {v0}, Lbr/com/thomas/assistente/MainActivity;->renderCoverRepairItems()V
-
-    .line 2528
+.method public final restoreHiddenTracks()V
+    .locals 5
+    :try_start_restore
+    sget-object v0, Lbr/com/thomas/assistente/AppTheme;->INSTANCE:Lbr/com/thomas/assistente/AppTheme;
+    move-object v1, p0
+    check-cast v1, Landroid/content/Context;
+    invoke-virtual {v0, v1}, Lbr/com/thomas/assistente/AppTheme;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
+    move-result-object v0
+    if-eqz v0, :restore_done
+    invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+    move-result-object v0
+    if-eqz v0, :restore_done
+    const-string v1, "hiddenTracks"
+    invoke-interface {v0, v1}, Landroid/content/SharedPreferences$Editor;->remove(Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+    move-result-object v0
+    if-eqz v0, :restore_done
+    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
+    move-object v0, p0
+    check-cast v0, Landroid/content/Context;
+    const-string v1, "Músicas ocultas restauradas"
+    const/4 v2, 0x0
+    invoke-static {v0, v1, v2}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+    move-result-object v0
+    if-eqz v0, :restore_render
+    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
+    :restore_render
+    const/4 v0, 0x0
+    iput-object v0, p0, Lbr/com/thomas/assistente/MainActivity;->submittedTrackListKey:Lbr/com/thomas/assistente/MainActivity$TrackListCacheKey;
+    invoke-direct {p0}, Lbr/com/thomas/assistente/MainActivity;->renderTracks()V
+    :restore_done
+    :try_end_restore
+    .catch Ljava/lang/Throwable; {:try_start_restore .. :try_end_restore} :restore_catch
+    return-void
+    :restore_catch
+    move-exception v0
     return-void
 .end method
 
