@@ -73741,53 +73741,13 @@
     invoke-direct {v3, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
     const/4 v4, 0x1
     invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->setOrientation(I)V
-    new-instance v4, Landroid/widget/LinearLayout;
-    invoke-direct {v4, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-    const/16 v5, 0x10
-    invoke-virtual {v4, v5}, Landroid/widget/LinearLayout;->setGravity(I)V
-    new-instance v5, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda0;
-    invoke-direct {v5, p0}, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda0;-><init>(Lbr/com/thomas/assistente/MainActivity;)V
-    const-string v6, "‹"
-    const-string v7, "Voltar"
-    invoke-direct {p0, v6, v7, v5}, Lbr/com/thomas/assistente/MainActivity;->textIcon(Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;)Landroid/widget/TextView;
-    move-result-object v5
-    check-cast v5, Landroid/view/View;
-    invoke-virtual {v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-    new-instance v5, Landroid/widget/TextView;
-    invoke-direct {v5, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-    const-string v6, "Músicas ocultas"
-    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-    const/high16 v6, 0x41a00000    # 20.0f
-    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setTextSize(F)V
-    invoke-virtual {v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
-    const/4 v6, -0x1
-    const/16 v7, 0x34
-    invoke-direct {p0, v7}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
-    move-result v7
-    invoke-direct {v5, v6, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-    invoke-virtual {v3, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-    new-instance v4, Landroid/widget/TextView;
-    invoke-direct {v4, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-    const-string v5, "Mostrar todas as músicas ocultas"
-    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-    new-instance v5, Lbr/com/thomas/assistente/RestoreHiddenTracksClickListener;
-    invoke-direct {v5, p0}, Lbr/com/thomas/assistente/RestoreHiddenTracksClickListener;-><init>(Lbr/com/thomas/assistente/MainActivity;)V
-    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
-    const/4 v6, -0x1
-    const/4 v7, -0x2
-    invoke-direct {v5, v6, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-    invoke-virtual {v3, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-    new-instance v4, Landroid/widget/TextView;
-    invoke-direct {v4, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-    invoke-virtual {p0}, Lbr/com/thomas/assistente/MainActivity;->hiddenTrackCountLabel()Ljava/lang/String;
-    move-result-object v5
-    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-direct {p0}, Lbr/com/thomas/assistente/MainActivity;->buildHiddenHeader()Landroid/widget/LinearLayout;
+    move-result-object v4
     invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
     invoke-direct {p0, v3}, Lbr/com/thomas/assistente/MainActivity;->createHiddenSelectionBar(Landroid/widget/LinearLayout;)V
     invoke-direct {p0, v3}, Lbr/com/thomas/assistente/MainActivity;->addHiddenTrackRows(Landroid/widget/LinearLayout;)V
     new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
+    const/4 v6, -0x1
     invoke-direct {v4, v6, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
     invoke-virtual {v1, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
     :hidden_screen_done
@@ -73797,6 +73757,132 @@
     :hidden_screen_catch
     move-exception v0
     return-void
+.end method
+
+.method private final buildHiddenHeader()Landroid/widget/LinearLayout;
+    .locals 8
+    :try_start_hidden_header
+    new-instance v0, Landroid/widget/LinearLayout;
+    invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    const/4 v1, 0x1
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    new-instance v1, Landroid/widget/LinearLayout;
+    invoke-direct {v1, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    const/16 v2, 0x10
+    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setGravity(I)V
+    new-instance v2, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda0;
+    invoke-direct {v2, p0}, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda0;-><init>(Lbr/com/thomas/assistente/MainActivity;)V
+    const-string v3, "◉̸"
+    const-string v4, "Voltar"
+    invoke-direct {p0, v3, v4, v2}, Lbr/com/thomas/assistente/MainActivity;->textIcon(Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;)Landroid/widget/TextView;
+    move-result-object v2
+    const v3, -0xd1195a
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    new-instance v2, Landroid/widget/TextView;
+    invoke-direct {v2, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    const-string v3, "Músicas ocultas"
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    const/high16 v3, 0x41d00000    # 26.0f
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTextSize(F)V
+    const/4 v3, 0x0
+    const/4 v4, 0x1
+    invoke-virtual {v2, v3, v4}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;I)V
+    const v3, -0x1
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTextColor(I)V
+    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
+    const/4 v4, 0x0
+    const/4 v5, -0x2
+    const/high16 v6, 0x3f800000    # 1.0f
+    invoke-direct {v3, v4, v5, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-virtual {v1, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    new-instance v2, Landroid/widget/TextView;
+    invoke-direct {v2, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    sget-object v3, Lbr/com/thomas/assistente/AppTheme;->INSTANCE:Lbr/com/thomas/assistente/AppTheme;
+    move-object v4, p0
+    check-cast v4, Landroid/content/Context;
+    invoke-virtual {v3, v4}, Lbr/com/thomas/assistente/AppTheme;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
+    move-result-object v3
+    const/4 v4, 0x0
+    if-eqz v3, :hidden_header_count_ready
+    const-string v5, "hiddenTracks"
+    invoke-interface {v3, v5, v4}, Landroid/content/SharedPreferences;->getStringSet(Ljava/lang/String;Ljava/util/Set;)Ljava/util/Set;
+    move-result-object v3
+    if-eqz v3, :hidden_header_count_ready
+    invoke-interface {v3}, Ljava/util/Set;->size()I
+    move-result v4
+    :hidden_header_count_ready
+    if-lez v4, :hidden_header_none
+    const/4 v5, 0x1
+    if-ne v4, v5, :hidden_header_many
+    const-string v3, "1 música"
+    goto :hidden_header_badge
+    :hidden_header_many
+    new-instance v3, Ljava/lang/StringBuilder;
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    const-string v4, " músicas"
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object v3
+    goto :hidden_header_badge
+    :hidden_header_none
+    const-string v3, "Nenhuma música"
+    :hidden_header_badge
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    const v3, -0xd1195a
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTextColor(I)V
+    const/16 v3, 0xc
+    invoke-direct {p0, v3}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
+    move-result v3
+    const/4 v4, 0x6
+    invoke-direct {p0, v4}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
+    move-result v4
+    invoke-virtual {v2, v3, v4, v3, v4}, Landroid/widget/TextView;->setPadding(IIII)V
+    new-instance v3, Landroid/graphics/drawable/GradientDrawable;
+    invoke-direct {v3}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+    const v4, 0x332ee6a6
+    invoke-virtual {v3, v4}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+    const/16 v4, 0x10
+    invoke-direct {p0, v4}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
+    move-result v4
+    int-to-float v4, v4
+    invoke-virtual {v3, v4}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    const/4 v2, -0x1
+    const/16 v3, 0x44
+    invoke-direct {p0, v3}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
+    move-result v3
+    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
+    invoke-direct {v4, v2, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-virtual {v0, v1, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    new-instance v1, Landroid/widget/TextView;
+    invoke-direct {v1, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    const-string v2, "Suas músicas privadas ficam organizadas aqui."
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    const/high16 v2, 0x41600000    # 14.0f
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextSize(F)V
+    const v2, -0x333334
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    new-instance v1, Landroid/widget/TextView;
+    invoke-direct {v1, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    const-string v2, "Mostrar todas as músicas ocultas"
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    const v2, -0xd1195a
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextColor(I)V
+    new-instance v2, Lbr/com/thomas/assistente/RestoreHiddenTracksClickListener;
+    invoke-direct {v2, p0}, Lbr/com/thomas/assistente/RestoreHiddenTracksClickListener;-><init>(Lbr/com/thomas/assistente/MainActivity;)V
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    :try_end_hidden_header
+    .catch Ljava/lang/Throwable; {:try_start_hidden_header .. :try_end_hidden_header} :hidden_header_catch
+    return-object v0
+    :hidden_header_catch
+    move-exception v0
+    const/4 v0, 0x0
+    return-object v0
 .end method
 
 .method private final addHiddenTrackRows(Landroid/widget/LinearLayout;)V
