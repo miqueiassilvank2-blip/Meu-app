@@ -73877,11 +73877,26 @@
     iput-object v1, p0, Lbr/com/thomas/assistente/MainActivity;->hiddenSelectionCount:Landroid/widget/TextView;
     const-string v2, "0 selecionadas"
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    const v2, -0x1
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextColor(I)V
+    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
+    const/4 v3, 0x0
+    const/4 v4, -0x2
+    const/high16 v5, 0x3f800000    # 1.0f
+    invoke-direct {v2, v3, v4, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    const/16 v3, 0x10
+    invoke-virtual {v1, v3}, Landroid/widget/TextView;->setGravity(I)V
+    invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
     new-instance v1, Landroid/widget/TextView;
     invoke-direct {v1, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
     const-string v2, "Selecionar todas"
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    const v2, -0xd1195a
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextColor(I)V
+    const/16 v2, 0xc
+    invoke-direct {p0, v2}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
+    move-result v2
+    invoke-virtual {v1, v2, v2, v2, v2}, Landroid/widget/TextView;->setPadding(IIII)V
     new-instance v2, Lbr/com/thomas/assistente/HiddenTrackSelectAllClickListener;
     invoke-direct {v2, p0}, Lbr/com/thomas/assistente/HiddenTrackSelectAllClickListener;-><init>(Lbr/com/thomas/assistente/MainActivity;)V
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
@@ -73890,6 +73905,15 @@
     invoke-direct {v1, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
     const-string v2, "Desocultar"
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    const v2, -0xd1195a
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextColor(I)V
+    const/4 v2, 0x0
+    const/4 v3, 0x1
+    invoke-virtual {v1, v2, v3}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;I)V
+    const/16 v2, 0xc
+    invoke-direct {p0, v2}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
+    move-result v2
+    invoke-virtual {v1, v2, v2, v2, v2}, Landroid/widget/TextView;->setPadding(IIII)V
     new-instance v2, Lbr/com/thomas/assistente/HiddenTrackUnhideSelectedClickListener;
     invoke-direct {v2, p0}, Lbr/com/thomas/assistente/HiddenTrackUnhideSelectedClickListener;-><init>(Lbr/com/thomas/assistente/MainActivity;)V
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
