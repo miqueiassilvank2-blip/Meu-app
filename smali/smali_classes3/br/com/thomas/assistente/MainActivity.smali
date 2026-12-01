@@ -73716,6 +73716,7 @@
     move-result-object v5
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
     invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-direct {p0, v3}, Lbr/com/thomas/assistente/MainActivity;->addHiddenTrackRows(Landroid/widget/LinearLayout;)V
     new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
     invoke-direct {v4, v6, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
     invoke-virtual {v1, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
@@ -73726,6 +73727,132 @@
     :hidden_screen_catch
     move-exception v0
     return-void
+.end method
+
+.method private final addHiddenTrackRows(Landroid/widget/LinearLayout;)V
+    .locals 8
+    :try_start_hidden_rows
+    if-eqz p1, :hidden_rows_done
+    sget-object v0, Lbr/com/thomas/assistente/AppTheme;->INSTANCE:Lbr/com/thomas/assistente/AppTheme;
+    move-object v1, p0
+    check-cast v1, Landroid/content/Context;
+    invoke-virtual {v0, v1}, Lbr/com/thomas/assistente/AppTheme;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
+    move-result-object v0
+    if-eqz v0, :hidden_rows_done
+    const-string v1, "hiddenTracks"
+    const/4 v2, 0x0
+    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getStringSet(Ljava/lang/String;Ljava/util/Set;)Ljava/util/Set;
+    move-result-object v0
+    if-eqz v0, :hidden_rows_done
+    iget-object v1, p0, Lbr/com/thomas/assistente/MainActivity;->tracks:Ljava/util/List;
+    if-eqz v1, :hidden_rows_done
+    new-instance v2, Landroid/widget/ScrollView;
+    invoke-direct {v2, p0}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
+    new-instance v3, Landroid/widget/LinearLayout;
+    invoke-direct {v3, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    const/4 v4, 0x1
+    invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    invoke-virtual {v2, v3}, Landroid/widget/ScrollView;->addView(Landroid/view/View;)V
+    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
+    const/4 v5, -0x1
+    const/4 v6, 0x0
+    const/high16 v7, 0x3f800000    # 1.0f
+    invoke-direct {v4, v5, v6, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-virtual {p1, v2, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-interface {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+    move-result-object v1
+    :hidden_rows_loop
+    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+    move-result v2
+    if-eqz v2, :hidden_rows_done
+    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    move-result-object v2
+    check-cast v2, Lbr/com/thomas/assistente/Track;
+    if-eqz v2, :hidden_rows_loop
+    invoke-virtual {v2}, Lbr/com/thomas/assistente/Track;->getId()J
+    move-result-wide v4
+    invoke-static {v4, v5}, Ljava/lang/String;->valueOf(J)Ljava/lang/String;
+    move-result-object v4
+    invoke-interface {v0, v4}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+    move-result v4
+    if-eqz v4, :hidden_rows_loop
+    invoke-direct {p0, v2}, Lbr/com/thomas/assistente/MainActivity;->buildHiddenTrackRow(Lbr/com/thomas/assistente/Track;)Landroid/widget/LinearLayout;
+    move-result-object v2
+    if-eqz v2, :hidden_rows_loop
+    invoke-virtual {v3, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    goto :hidden_rows_loop
+    :hidden_rows_done
+    :try_end_hidden_rows
+    .catch Ljava/lang/Throwable; {:try_start_hidden_rows .. :try_end_hidden_rows} :hidden_rows_catch
+    return-void
+    :hidden_rows_catch
+    move-exception v0
+    return-void
+.end method
+
+.method private final buildHiddenTrackRow(Lbr/com/thomas/assistente/Track;)Landroid/widget/LinearLayout;
+    .locals 8
+    :try_start_hidden_row
+    if-eqz p1, :hidden_row_null
+    new-instance v0, Landroid/widget/LinearLayout;
+    invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    const/4 v1, 0x0
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    const/16 v1, 0x10
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
+    new-instance v1, Lbr/com/thomas/assistente/SafeImageView;
+    invoke-direct {v1, p0}, Lbr/com/thomas/assistente/SafeImageView;-><init>(Landroid/content/Context;)V
+    sget-object v2, Landroid/widget/ImageView$ScaleType;->CENTER_CROP:Landroid/widget/ImageView$ScaleType;
+    invoke-virtual {v1, v2}, Lbr/com/thomas/assistente/SafeImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
+    const/16 v2, 0x38
+    invoke-direct {p0, v2}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
+    move-result v2
+    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
+    const/4 v4, -0x2
+    invoke-direct {v3, v2, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    const/16 v2, 0x10
+    invoke-direct {p0, v2}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
+    move-result v2
+    const/4 v5, 0x0
+    invoke-virtual {v3, v2, v2, v2, v2}, Landroid/view/ViewGroup$MarginLayoutParams;->setMargins(IIII)V
+    invoke-virtual {v0, v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    new-instance v2, Landroid/widget/LinearLayout;
+    invoke-direct {v2, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    const/4 v3, 0x1
+    invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    new-instance v3, Landroid/widget/TextView;
+    invoke-direct {v3, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    invoke-virtual {p1}, Lbr/com/thomas/assistente/Track;->getTitle()Ljava/lang/String;
+    move-result-object v6
+    invoke-virtual {v3, v6}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    const/high16 v6, 0x41800000    # 16.0f
+    invoke-virtual {v3, v6}, Landroid/widget/TextView;->setTextSize(F)V
+    invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    new-instance v3, Landroid/widget/TextView;
+    invoke-direct {v3, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    invoke-direct {p0, p1}, Lbr/com/thomas/assistente/MainActivity;->displayArtist(Lbr/com/thomas/assistente/Track;)Ljava/lang/String;
+    move-result-object v6
+    invoke-virtual {v3, v6}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    const/high16 v6, 0x3f000000    # 0.5f
+    invoke-virtual {v3, v6}, Landroid/widget/TextView;->setAlpha(F)V
+    invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
+    const/4 v6, 0x0
+    const/high16 v7, 0x3f800000    # 1.0f
+    invoke-direct {v3, v6, v4, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-virtual {v0, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-direct {p0, p1, v1}, Lbr/com/thomas/assistente/MainActivity;->loadCover(Lbr/com/thomas/assistente/Track;Landroid/widget/ImageView;)V
+    goto :hidden_row_return
+    :hidden_row_null
+    const/4 v0, 0x0
+    :hidden_row_return
+    :try_end_hidden_row
+    .catch Ljava/lang/Throwable; {:try_start_hidden_row .. :try_end_hidden_row} :hidden_row_catch
+    return-object v0
+    :hidden_row_catch
+    move-exception v0
+    const/4 v0, 0x0
+    return-object v0
 .end method
 
 .method public final hiddenTrackCountLabel()Ljava/lang/String;
