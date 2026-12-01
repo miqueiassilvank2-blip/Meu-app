@@ -24750,6 +24750,9 @@
     const/4 v3, 0x0
     invoke-static {v2, v1, v3}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
     move-result-object v7
+    const/4 v0, 0x0
+    iput-object v0, p0, Lbr/com/thomas/assistente/MainActivity;->submittedTrackListKey:Lbr/com/thomas/assistente/MainActivity$TrackListCacheKey;
+    invoke-direct {p0}, Lbr/com/thomas/assistente/MainActivity;->renderTracks()V
     if-eqz v7, :hide_tracks_done
     invoke-virtual {v7}, Landroid/widget/Toast;->show()V
     :hide_tracks_done
@@ -24759,6 +24762,64 @@
     :hide_tracks_catch
     move-exception v0
     return-void
+.end method
+
+.method private final filterHidden(Ljava/util/List;)Ljava/util/List;
+    .locals 8
+    :try_start_filter_hidden
+    if-eqz p1, :filter_hidden_original
+    sget-object v0, Lbr/com/thomas/assistente/AppTheme;->INSTANCE:Lbr/com/thomas/assistente/AppTheme;
+    move-object v1, p0
+    check-cast v1, Landroid/content/Context;
+    invoke-virtual {v0, v1}, Lbr/com/thomas/assistente/AppTheme;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
+    move-result-object v0
+    if-eqz v0, :filter_hidden_empty_set
+    const-string v1, "hiddenTracks"
+    const/4 v2, 0x0
+    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getStringSet(Ljava/lang/String;Ljava/util/Set;)Ljava/util/Set;
+    move-result-object v0
+    if-eqz v0, :filter_hidden_empty_set
+    new-instance v1, Ljava/util/HashSet;
+    invoke-direct {v1, v0}, Ljava/util/HashSet;-><init>(Ljava/util/Collection;)V
+    goto :filter_hidden_set_ready
+    :filter_hidden_empty_set
+    new-instance v1, Ljava/util/HashSet;
+    invoke-direct {v1}, Ljava/util/HashSet;-><init>()V
+    :filter_hidden_set_ready
+    new-instance v2, Ljava/util/ArrayList;
+    invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
+    invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+    move-result-object v3
+    :filter_hidden_loop
+    invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
+    move-result v4
+    if-eqz v4, :filter_hidden_done
+    invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    move-result-object v4
+    check-cast v4, Lbr/com/thomas/assistente/Track;
+    if-eqz v4, :filter_hidden_add
+    invoke-virtual {v4}, Lbr/com/thomas/assistente/Track;->getId()J
+    move-result-wide v5
+    invoke-static {v5, v6}, Ljava/lang/String;->valueOf(J)Ljava/lang/String;
+    move-result-object v5
+    invoke-virtual {v1, v5}, Ljava/util/HashSet;->contains(Ljava/lang/Object;)Z
+    move-result v5
+    if-nez v5, :filter_hidden_loop
+    :filter_hidden_add
+    invoke-interface {v2, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    goto :filter_hidden_loop
+    :filter_hidden_done
+    move-object v0, v2
+    goto :filter_hidden_return
+    :filter_hidden_original
+    move-object v0, p1
+    :filter_hidden_return
+    :try_end_filter_hidden
+    .catch Ljava/lang/Throwable; {:try_start_filter_hidden .. :try_end_filter_hidden} :filter_hidden_catch
+    return-object v0
+    :filter_hidden_catch
+    move-exception v0
+    return-object p1
 .end method
 
 .method private final fetchDownloadInfo(Ljava/lang/String;Ljava/lang/String;I)V
@@ -59247,6 +59308,8 @@
     .end local v0    # "collator":Ljava/text/Collator;
     :cond_22
     iget-object v3, v1, Lbr/com/thomas/assistente/MainActivity;->cachedTrackList:Ljava/util/List;
+    invoke-direct {v1, v3}, Lbr/com/thomas/assistente/MainActivity;->filterHidden(Ljava/util/List;)Ljava/util/List;
+    move-result-object v3
 
     .line 2194
     .local v3, "visible":Ljava/util/List;
