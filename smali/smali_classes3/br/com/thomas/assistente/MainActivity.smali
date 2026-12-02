@@ -74355,11 +74355,30 @@
     iput-object v1, p0, Lbr/com/thomas/assistente/MainActivity;->submittedTrackListKey:Lbr/com/thomas/assistente/MainActivity$TrackListCacheKey;
     invoke-direct {p0}, Lbr/com/thomas/assistente/MainActivity;->renderTracks()V
     invoke-direct {p0}, Lbr/com/thomas/assistente/MainActivity;->refreshHiddenScreenAfterChange()V
+    invoke-direct {p0}, Lbr/com/thomas/assistente/MainActivity;->hideMainListForHiddenScreen()V
     :unhideselected_done
     :try_end_unhideselected
     .catch Ljava/lang/Throwable; {:try_start_unhideselected .. :try_end_unhideselected} :unhideselected_catch
     return-void
     :unhideselected_catch
+    move-exception v0
+    return-void
+.end method
+
+.method private final hideMainListForHiddenScreen()V
+    .locals 2
+    :try_start_hide_main_list_hidden
+    iget-boolean v0, p0, Lbr/com/thomas/assistente/MainActivity;->coverRepairScreenOpen:Z
+    if-eqz v0, :hide_main_list_hidden_done
+    iget-object v0, p0, Lbr/com/thomas/assistente/MainActivity;->musicRecycler:Landroidx/recyclerview/widget/RecyclerView;
+    if-eqz v0, :hide_main_list_hidden_done
+    const/16 v1, 0x8
+    invoke-virtual {v0, v1}, Landroidx/recyclerview/widget/RecyclerView;->setVisibility(I)V
+    :hide_main_list_hidden_done
+    :try_end_hide_main_list_hidden
+    .catch Ljava/lang/Throwable; {:try_start_hide_main_list_hidden .. :try_end_hide_main_list_hidden} :hide_main_list_hidden_catch
+    return-void
+    :hide_main_list_hidden_catch
     move-exception v0
     return-void
 .end method
