@@ -73741,6 +73741,13 @@
     invoke-direct {v3, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
     const/4 v4, 0x1
     invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    sget-object v5, Lbr/com/thomas/assistente/AppTheme;->INSTANCE:Lbr/com/thomas/assistente/AppTheme;
+    move-object v6, p0
+    check-cast v6, Landroid/content/Context;
+    invoke-virtual {v5, v6}, Lbr/com/thomas/assistente/AppTheme;->bg(Landroid/content/Context;)I
+    move-result v5
+    invoke-virtual {v3, v5}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
+    invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->setClickable(Z)V
     invoke-direct {p0}, Lbr/com/thomas/assistente/MainActivity;->buildHiddenHeader()Landroid/widget/LinearLayout;
     move-result-object v4
     invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
