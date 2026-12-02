@@ -73772,13 +73772,25 @@
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setGravity(I)V
     new-instance v2, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda0;
     invoke-direct {v2, p0}, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda0;-><init>(Lbr/com/thomas/assistente/MainActivity;)V
-    const-string v3, "◉̸"
+    const-string v3, "◉"
     const-string v4, "Voltar"
     invoke-direct {p0, v3, v4, v2}, Lbr/com/thomas/assistente/MainActivity;->textIcon(Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;)Landroid/widget/TextView;
     move-result-object v2
-    const v3, -0xd1195a
+    const v3, 0xFF2EE6A6
     invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTextColor(I)V
-    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {v2}, Landroid/widget/TextView;->getPaintFlags()I
+    move-result v3
+    or-int/lit8 v3, v3, 0x10
+    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setPaintFlags(I)V
+    const/4 v3, 0x0
+    const/16 v4, 0x8
+    invoke-direct {p0, v4}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
+    move-result v4
+    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
+    const/4 v6, -0x2
+    invoke-direct {v5, v6, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-virtual {v5, v3, v3, v4, v3}, Landroid/view/ViewGroup$MarginLayoutParams;->setMargins(IIII)V
+    invoke-virtual {v1, v2, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
     new-instance v2, Landroid/widget/TextView;
     invoke-direct {v2, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
     const-string v3, "Músicas ocultas"
