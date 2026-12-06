@@ -73727,6 +73727,8 @@
     :position_saved
     const/4 v0, 0x1
     iput-boolean v0, p0, Lbr/com/thomas/assistente/MainActivity;->coverRepairScreenOpen:Z
+    const/4 v0, 0x0
+    invoke-direct {p0, v0}, Lbr/com/thomas/assistente/MainActivity;->setMainChromeVisible(Z)V
     iget-object v1, p0, Lbr/com/thomas/assistente/MainActivity;->musicRecycler:Landroidx/recyclerview/widget/RecyclerView;
     if-eqz v1, :skip_recycler
     const/16 v2, 0x8
@@ -73762,6 +73764,37 @@
     .catch Ljava/lang/Throwable; {:try_start_hidden_screen .. :try_end_hidden_screen} :hidden_screen_catch
     return-void
     :hidden_screen_catch
+    move-exception v0
+    return-void
+.end method
+
+.method private final setMainChromeVisible(Z)V
+    .locals 3
+    :try_start_main_chrome
+    iget-object v0, p0, Lbr/com/thomas/assistente/MainActivity;->homeHeader:Landroid/view/View;
+    if-eqz v0, :main_chrome_tabs
+    if-eqz p1, :main_chrome_header_gone
+    const/4 v1, 0x0
+    goto :main_chrome_header_set
+    :main_chrome_header_gone
+    const/16 v1, 0x8
+    :main_chrome_header_set
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+    :main_chrome_tabs
+    iget-object v0, p0, Lbr/com/thomas/assistente/MainActivity;->homeTabs:Landroid/view/View;
+    if-eqz v0, :main_chrome_done
+    if-eqz p1, :main_chrome_tabs_gone
+    const/4 v1, 0x0
+    goto :main_chrome_tabs_set
+    :main_chrome_tabs_gone
+    const/16 v1, 0x8
+    :main_chrome_tabs_set
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+    :main_chrome_done
+    :try_end_main_chrome
+    .catch Ljava/lang/Throwable; {:try_start_main_chrome .. :try_end_main_chrome} :main_chrome_catch
+    return-void
+    :main_chrome_catch
     move-exception v0
     return-void
 .end method
@@ -74693,6 +74726,9 @@
 
     .line 2419
     iput-boolean v0, p0, Lbr/com/thomas/assistente/MainActivity;->coverRepairScreenOpen:Z
+
+    const/4 v1, 0x1
+    invoke-direct {p0, v1}, Lbr/com/thomas/assistente/MainActivity;->setMainChromeVisible(Z)V
 
     .line 2420
     iput-boolean v1, p0, Lbr/com/thomas/assistente/MainActivity;->restoreOnReturn:Z
