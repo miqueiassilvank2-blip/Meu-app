@@ -106453,7 +106453,7 @@
 
     .line 870
     .local v3, "$i$a$-apply-MainActivity$showSettingsPage$fastDownload$1\\23\\869\\0":I
-    const-string v4, "Preferir download r\u00e1pido"
+    const-string v4, "Atualizar funções"
 
     check-cast v4, Ljava/lang/CharSequence;
 
@@ -106541,9 +106541,9 @@
     invoke-virtual {v2, v1}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     .line 877
-    new-instance v1, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda319;
+    new-instance v1, Lbr/com/thomas/assistente/UpdateFunctionsClickListener;
 
-    invoke-direct {v1, v0}, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda319;-><init>(Lbr/com/thomas/assistente/MainActivity;)V
+    invoke-direct {v1, v0}, Lbr/com/thomas/assistente/UpdateFunctionsClickListener;-><init>(Lbr/com/thomas/assistente/MainActivity;)V
 
     invoke-virtual {v2, v1}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 

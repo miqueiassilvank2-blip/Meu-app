@@ -2134,6 +2134,20 @@
     throw p1
 .end method
 
+.method public final executeUpdateTask(Ljava/lang/Runnable;)V
+    .locals 2
+
+    :try_start_0
+    sget-object v0, Lbr/com/thomas/assistente/DownloadEngine;->updater:Ljava/util/concurrent/ExecutorService;
+    invoke-interface {v0, p1}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
+    :try_end_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+    return-void
+    :catch_0
+    move-exception v0
+    return-void
+.end method
+
 .method public final updateInBackground(Landroid/content/Context;)V
     .locals 2
     .param p1, "context"    # Landroid/content/Context;
