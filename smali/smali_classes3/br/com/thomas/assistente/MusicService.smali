@@ -4058,6 +4058,30 @@
 
 
 # virtual methods
+.method private static configureMusicAudioFocus(Landroidx/media3/exoplayer/ExoPlayer;)V
+    .locals 3
+
+    :try_start_0
+    new-instance v0, Landroidx/media3/common/AudioAttributes$Builder;
+    invoke-direct {v0}, Landroidx/media3/common/AudioAttributes$Builder;-><init>()V
+    const/4 v1, 0x1
+    invoke-virtual {v0, v1}, Landroidx/media3/common/AudioAttributes$Builder;->setUsage(I)Landroidx/media3/common/AudioAttributes$Builder;
+    move-result-object v1
+    const/4 v2, 0x2
+    invoke-virtual {v1, v2}, Landroidx/media3/common/AudioAttributes$Builder;->setContentType(I)Landroidx/media3/common/AudioAttributes$Builder;
+    move-result-object v0
+    invoke-virtual {v0}, Landroidx/media3/common/AudioAttributes$Builder;->build()Landroidx/media3/common/AudioAttributes;
+    move-result-object v0
+    const/4 v1, 0x1
+    invoke-interface {p0, v0, v1}, Landroidx/media3/exoplayer/ExoPlayer;->setAudioAttributes(Landroidx/media3/common/AudioAttributes;Z)V
+    :try_end_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+    return-void
+    :catch_0
+    move-exception v0
+    return-void
+.end method
+
 .method public onCreate()V
     .locals 6
 
@@ -4120,6 +4144,8 @@
     const/4 v1, 0x1
 
     invoke-interface {v0, v1}, Landroidx/media3/exoplayer/ExoPlayer;->setHandleAudioBecomingNoisy(Z)V
+
+    invoke-static {v0}, Lbr/com/thomas/assistente/MusicService;->configureMusicAudioFocus(Landroidx/media3/exoplayer/ExoPlayer;)V
 
     const/4 v1, 0x2
 
