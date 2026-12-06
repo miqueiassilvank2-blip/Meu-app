@@ -77467,7 +77467,11 @@
     .line 1092
     new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/4 v6, -0x2
+    const/16 v6, 0xbe
+
+    invoke-direct {v1, v6}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
+
+    move-result v6
 
     const/4 v7, -0x1
 
@@ -83966,6 +83970,23 @@
     return-void
 .end method
 
+.method private static final showCustomization$cropWallpaper(Landroid/graphics/drawable/BitmapDrawable;Landroid/widget/LinearLayout;)V
+    .locals 1
+
+    :try_start_crop
+    const/4 v0, 0x7
+    invoke-virtual {p0, v0}, Landroid/graphics/drawable/BitmapDrawable;->setGravity(I)V
+    const/4 v0, 0x1
+    invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->setClipChildren(Z)V
+    :try_end_crop
+    .catch Ljava/lang/Throwable; {:try_start_crop .. :try_end_crop} :catch_crop
+    return-void
+
+    :catch_crop
+    move-exception v0
+    return-void
+.end method
+
 .method private static final showCustomization$lambda$256(Lbr/com/thomas/assistente/MainActivity;Lbr/com/thomas/assistente/SafeImageView;Lbr/com/thomas/assistente/SafeImageView;Landroid/widget/LinearLayout;Landroid/widget/TextView;Landroid/widget/LinearLayout;Landroid/widget/LinearLayout;Ljava/util/Map;)Lkotlin/Unit;
     .locals 21
     .param p0, "this$0"    # Lbr/com/thomas/assistente/MainActivity;
@@ -84813,6 +84834,7 @@
     move-result-object v5
 
     invoke-direct {v0, v5, v3}, Landroid/graphics/drawable/BitmapDrawable;-><init>(Landroid/content/res/Resources;Landroid/graphics/Bitmap;)V
+    invoke-static {v0, v4}, Lbr/com/thomas/assistente/MainActivity;->showCustomization$cropWallpaper(Landroid/graphics/drawable/BitmapDrawable;Landroid/widget/LinearLayout;)V
 
     check-cast v0, Landroid/graphics/drawable/Drawable;
 
