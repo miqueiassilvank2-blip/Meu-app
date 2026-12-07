@@ -56,7 +56,7 @@
     iget-object v1, p0, Lbr/com/thomas/assistente/UpdateFunctionsClickListener;->activity:Lbr/com/thomas/assistente/MainActivity;
     invoke-virtual {v1}, Lbr/com/thomas/assistente/MainActivity;->getApplicationContext()Landroid/content/Context;
     move-result-object v1
-    sget-object v2, Lcom/yausername/youtubedl_android/YoutubeDL$UpdateChannel$STABLE;->INSTANCE:Lcom/yausername/youtubedl_android/YoutubeDL$UpdateChannel$STABLE;
+    sget-object v2, Lcom/yausername/youtubedl_android/YoutubeDL$UpdateChannel$NIGHTLY;->INSTANCE:Lcom/yausername/youtubedl_android/YoutubeDL$UpdateChannel$NIGHTLY;
     check-cast v2, Lcom/yausername/youtubedl_android/YoutubeDL$UpdateChannel;
     invoke-virtual {v0, v1, v2}, Lcom/yausername/youtubedl_android/YoutubeDL;->updateYoutubeDL(Landroid/content/Context;Lcom/yausername/youtubedl_android/YoutubeDL$UpdateChannel;)Lcom/yausername/youtubedl_android/YoutubeDL$UpdateStatus;
     move-result-object v0

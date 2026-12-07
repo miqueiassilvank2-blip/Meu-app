@@ -6066,7 +6066,7 @@
     invoke-static {v2, v6}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
 
     .line 306
-    sget-object v6, Lcom/yausername/youtubedl_android/YoutubeDL$UpdateChannel$STABLE;->INSTANCE:Lcom/yausername/youtubedl_android/YoutubeDL$UpdateChannel$STABLE;
+    sget-object v6, Lcom/yausername/youtubedl_android/YoutubeDL$UpdateChannel$NIGHTLY;->INSTANCE:Lcom/yausername/youtubedl_android/YoutubeDL$UpdateChannel$NIGHTLY;
 
     check-cast v6, Lcom/yausername/youtubedl_android/YoutubeDL$UpdateChannel;
 
@@ -15353,6 +15353,20 @@
 
     .line 1098
     .local v0, "text":Ljava/lang/String;
+    move-object v1, v0
+    check-cast v1, Ljava/lang/CharSequence;
+    const-string v2, "page needs to be reloaded"
+    check-cast v2, Ljava/lang/CharSequence;
+    const/4 v3, 0x0
+    const/4 v4, 0x2
+    const/4 v5, 0x0
+    invoke-static {v1, v2, v3, v4, v5}, Lkotlin/text/StringsKt;->contains$default(Ljava/lang/CharSequence;Ljava/lang/CharSequence;ZILjava/lang/Object;)Z
+    move-result v1
+    if-eqz v1, :classify_error
+    const-string v1, "O YouTube recusou o download. Toque em Configurações > Atualizar funções e tente de novo."
+    return-object v1
+
+    :classify_error
     nop
 
     move-object v1, v0
