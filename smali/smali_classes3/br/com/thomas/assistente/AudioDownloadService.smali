@@ -4961,7 +4961,7 @@
     .line 243
     const-string v10, "--extractor-args"
 
-    const-string v12, "youtube:player_client=tv,web_safari,android_vr"
+    const-string v12, "youtube:player_client=tv,web_safari"
 
     invoke-virtual {v8, v10, v12}, Lcom/yausername/youtubedl_android/YoutubeDLRequest;->addOption(Ljava/lang/String;Ljava/lang/String;)Lcom/yausername/youtubedl_android/YoutubeDLRequest;
 
