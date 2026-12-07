@@ -389,7 +389,12 @@
     int-to-float v8, v8
     invoke-virtual {v7, v8}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
     invoke-virtual {v6, v7}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
-    invoke-virtual {v6, p0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    new-instance v7, Lbr/com/thomas/assistente/ShareSheetDownloadListener;
+    iget-object v8, p0, Lbr/com/thomas/assistente/ShareSheetActivity;->url:Ljava/lang/String;
+    iget-object v9, p0, Lbr/com/thomas/assistente/ShareSheetActivity;->title:Ljava/lang/String;
+    iget-object v10, p0, Lbr/com/thomas/assistente/ShareSheetActivity;->videoId:Ljava/lang/String;
+    invoke-direct {v7, p0, v8, v9, v10}, Lbr/com/thomas/assistente/ShareSheetDownloadListener;-><init>(Lbr/com/thomas/assistente/ShareSheetActivity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-virtual {v6, v7}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
     const/16 v7, 0x10
     invoke-virtual {p0, v7}, Lbr/com/thomas/assistente/ShareSheetActivity;->dp(I)I
     move-result v7
