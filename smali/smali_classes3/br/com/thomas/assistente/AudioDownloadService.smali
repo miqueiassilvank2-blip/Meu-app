@@ -2382,6 +2382,53 @@
     .end sparse-switch
 .end method
 
+
+.method private final runYtDlpWithClients(Lcom/yausername/youtubedl_android/YoutubeDLRequest;Ljava/util/ArrayDeque;)V
+    .locals 12
+    .param p1, "request"    # Lcom/yausername/youtubedl_android/YoutubeDLRequest;
+    .param p2, "output"    # Ljava/util/ArrayDeque;
+    const/4 v6, 0x0
+    :client_loop
+    if-eqz v6, :execute
+    const-string v0, "--extractor-args"
+    const/4 v1, 0x1
+    if-ne v6, v1, :client_mweb
+    const-string v2, "youtube:player_client=tv"
+    goto :set_client
+    :client_mweb
+    const-string v2, "youtube:player_client=web_safari,mweb"
+    :set_client
+    invoke-virtual {p1, v0, v2}, Lcom/yausername/youtubedl_android/YoutubeDLRequest;->addOption(Ljava/lang/String;Ljava/lang/String;)Lcom/yausername/youtubedl_android/YoutubeDLRequest;
+    :execute
+    :try_start_clients
+    sget-object v0, Lbr/com/thomas/assistente/DownloadEngine;->INSTANCE:Lbr/com/thomas/assistente/DownloadEngine;
+    iget-object v1, p0, Lbr/com/thomas/assistente/AudioDownloadService;->processId:Ljava/lang/String;
+    new-instance v2, Lbr/com/thomas/assistente/AudioDownloadService$$ExternalSyntheticLambda5;
+    invoke-direct {v2, p2, p0}, Lbr/com/thomas/assistente/AudioDownloadService$$ExternalSyntheticLambda5;-><init>(Ljava/util/ArrayDeque;Lbr/com/thomas/assistente/AudioDownloadService;)V
+    invoke-virtual {v0, p1, v1, v2}, Lbr/com/thomas/assistente/DownloadEngine;->execute(Lcom/yausername/youtubedl_android/YoutubeDLRequest;Ljava/lang/String;Lkotlin/jvm/functions/Function3;)Lcom/yausername/youtubedl_android/YoutubeDLResponse;
+    :try_end_clients
+    return-void
+    .catch Ljava/lang/Throwable; {:try_start_clients .. :try_end_clients} :catch_client
+    :catch_client
+    move-exception v5
+    const/4 v0, 0x2
+    if-ge v6, v0, :throw_client
+    invoke-virtual {v5}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
+    move-result-object v7
+    if-eqz v7, :throw_client
+    const-string v8, "page needs to be reloaded"
+    const/4 v9, 0x0
+    const/4 v10, 0x2
+    const/4 v11, 0x0
+    invoke-static {v7, v8, v9, v10, v11}, Lkotlin/text/StringsKt;->contains$default(Ljava/lang/CharSequence;Ljava/lang/CharSequence;ZILjava/lang/Object;)Z
+    move-result v0
+    if-eqz v0, :throw_client
+    add-int/lit8 v6, v6, 0x1
+    goto :client_loop
+    :throw_client
+    throw v5
+.end method
+
 .method private final download(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
     .locals 38
     .param p1, "url"    # Ljava/lang/String;
@@ -4959,12 +5006,6 @@
     invoke-virtual {v8, v10, v12}, Lcom/yausername/youtubedl_android/YoutubeDLRequest;->addOption(Ljava/lang/String;Ljava/lang/String;)Lcom/yausername/youtubedl_android/YoutubeDLRequest;
 
     .line 243
-    const-string v10, "--extractor-args"
-
-    const-string v12, "youtube:player_client=tv,web_safari"
-
-    invoke-virtual {v8, v10, v12}, Lcom/yausername/youtubedl_android/YoutubeDLRequest;->addOption(Ljava/lang/String;Ljava/lang/String;)Lcom/yausername/youtubedl_android/YoutubeDLRequest;
-
     .line 244
     const-string v10, "--write-thumbnail"
 
@@ -5128,15 +5169,7 @@
 
     .line 253
     :try_start_24
-    sget-object v0, Lbr/com/thomas/assistente/DownloadEngine;->INSTANCE:Lbr/com/thomas/assistente/DownloadEngine;
-
-    iget-object v8, v1, Lbr/com/thomas/assistente/AudioDownloadService;->processId:Ljava/lang/String;
-
-    new-instance v9, Lbr/com/thomas/assistente/AudioDownloadService$$ExternalSyntheticLambda5;
-
-    invoke-direct {v9, v7, v1}, Lbr/com/thomas/assistente/AudioDownloadService$$ExternalSyntheticLambda5;-><init>(Ljava/util/ArrayDeque;Lbr/com/thomas/assistente/AudioDownloadService;)V
-
-    invoke-virtual {v0, v14, v8, v9}, Lbr/com/thomas/assistente/DownloadEngine;->execute(Lcom/yausername/youtubedl_android/YoutubeDLRequest;Ljava/lang/String;Lkotlin/jvm/functions/Function3;)Lcom/yausername/youtubedl_android/YoutubeDLResponse;
+    invoke-direct {v1, v14, v7}, Lbr/com/thomas/assistente/AudioDownloadService;->runYtDlpWithClients(Lcom/yausername/youtubedl_android/YoutubeDLRequest;Ljava/util/ArrayDeque;)V
 
     .line 274
     iget-boolean v0, v1, Lbr/com/thomas/assistente/AudioDownloadService;->cancelled:Z
