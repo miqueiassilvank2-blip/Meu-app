@@ -393,30 +393,29 @@
     invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->setOrientation(I)V
     const/16 v4, 0x11
     invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->setGravity(I)V
-    const v4, 0xff2ee6a6
-    invoke-virtual {v3, v4}, Landroid/view/View;->setBackgroundColor(I)V
-    const-string v4, "⬇"
-    const v5, 0xff06231c
-    const/high16 v6, 0x41800000    # 16.0f
-    invoke-direct {p0, v4, v5, v6}, Lbr/com/thomas/assistente/ShareSheetActivity;->makeLabel(Ljava/lang/String;IF)Landroid/widget/TextView;
-    move-result-object v4
-    const/16 v5, 0x2c
-    invoke-direct {p0, v5}, Lbr/com/thomas/assistente/ShareSheetActivity;->dp(I)I
-    move-result v5
-    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setMinWidth(I)V
-    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setMinHeight(I)V
-    const/16 v5, 0x11
-    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setGravity(I)V
+    new-instance v4, Landroid/widget/FrameLayout;
+    invoke-direct {v4, p0}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
     new-instance v5, Landroid/graphics/drawable/GradientDrawable;
     invoke-direct {v5}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
     const v6, 0xff2ee6a6
     invoke-virtual {v5, v6}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
-    const/16 v6, 0xe
+    const/16 v6, 0xc
     invoke-direct {p0, v6}, Lbr/com/thomas/assistente/ShareSheetActivity;->dp(I)I
     move-result v6
     int-to-float v6, v6
     invoke-virtual {v5, v6}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
     invoke-virtual {v4, v5}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    const/4 v5, 0x1
+    invoke-virtual {v4, v5}, Landroid/view/View;->setClipToOutline(Z)V
+    sget-object v5, Landroid/view/ViewOutlineProvider;->BACKGROUND:Landroid/view/ViewOutlineProvider;
+    invoke-virtual {v4, v5}, Landroid/view/View;->setOutlineProvider(Landroid/view/ViewOutlineProvider;)V
+    new-instance v5, Lbr/com/thomas/assistente/DownloadIconView;
+    invoke-direct {v5, p0}, Lbr/com/thomas/assistente/DownloadIconView;-><init>(Landroid/content/Context;)V
+    new-instance v6, Landroid/widget/FrameLayout$LayoutParams;
+    const/4 v7, -0x1
+    const/4 v8, -0x1
+    invoke-direct {v6, v7, v8}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+    invoke-virtual {v4, v5, v6}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
     new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
     const/16 v6, 0x2c
     invoke-direct {p0, v6}, Lbr/com/thomas/assistente/ShareSheetActivity;->dp(I)I
