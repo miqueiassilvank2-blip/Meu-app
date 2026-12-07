@@ -263,7 +263,11 @@
     const/16 v3, 0x14
     invoke-direct {p0, v3}, Lbr/com/thomas/assistente/ShareSheetActivity;->dp(I)I
     move-result v3
-    invoke-virtual {v1, v2, v3, v2, v3}, Landroid/view/View;->setPadding(IIII)V
+    const/16 v4, 0x30
+    invoke-direct {p0, v4}, Lbr/com/thomas/assistente/ShareSheetActivity;->dp(I)I
+    move-result v4
+    add-int/2addr v4, v3
+    invoke-virtual {v1, v2, v3, v2, v4}, Landroid/view/View;->setPadding(IIII)V
     new-instance v4, Landroid/graphics/drawable/GradientDrawable;
     invoke-direct {v4}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
     const v5, -0xebe5d5
@@ -310,7 +314,7 @@
     invoke-virtual {v4, v5}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
     const/4 v5, 0x1
     invoke-virtual {v4, v5}, Landroid/view/View;->setClipToOutline(Z)V
-    const/16 v5, 0xa0
+    const/16 v5, 0x78
     invoke-direct {p0, v5}, Lbr/com/thomas/assistente/ShareSheetActivity;->dp(I)I
     move-result v5
     new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
@@ -318,7 +322,7 @@
     invoke-direct {v6, v7, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
     invoke-virtual {v1, v4, v6}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
     iget-object v5, p0, Lbr/com/thomas/assistente/ShareSheetActivity;->title:Ljava/lang/String;
-    const v6, -0x1
+    const v6, 0xff0b1020
     const/high16 v7, 0x41900000    # 18.0f
     invoke-direct {p0, v5, v6, v7}, Lbr/com/thomas/assistente/ShareSheetActivity;->makeLabel(Ljava/lang/String;IF)Landroid/widget/TextView;
     move-result-object v5
@@ -375,7 +379,7 @@
     invoke-direct {v7, v8, v9, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
     invoke-virtual {v5, v6, v7}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
     const-string v6, "Baixar"
-    const v7, 0xff14231d
+    const v7, 0xff0b1020
     const/high16 v8, 0x41800000    # 16.0f
     invoke-direct {p0, v6, v7, v8}, Lbr/com/thomas/assistente/ShareSheetActivity;->makeLabel(Ljava/lang/String;IF)Landroid/widget/TextView;
     move-result-object v6
@@ -395,10 +399,12 @@
     iget-object v10, p0, Lbr/com/thomas/assistente/ShareSheetActivity;->videoId:Ljava/lang/String;
     invoke-direct {v7, p0, v8, v9, v10}, Lbr/com/thomas/assistente/ShareSheetDownloadListener;-><init>(Lbr/com/thomas/assistente/ShareSheetActivity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
     invoke-virtual {v6, v7}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-    const/16 v7, 0x10
+    const/16 v7, 0x18
     invoke-direct {p0, v7}, Lbr/com/thomas/assistente/ShareSheetActivity;->dp(I)I
     move-result v7
-    const/4 v8, 0x0
+    const/16 v8, 0xe
+    invoke-direct {p0, v8}, Lbr/com/thomas/assistente/ShareSheetActivity;->dp(I)I
+    move-result v8
     invoke-virtual {v6, v7, v8, v7, v8}, Landroid/view/View;->setPadding(IIII)V
     new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
     const/4 v8, 0x0
