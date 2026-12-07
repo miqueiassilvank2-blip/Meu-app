@@ -7,6 +7,9 @@
 .field title:Ljava/lang/String;
 .field videoId:Ljava/lang/String;
 .field thumbnailView:Landroid/widget/ImageView;
+.field volatile videoTitle:Ljava/lang/String;
+.field volatile videoChannel:Ljava/lang/String;
+.field cardTitleView:Landroid/widget/TextView;
 
 .method public constructor <init>()V
     .locals 12
@@ -16,8 +19,11 @@
     iput-object v0, p0, Lbr/com/thomas/assistente/ShareSheetActivity;->url:Ljava/lang/String;
     iput-object v0, p0, Lbr/com/thomas/assistente/ShareSheetActivity;->title:Ljava/lang/String;
     iput-object v0, p0, Lbr/com/thomas/assistente/ShareSheetActivity;->videoId:Ljava/lang/String;
+    iput-object v0, p0, Lbr/com/thomas/assistente/ShareSheetActivity;->videoTitle:Ljava/lang/String;
+    iput-object v0, p0, Lbr/com/thomas/assistente/ShareSheetActivity;->videoChannel:Ljava/lang/String;
     const/4 v0, 0x0
     iput-object v0, p0, Lbr/com/thomas/assistente/ShareSheetActivity;->thumbnailView:Landroid/widget/ImageView;
+    iput-object v0, p0, Lbr/com/thomas/assistente/ShareSheetActivity;->cardTitleView:Landroid/widget/TextView;
     :try_end_0
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
     return-void
@@ -315,6 +321,10 @@
     iget-object v6, p0, Lbr/com/thomas/assistente/ShareSheetActivity;->videoId:Ljava/lang/String;
     invoke-direct {v4, v5, v6}, Lbr/com/thomas/assistente/ShareSheetThumbnailTask;-><init>(Landroid/widget/ImageView;Ljava/lang/String;)V
     invoke-virtual {v4}, Ljava/lang/Thread;->start()V
+    new-instance v4, Lbr/com/thomas/assistente/ShareSheetInfoTask;
+    iget-object v5, p0, Lbr/com/thomas/assistente/ShareSheetActivity;->url:Ljava/lang/String;
+    invoke-direct {v4, p0, v5}, Lbr/com/thomas/assistente/ShareSheetInfoTask;-><init>(Lbr/com/thomas/assistente/ShareSheetActivity;Ljava/lang/String;)V
+    invoke-virtual {v4}, Ljava/lang/Thread;->start()V
     :try_end_0
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
     return-void
@@ -520,6 +530,7 @@
     const/high16 v2, 0x41a00000    # 20.0f
     invoke-direct {p0, v0, v1, v2}, Lbr/com/thomas/assistente/ShareSheetActivity;->makeLabel(Ljava/lang/String;IF)Landroid/widget/TextView;
     move-result-object v0
+    iput-object v0, p0, Lbr/com/thomas/assistente/ShareSheetActivity;->cardTitleView:Landroid/widget/TextView;
     const/4 v1, 0x2
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setMaxLines(I)V
     sget-object v1, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;

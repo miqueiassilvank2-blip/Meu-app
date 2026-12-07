@@ -39,7 +39,23 @@
     iget-object v3, p0, Lbr/com/thomas/assistente/ShareSheetDownloadListener;->url:Ljava/lang/String;
     invoke-virtual {v1, v2, v3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
     const-string v2, "title"
+    iget-object v3, p0, Lbr/com/thomas/assistente/ShareSheetDownloadListener;->activity:Lbr/com/thomas/assistente/ShareSheetActivity;
+    iget-object v3, v3, Lbr/com/thomas/assistente/ShareSheetActivity;->videoTitle:Ljava/lang/String;
+    if-eqz v3, :use_original_title_0
+    invoke-virtual {v3}, Ljava/lang/String;->length()I
+    move-result v4
+    if-nez v4, :title_extra_ready_0
+    :use_original_title_0
     iget-object v3, p0, Lbr/com/thomas/assistente/ShareSheetDownloadListener;->title:Ljava/lang/String;
+    :title_extra_ready_0
+    invoke-virtual {v1, v2, v3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+    const-string v2, "channel"
+    iget-object v3, p0, Lbr/com/thomas/assistente/ShareSheetDownloadListener;->activity:Lbr/com/thomas/assistente/ShareSheetActivity;
+    iget-object v3, v3, Lbr/com/thomas/assistente/ShareSheetActivity;->videoChannel:Ljava/lang/String;
+    invoke-virtual {v1, v2, v3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+    const-string v2, "artist"
+    iget-object v3, p0, Lbr/com/thomas/assistente/ShareSheetDownloadListener;->activity:Lbr/com/thomas/assistente/ShareSheetActivity;
+    iget-object v3, v3, Lbr/com/thomas/assistente/ShareSheetActivity;->videoChannel:Ljava/lang/String;
     invoke-virtual {v1, v2, v3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
     const-string v2, "platform"
     const-string v3, "youtube"
