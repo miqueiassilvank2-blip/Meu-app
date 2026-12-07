@@ -1020,6 +1020,7 @@
 .field private pendingLyricsImport:Lbr/com/thomas/assistente/Track;
 
 .field private pendingSharedLink:Ljava/lang/String;
+.field private pendingShareUrl:Ljava/lang/String;
 
 .field private final permissionRequest:I
 
@@ -18939,6 +18940,7 @@
 
     .line 494
     :cond_5
+    invoke-virtual {p0, p1}, Lbr/com/thomas/assistente/MainActivity;->prepareShareDialog(Landroid/content/Intent;)V
     return-void
 
     .line 486
@@ -112481,6 +112483,200 @@
     invoke-direct {p0, v0, v1, v2}, Lbr/com/thomas/assistente/MainActivity;->fetchDownloadInfo(Ljava/lang/String;Ljava/lang/String;I)V
 
     .line 3964
+    return-void
+.end method
+
+.method public showShareConfirm(Ljava/lang/String;Ljava/lang/String;)V
+    .locals 12
+    :try_start_share_confirm
+    new-instance v0, Landroid/app/AlertDialog$Builder;
+    invoke-direct {v0, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
+    const-string v1, "Baixar áudio"
+    invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+    const-string v1, ""
+    if-eqz p1, :share_title_ready
+    invoke-virtual {p1}, Ljava/lang/String;->length()I
+    move-result v2
+    if-lez v2, :share_title_ready
+    new-instance v1, Ljava/lang/StringBuilder;
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string v2, "\n"
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object v1
+    :share_title_ready
+    if-eqz p1, :share_message_ready
+    invoke-virtual {p1}, Ljava/lang/String;->length()I
+    move-result v2
+    if-lez v2, :share_message_ready
+    invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+    goto :share_message_set
+    :share_message_ready
+    invoke-virtual {v0, p2}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+    :share_message_set
+    new-instance v2, Lbr/com/thomas/assistente/ShareDownloadListener;
+    invoke-direct {v2, p0}, Lbr/com/thomas/assistente/ShareDownloadListener;-><init>(Lbr/com/thomas/assistente/MainActivity;)V
+    const-string v3, "Baixar"
+    invoke-virtual {v0, v3, v2}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+    const-string v3, "Cancelar"
+    invoke-virtual {v0, v3, v2}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+    invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+    :try_end_share_confirm
+    .catch Ljava/lang/Throwable; {:try_start_share_confirm .. :try_end_share_confirm} :catch_share_confirm
+    return-void
+    :catch_share_confirm
+    move-exception v0
+    return-void
+.end method
+
+.method public runShareDownload()V
+    .locals 12
+    :try_start_run_share
+    iget-object v0, p0, Lbr/com/thomas/assistente/MainActivity;->downloadUrlField:Landroid/widget/EditText;
+    if-eqz v0, :run_share_submit
+    iget-object v1, p0, Lbr/com/thomas/assistente/MainActivity;->pendingShareUrl:Ljava/lang/String;
+    if-eqz v1, :run_share_submit
+    invoke-virtual {v0, v1}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
+    :run_share_submit
+    invoke-direct {p0}, Lbr/com/thomas/assistente/MainActivity;->submitDownloadQuery()V
+    const-string v0, "Download iniciado"
+    const/4 v1, 0x0
+    invoke-static {p0, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+    move-result-object v0
+    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
+    :try_end_run_share
+    .catch Ljava/lang/Throwable; {:try_start_run_share .. :try_end_run_share} :catch_run_share
+    return-void
+    :catch_run_share
+    move-exception v0
+    return-void
+.end method
+
+.method public clearShareField()V
+    .locals 12
+    :try_start_clear_share
+    iget-object v0, p0, Lbr/com/thomas/assistente/MainActivity;->downloadUrlField:Landroid/widget/EditText;
+    if-eqz v0, :clear_share_done
+    const-string v1, ""
+    invoke-virtual {v0, v1}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
+    :clear_share_done
+    :try_end_clear_share
+    .catch Ljava/lang/Throwable; {:try_start_clear_share .. :try_end_clear_share} :catch_clear_share
+    return-void
+    :catch_clear_share
+    move-exception v0
+    return-void
+.end method
+
+.method public prepareShareDialog(Landroid/content/Intent;)V
+    .locals 12
+    :try_start_prepare_share
+    if-eqz p1, :prepare_share_done
+    invoke-virtual {p1}, Landroid/content/Intent;->getAction()Ljava/lang/String;
+    move-result-object v0
+    const-string v1, "android.intent.action.SEND"
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v0
+    if-eqz v0, :prepare_share_done
+    const-string v0, "som_share_done"
+    const/4 v1, 0x0
+    invoke-virtual {p1, v0, v1}, Landroid/content/Intent;->getBooleanExtra(Ljava/lang/String;Z)Z
+    move-result v1
+    if-nez v1, :prepare_share_done
+    const-string v0, "android.intent.extra.TEXT"
+    invoke-virtual {p1, v0}, Landroid/content/Intent;->getCharSequenceExtra(Ljava/lang/String;)Ljava/lang/CharSequence;
+    move-result-object v0
+    if-eqz v0, :prepare_share_done
+    invoke-interface {v0}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
+    move-result-object v0
+    const-string v1, "http"
+    invoke-virtual {v0, v1}, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
+    move-result v2
+    if-ltz v2, :prepare_share_done
+    invoke-virtual {v0}, Ljava/lang/String;->length()I
+    move-result v3
+    const-string v4, " "
+    invoke-virtual {v0, v4, v2}, Ljava/lang/String;->indexOf(Ljava/lang/String;I)I
+    move-result v4
+    if-ltz v4, :prepare_share_end_ready
+    move v3, v4
+    :prepare_share_end_ready
+    invoke-virtual {v0, v2, v3}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+    move-result-object v5
+    invoke-virtual {v0, v1}, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
+    move-result v6
+    const/4 v7, 0x0
+    invoke-virtual {v0, v7, v6}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+    move-result-object v7
+    invoke-virtual {v7}, Ljava/lang/String;->trim()Ljava/lang/String;
+    move-result-object v7
+    const-string v8, "youtube.com"
+    invoke-virtual {v5, v8}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+    move-result v8
+    if-nez v8, :prepare_share_has_domain
+    const-string v8, "youtu.be"
+    invoke-virtual {v5, v8}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+    move-result v8
+    if-eqz v8, :prepare_share_unsupported
+    :prepare_share_has_domain
+    invoke-static {v5}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
+    move-result-object v8
+    invoke-virtual {v8}, Landroid/net/Uri;->getHost()Ljava/lang/String;
+    move-result-object v8
+    if-eqz v8, :prepare_share_unsupported
+    const-string v9, "youtube.com"
+    invoke-virtual {v9, v8}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+    move-result v9
+    if-nez v9, :prepare_share_supported
+    const-string v9, "www.youtube.com"
+    invoke-virtual {v9, v8}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+    move-result v9
+    if-nez v9, :prepare_share_supported
+    const-string v9, "m.youtube.com"
+    invoke-virtual {v9, v8}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+    move-result v9
+    if-nez v9, :prepare_share_supported
+    const-string v9, "music.youtube.com"
+    invoke-virtual {v9, v8}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+    move-result v9
+    if-nez v9, :prepare_share_supported
+    const-string v9, "youtu.be"
+    invoke-virtual {v9, v8}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+    move-result v9
+    if-nez v9, :prepare_share_supported
+    :prepare_share_unsupported
+    const-string v8, "Link não suportado"
+    const/4 v9, 0x0
+    invoke-static {p0, v8, v9}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+    move-result-object v8
+    invoke-virtual {v8}, Landroid/widget/Toast;->show()V
+    goto :prepare_share_done
+    :prepare_share_supported
+    const-string v8, "&list="
+    invoke-virtual {v5, v8}, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
+    move-result v9
+    if-ltz v9, :prepare_share_clean
+    const/4 v10, 0x0
+    invoke-virtual {v5, v10, v9}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+    move-result-object v5
+    :prepare_share_clean
+    iput-object v5, p0, Lbr/com/thomas/assistente/MainActivity;->pendingShareUrl:Ljava/lang/String;
+    const-string v8, "som_share_done"
+    const/4 v9, 0x1
+    invoke-virtual {p1, v8, v9}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
+    iget-object v8, p0, Lbr/com/thomas/assistente/MainActivity;->downloadUrlField:Landroid/widget/EditText;
+    if-eqz v8, :prepare_share_dialog
+    invoke-virtual {v8, v5}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
+    :prepare_share_dialog
+    invoke-virtual {p0, v7, v5}, Lbr/com/thomas/assistente/MainActivity;->showShareConfirm(Ljava/lang/String;Ljava/lang/String;)V
+    :prepare_share_done
+    :try_end_prepare_share
+    .catch Ljava/lang/Throwable; {:try_start_prepare_share .. :try_end_prepare_share} :catch_prepare_share
+    return-void
+    :catch_prepare_share
+    move-exception v0
     return-void
 .end method
 
