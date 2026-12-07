@@ -1504,7 +1504,7 @@
     check-cast v9, Ljava/lang/Iterable;
 
     .line 1045
-    const-string v6, " \u00b7 "
+    const-string v6, " - "
 
     move-object v10, v6
 
@@ -1558,7 +1558,7 @@
     move-result-object v7
 
     .line 1049
-    move-object v8, v5
+    move-object v8, v6
 
     check-cast v8, Ljava/lang/CharSequence;
 
@@ -1567,7 +1567,7 @@
     move-result-object v7
 
     .line 1050
-    move-object v8, v6
+    move-object v8, v5
 
     check-cast v8, Ljava/lang/CharSequence;
 
