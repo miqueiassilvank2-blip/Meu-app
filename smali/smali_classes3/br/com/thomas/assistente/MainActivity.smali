@@ -18939,12 +18939,139 @@
 
     .line 494
     :cond_5
+    invoke-direct {p0, p1, v0}, Lbr/com/thomas/assistente/MainActivity;->prepareShareConfirmation(Landroid/content/Intent;Ljava/lang/String;)V
+
     return-void
 
     .line 486
     .end local v0    # "shared":Ljava/lang/String;
     :cond_6
     :goto_2
+    return-void
+.end method
+
+.method private final prepareShareConfirmation(Landroid/content/Intent;Ljava/lang/String;)V
+    .locals 8
+
+    :try_start_share_prepare
+    if-eqz p1, :share_prepare_end
+    const-string v0, "som_share_done"
+    const/4 v1, 0x0
+    invoke-virtual {p1, v0, v1}, Landroid/content/Intent;->getBooleanExtra(Ljava/lang/String;Z)Z
+    move-result v2
+    if-nez v2, :share_prepare_end
+    const/4 v1, 0x1
+    invoke-virtual {p1, v0, v1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
+    const-string v0, "http"
+    invoke-virtual {p2, v0}, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
+    move-result v2
+    if-ltz v2, :share_prepare_end
+    invoke-virtual {p2}, Ljava/lang/String;->length()I
+    move-result v3
+    move v4, v2
+    :share_url_scan
+    if-ge v4, v3, :share_url_end
+    invoke-virtual {p2, v4}, Ljava/lang/String;->charAt(I)C
+    move-result v5
+    invoke-static {v5}, Ljava/lang/Character;->isWhitespace(C)Z
+    move-result v5
+    if-eqz v5, :share_url_next
+    :share_url_end
+    invoke-virtual {p2, v2, v4}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+    move-result-object v5
+    const/4 v7, 0x0
+    invoke-virtual {p2, v7, v2}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+    move-result-object v6
+    invoke-virtual {v6}, Ljava/lang/String;->trim()Ljava/lang/String;
+    move-result-object v6
+    invoke-virtual {v6}, Ljava/lang/String;->length()I
+    move-result v7
+    if-nez v7, :share_title_ready
+    move-object v6, v5
+    :share_title_ready
+    iget-object v7, p0, Lbr/com/thomas/assistente/MainActivity;->downloadUrlField:Landroid/widget/EditText;
+    if-eqz v7, :share_show_dialog
+    invoke-virtual {v7, v5}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
+    :share_show_dialog
+    invoke-virtual {p0, v6, v5}, Lbr/com/thomas/assistente/MainActivity;->showShareConfirm(Ljava/lang/String;Ljava/lang/String;)V
+    goto :share_prepare_end
+    :share_url_next
+    add-int/lit8 v4, v4, 0x1
+    goto :share_url_scan
+    :try_end_share_prepare
+    .catch Ljava/lang/Throwable; {:try_start_share_prepare .. :try_end_share_prepare} :catch_share_prepare
+    :catch_share_prepare
+    move-exception v0
+    :share_prepare_end
+    return-void
+.end method
+
+.method public final showShareConfirm(Ljava/lang/String;Ljava/lang/String;)V
+    .locals 5
+
+    :try_start_share_dialog
+    new-instance v0, Landroid/app/AlertDialog$Builder;
+    move-object v1, p0
+    check-cast v1, Landroid/content/Context;
+    invoke-direct {v0, v1}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
+    const-string v1, "Baixar áudio"
+    invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+    move-result-object v0
+    if-eqz p1, :share_message_url_only
+    invoke-virtual {p1}, Ljava/lang/String;->trim()Ljava/lang/String;
+    move-result-object v1
+    invoke-virtual {v1}, Ljava/lang/String;->length()I
+    move-result v2
+    if-nez v2, :share_message_title
+    :share_message_url_only
+    move-object v1, p2
+    goto :share_message_ready
+    :share_message_title
+    new-instance v2, Ljava/lang/StringBuilder;
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    move-result-object v1
+    const-string v2, "\n"
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    move-result-object v1
+    invoke-virtual {v1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    move-result-object v1
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object v1
+    :share_message_ready
+    invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+    move-result-object v0
+    const-string v1, "Baixar"
+    new-instance v2, Lbr/com/thomas/assistente/ShareDownloadListener;
+    invoke-direct {v2, p0, p2}, Lbr/com/thomas/assistente/ShareDownloadListener;-><init>(Lbr/com/thomas/assistente/MainActivity;Ljava/lang/String;)V
+    invoke-virtual {v0, v1, v2}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+    move-result-object v0
+    const-string v1, "Cancelar"
+    new-instance v2, Lbr/com/thomas/assistente/ShareDownloadListener;
+    const/4 v3, 0x0
+    invoke-direct {v2, p0, v3}, Lbr/com/thomas/assistente/ShareDownloadListener;-><init>(Lbr/com/thomas/assistente/MainActivity;Ljava/lang/String;)V
+    invoke-virtual {v0, v1, v2}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+    move-result-object v0
+    invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+    :try_end_share_dialog
+    .catch Ljava/lang/Throwable; {:try_start_share_dialog .. :try_end_share_dialog} :catch_share_dialog
+    :catch_share_dialog
+    move-exception v0
+    return-void
+.end method
+
+.method public final clearSharedDownloadField()V
+    .locals 2
+    :try_start_shared_clear
+    iget-object v0, p0, Lbr/com/thomas/assistente/MainActivity;->downloadUrlField:Landroid/widget/EditText;
+    if-eqz v0, :share_clear_done
+    const-string v1, ""
+    invoke-virtual {v0, v1}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
+    :try_end_shared_clear
+    .catch Ljava/lang/Throwable; {:try_start_shared_clear .. :try_end_shared_clear} :catch_shared_clear
+    :catch_shared_clear
+    move-exception v0
+    :share_clear_done
     return-void
 .end method
 
@@ -112353,7 +112480,7 @@
     return-void
 .end method
 
-.method private final submitDownloadQuery()V
+.method public final submitDownloadQuery()V
     .locals 6
 
     .line 3951
