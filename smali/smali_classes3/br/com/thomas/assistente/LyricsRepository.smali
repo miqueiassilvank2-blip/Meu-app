@@ -2584,6 +2584,13 @@
 
     .line 44
     .local v10, "results":Ljava/util/List;
+    move-object/from16 v11, p0
+    move-object v12, v10
+    move-object/from16 v13, p4
+    move-object/from16 v14, p5
+    move-wide/from16 v15, p7
+    invoke-direct/range {v11 .. v16}, Lbr/com/thomas/assistente/LyricsRepository;->filterLyricResults(Ljava/util/List;Ljava/lang/String;Ljava/lang/String;J)Ljava/util/List;
+    move-result-object v10
     invoke-static {v10}, Lkotlin/collections/CollectionsKt;->firstOrNull(Ljava/util/List;)Ljava/lang/Object;
 
     move-result-object v0
@@ -2626,6 +2633,151 @@
 
     :cond_7
     return-object v9
+.end method
+
+.method private final normalizeMatch(Ljava/lang/String;)Ljava/lang/String;
+    .locals 12
+    .param p1, "value"    # Ljava/lang/String;
+    :try_start_nm
+    sget-object v0, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+    invoke-virtual {p1, v0}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+    move-result-object v0
+    sget-object v1, Ljava/text/Normalizer$Form;->NFD:Ljava/text/Normalizer$Form;
+    invoke-static {v0, v1}, Ljava/text/Normalizer;->normalize(Ljava/lang/CharSequence;Ljava/text/Normalizer$Form;)Ljava/lang/String;
+    move-result-object v0
+    const-string v1, "\\p{M}+"
+    const-string v2, ""
+    invoke-virtual {v0, v1, v2}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v0
+    const-string v1, " - topic"
+    invoke-virtual {v0, v1, v2}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+    move-result-object v0
+    const-string v1, "feat."
+    invoke-virtual {v0, v1, v2}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+    move-result-object v0
+    const-string v1, "[(),]"
+    invoke-virtual {v0, v1, v2}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v0
+    invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
+    move-result-object v0
+    :try_end_nm
+    .catch Ljava/lang/Throwable; {:try_start_nm .. :try_end_nm} :normalize_failed
+    return-object v0
+    :normalize_failed
+    return-object p1
+.end method
+
+.method private final isLyricMatch(Lbr/com/thomas/assistente/LyricsResult;Ljava/lang/String;Ljava/lang/String;J)Z
+    .locals 12
+    .param p1, "candidate"    # Lbr/com/thomas/assistente/LyricsResult;
+    .param p2, "trackTitle"    # Ljava/lang/String;
+    .param p3, "trackArtist"    # Ljava/lang/String;
+    .param p4, "trackDurationMs"    # J
+    const/4 v0, 0x1
+    :try_start_lm
+    invoke-virtual {p1}, Lbr/com/thomas/assistente/LyricsResult;->getTitle()Ljava/lang/String;
+    move-result-object v1
+    invoke-direct {p0, v1}, Lbr/com/thomas/assistente/LyricsRepository;->normalizeMatch(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v1
+    invoke-direct {p0, p2}, Lbr/com/thomas/assistente/LyricsRepository;->normalizeMatch(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v2
+    invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v3
+    if-nez v3, :title_ok
+    invoke-virtual {v1, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+    move-result v3
+    if-nez v3, :title_ok
+    invoke-virtual {v2, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+    move-result v3
+    if-nez v3, :title_ok
+    const/4 v0, 0x0
+    :try_end_lm
+    .catch Ljava/lang/Throwable; {:try_start_lm .. :try_end_lm} :match_failed
+    return v0
+    :title_ok
+    :try_start_la
+    invoke-virtual {p1}, Lbr/com/thomas/assistente/LyricsResult;->getArtist()Ljava/lang/String;
+    move-result-object v3
+    invoke-direct {p0, v3}, Lbr/com/thomas/assistente/LyricsRepository;->normalizeMatch(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
+    invoke-direct {p0, p3}, Lbr/com/thomas/assistente/LyricsRepository;->normalizeMatch(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v4
+    invoke-virtual {v3, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v5
+    if-nez v5, :artist_ok
+    invoke-virtual {v3, v4}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+    move-result v5
+    if-nez v5, :artist_ok
+    invoke-virtual {v4, v3}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+    move-result v5
+    if-nez v5, :artist_ok
+    const/4 v0, 0x0
+    :try_end_la
+    .catch Ljava/lang/Throwable; {:try_start_la .. :try_end_la} :match_failed
+    return v0
+    :artist_ok
+    :try_start_ld
+    invoke-virtual {p1}, Lbr/com/thomas/assistente/LyricsResult;->getDuration()I
+    move-result v5
+    if-lez v5, :match_yes
+    const-wide/16 v6, 0x0
+    cmp-long v6, p4, v6
+    if-lez v6, :match_yes
+    int-to-long v6, v5
+    const-wide/16 v8, 0x3e8
+    mul-long/2addr v6, v8
+    sub-long v6, v6, p4
+    invoke-static {v6, v7}, Ljava/lang/Math;->abs(J)J
+    move-result-wide v6
+    const-wide/16 v8, 0x1f40
+    cmp-long v6, v6, v8
+    if-lez v6, :match_yes
+    const/4 v0, 0x0
+    :match_yes
+    :try_end_ld
+    .catch Ljava/lang/Throwable; {:try_start_ld .. :try_end_ld} :match_failed
+    return v0
+    :match_failed
+    const/4 v0, 0x1
+    return v0
+.end method
+
+.method private final filterLyricResults(Ljava/util/List;Ljava/lang/String;Ljava/lang/String;J)Ljava/util/List;
+    .locals 12
+    .param p1, "results"    # Ljava/util/List;
+    .param p2, "title"    # Ljava/lang/String;
+    .param p3, "artist"    # Ljava/lang/String;
+    .param p4, "durationMs"    # J
+    :try_start_fl
+    new-instance v0, Ljava/util/ArrayList;
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+    invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+    move-result-object v1
+    :filter_loop
+    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+    move-result v2
+    if-eqz v2, :filter_done
+    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    move-result-object v2
+    check-cast v2, Lbr/com/thomas/assistente/LyricsResult;
+    move-object v6, p0
+    move-object v7, v2
+    move-object v8, p2
+    move-object v9, p3
+    move-wide v10, p4
+    invoke-direct/range {v6 .. v11}, Lbr/com/thomas/assistente/LyricsRepository;->isLyricMatch(Lbr/com/thomas/assistente/LyricsResult;Ljava/lang/String;Ljava/lang/String;J)Z
+    move-result v3
+    if-nez v3, :filter_add
+    goto :filter_loop
+    :filter_add
+    invoke-virtual {v0, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    goto :filter_loop
+    :filter_done
+    :try_end_fl
+    .catch Ljava/lang/Throwable; {:try_start_fl .. :try_end_fl} :filter_failed
+    return-object v0
+    :filter_failed
+    return-object p1
 .end method
 
 .method public final getManual(Landroid/content/Context;J)Lbr/com/thomas/assistente/RemoteLyrics;
