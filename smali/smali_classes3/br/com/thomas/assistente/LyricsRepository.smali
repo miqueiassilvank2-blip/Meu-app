@@ -2674,6 +2674,7 @@
     .param p3, "trackArtist"    # Ljava/lang/String;
     .param p4, "trackDurationMs"    # J
     const/4 v0, 0x1
+    move-wide/from16 v10, p4
     :try_start_lm
     invoke-virtual {p1}, Lbr/com/thomas/assistente/LyricsResult;->getTitle()Ljava/lang/String;
     move-result-object v1
@@ -2721,12 +2722,12 @@
     move-result v5
     if-lez v5, :match_yes
     const-wide/16 v6, 0x0
-    cmp-long v6, p4, v6
+    cmp-long v6, v10, v6
     if-lez v6, :match_yes
     int-to-long v6, v5
     const-wide/16 v8, 0x3e8
     mul-long/2addr v6, v8
-    sub-long v6, v6, p4
+    sub-long v6, v6, v10
     invoke-static {v6, v7}, Ljava/lang/Math;->abs(J)J
     move-result-wide v6
     const-wide/16 v8, 0x1f40
@@ -2748,6 +2749,7 @@
     .param p2, "title"    # Ljava/lang/String;
     .param p3, "artist"    # Ljava/lang/String;
     .param p4, "durationMs"    # J
+    move-wide/from16 v10, p4
     :try_start_fl
     new-instance v0, Ljava/util/ArrayList;
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
@@ -2764,7 +2766,6 @@
     move-object v7, v2
     move-object v8, p2
     move-object v9, p3
-    move-wide v10, p4
     invoke-direct/range {v6 .. v11}, Lbr/com/thomas/assistente/LyricsRepository;->isLyricMatch(Lbr/com/thomas/assistente/LyricsResult;Ljava/lang/String;Ljava/lang/String;J)Z
     move-result v3
     if-nez v3, :filter_add
