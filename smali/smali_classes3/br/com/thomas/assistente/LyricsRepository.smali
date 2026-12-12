@@ -1205,6 +1205,9 @@
 
     invoke-virtual {v0, v1, v2, v3}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
 
+    const-string v1, "lyrics_algo_v2"
+    const/4 v2, 0x1
+    invoke-virtual {v0, v1, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
     .line 111
     invoke-virtual {p0, p1, p2, p3}, Lbr/com/thomas/assistente/LyricsRepository;->cacheFile(Landroid/content/Context;J)Ljava/io/File;
 
@@ -2459,8 +2462,6 @@
 
     const/4 v5, 0x0
 
-    if-nez p9, :cond_1
-
     if-eqz v8, :cond_0
 
     const-string v9, "manual"
@@ -2486,6 +2487,21 @@
     move-result-object v1
 
     return-object v1
+
+    if-eqz p9, :cond_algo_check
+    goto :cond_2
+
+    :cond_algo_check
+    if-eqz v8, :cond_2
+    const-string v9, "manual"
+    invoke-virtual {v8, v9, v5}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;Z)Z
+    move-result v9
+    if-nez v9, :cond_2
+    const-string v9, "lyrics_algo_v2"
+    invoke-virtual {v8, v9, v5}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;Z)Z
+    move-result v9
+    if-nez v9, :cond_2
+    const/4 v8, 0x0
 
     .line 39
     :cond_1
@@ -2887,6 +2903,11 @@
     const-string v1, "manual"
 
     invoke-virtual {v0, v1, p5}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
+    if-nez p5, :cond_algo_saved
+    const-string v1, "lyrics_algo_v2"
+    const/4 v2, 0x1
+    invoke-virtual {v0, v1, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
+    :cond_algo_saved
 
     .line 99
     const-string v1, "date"
