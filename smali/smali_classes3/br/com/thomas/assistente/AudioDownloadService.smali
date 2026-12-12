@@ -18042,9 +18042,22 @@
     iput-boolean v5, v1, Lbr/com/thomas/assistente/AudioDownloadService;->workerRunning:Z
 
     .line 150
-    const/4 v0, 0x2
-
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+    const/16 v2, 0x18
+    if-lt v0, v2, :cond_stop_foreground_legacy
+    const/4 v0, 0x1
     invoke-virtual {v1, v0}, Lbr/com/thomas/assistente/AudioDownloadService;->stopForeground(I)V
+    goto :cond_stop_foreground_done
+    :cond_stop_foreground_legacy
+    const/4 v0, 0x1
+    invoke-virtual {v1, v0}, Lbr/com/thomas/assistente/AudioDownloadService;->stopForeground(Z)V
+    :cond_stop_foreground_done
+    const-class v0, Landroid/app/NotificationManager;
+    invoke-virtual {v1, v0}, Lbr/com/thomas/assistente/AudioDownloadService;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
+    move-result-object v0
+    check-cast v0, Landroid/app/NotificationManager;
+    const/16 v2, 0x322
+    invoke-virtual {v0, v2}, Landroid/app/NotificationManager;->cancel(I)V
 
     .line 151
     iget v0, v1, Lbr/com/thomas/assistente/AudioDownloadService;->batchDone:I
