@@ -1291,7 +1291,7 @@
     .end annotation
 .end field
 
-.field private selectionAll:Landroid/widget/TextView;
+.field private selectionAll:Landroid/view/View;
 
 .field private selectionBar:Landroid/widget/LinearLayout;
 
@@ -9518,9 +9518,12 @@
 
     invoke-virtual {v6, v14}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    const/high16 v14, 0x41800000    # 16.0f
+    const/high16 v14, 0x41500000    # 13.0f
 
     invoke-virtual {v6, v14}, Landroid/widget/TextView;->setTextSize(F)V
+
+    const/4 v14, 0x1
+    invoke-virtual {v6, v14}, Landroid/widget/TextView;->setSingleLine(Z)V
 
     sget-object v14, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
 
@@ -9543,9 +9546,9 @@
 
     const/4 v7, -0x2
 
-    const/high16 v14, 0x3f800000    # 1.0f
+    const v14, 0x3fa66666    # 1.3f
 
-    const/4 v15, 0x0
+    const/4 v15, -0x2
 
     invoke-direct {v6, v15, v7, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
@@ -9554,93 +9557,36 @@
     invoke-virtual {v5, v3, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 625
+    new-instance v3, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda290;
+    invoke-direct {v3, v0}, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda290;-><init>(Lbr/com/thomas/assistente/MainActivity;)V
+    invoke-direct {v0, v3}, Lbr/com/thomas/assistente/MainActivity;->createSelectAllBlock(Landroid/view/View$OnClickListener;)Landroid/widget/LinearLayout;
+    move-result-object v3
+    if-nez v3, :select_all_block_ready
     new-instance v3, Lbr/com/thomas/assistente/BarIconView;
-
     move-object v6, v0
-
     check-cast v6, Landroid/content/Context;
-
     invoke-direct {v3, v6}, Lbr/com/thomas/assistente/BarIconView;-><init>(Landroid/content/Context;)V
-
-    .line 6842
-    move-object v6, v3
-
-    .local v6, "$this$buildMusicHome_u24lambda_u2453_u24lambda_u2449\\15":Landroid/widget/TextView;
-    const/4 v7, 0x0
-
-    .line 625
-    .local v7, "$i$a$-apply-MainActivity$buildMusicHome$4$2\\15\\625\\13":I
-    const/high16 v14, 0x41400000    # 12.0f
-
-    invoke-virtual {v6, v14}, Landroid/widget/TextView;->setTextSize(F)V
-
-    const v14, -0xe30095
-
-    invoke-virtual {v6, v14}, Landroid/widget/TextView;->setTextColor(I)V
-
-    const/16 v14, 0x11
-
-    invoke-virtual {v6, v14}, Landroid/widget/TextView;->setGravity(I)V
-
-    new-instance v14, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda290;
-
-    invoke-direct {v14, v0}, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda290;-><init>(Lbr/com/thomas/assistente/MainActivity;)V
-
-    invoke-virtual {v6, v14}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    .end local v6    # "$this$buildMusicHome_u24lambda_u2453_u24lambda_u2449\\15":Landroid/widget/TextView;
-    .end local v7    # "$i$a$-apply-MainActivity$buildMusicHome$4$2\\15\\625\\13":I
-    iput-object v3, v0, Lbr/com/thomas/assistente/MainActivity;->selectionAll:Landroid/widget/TextView;
-
-    .line 626
-    iget-object v3, v0, Lbr/com/thomas/assistente/MainActivity;->selectionAll:Landroid/widget/TextView;
-
+    const-string v6, "✓\nSelecionar todas"
+    invoke-virtual {v3, v6}, Lbr/com/thomas/assistente/BarIconView;->setText(Ljava/lang/CharSequence;)V
+    const/high16 v6, 0x41400000
+    invoke-virtual {v3, v6}, Lbr/com/thomas/assistente/BarIconView;->setTextSize(F)V
+    const v6, -0xe30095
+    invoke-virtual {v3, v6}, Lbr/com/thomas/assistente/BarIconView;->setTextColor(I)V
+    const/16 v6, 0x11
+    invoke-virtual {v3, v6}, Lbr/com/thomas/assistente/BarIconView;->setGravity(I)V
+    new-instance v6, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda290;
+    invoke-direct {v6, v0}, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda290;-><init>(Lbr/com/thomas/assistente/MainActivity;)V
+    invoke-virtual {v3, v6}, Lbr/com/thomas/assistente/BarIconView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    :select_all_block_ready
+    iput-object v3, v0, Lbr/com/thomas/assistente/MainActivity;->selectionAll:Landroid/view/View;
     check-cast v3, Landroid/view/View;
-
     new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/16 v7, 0x34
-
-    invoke-direct {v0, v7}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
-
+    const/4 v7, 0x0
+    const/16 v14, 0x38
+    invoke-direct {v0, v14}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
     move-result v14
-
-    const/4 v15, -0x2
-
-    invoke-direct {v6, v15, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    .line 6842
-    move-object v14, v6
-
-    .local v14, "$this$buildMusicHome_u24lambda_u2453_u24lambda_u2450\\16":Landroid/widget/LinearLayout$LayoutParams;
-    const/4 v15, 0x0
-
-    .line 626
-    .local v15, "$i$a$-apply-MainActivity$buildMusicHome$4$3\\16\\626\\13":I
-    move-object/from16 v22, v6
-
-    const/4 v7, 0x6
-
-    invoke-direct {v0, v7}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
-
-    move-result v6
-
-    iput v6, v14, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
-
-    invoke-direct {v0, v7}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
-
-    move-result v6
-
-    iput v6, v14, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
-
-    .end local v14    # "$this$buildMusicHome_u24lambda_u2453_u24lambda_u2450\\16":Landroid/widget/LinearLayout$LayoutParams;
-    .end local v15    # "$i$a$-apply-MainActivity$buildMusicHome$4$3\\16\\626\\13":I
-    sget-object v6, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
-
-    move-object/from16 v6, v22
-
-    check-cast v6, Landroid/view/ViewGroup$LayoutParams;
-
+    const/high16 v15, 0x3f800000    # 1.0f
+    invoke-direct {v6, v7, v14, v15}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
     invoke-virtual {v5, v3, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 627
@@ -9672,6 +9618,10 @@
 
     invoke-virtual {v6, v14}, Lbr/com/thomas/assistente/SafeImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
 
+    const/4 v14, 0x0
+    invoke-virtual {v6, v14}, Landroid/widget/ImageView;->setColorFilter(Landroid/graphics/ColorFilter;)V
+    invoke-virtual {v6, v14}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
     sget-object v14, Landroid/widget/ImageView$ScaleType;->FIT_CENTER:Landroid/widget/ImageView$ScaleType;
 
     invoke-virtual {v6, v14}, Lbr/com/thomas/assistente/SafeImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
@@ -9684,7 +9634,7 @@
 
     invoke-virtual {v6, v14}, Lbr/com/thomas/assistente/SafeImageView;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    const/16 v14, 0xc
+    const/4 v14, 0x4
 
     invoke-direct {v0, v14}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
 
@@ -24718,6 +24668,49 @@
     return-void
 .end method
 
+.method private final createSelectAllBlock(Landroid/view/View$OnClickListener;)Landroid/widget/LinearLayout;
+    .locals 12
+    :try_start_select_block
+    new-instance v0, Landroid/widget/LinearLayout;
+    invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    const/4 v1, 0x1
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    const/16 v1, 0x11
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
+    invoke-virtual {v0, p1}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    new-instance v1, Lbr/com/thomas/assistente/CheckCircleView;
+    invoke-direct {v1, p0}, Lbr/com/thomas/assistente/CheckCircleView;-><init>(Landroid/content/Context;)V
+    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
+    const/16 v3, 0x22
+    invoke-direct {p0, v3}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
+    move-result v3
+    invoke-direct {v2, v3, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    new-instance v1, Landroid/widget/TextView;
+    invoke-direct {v1, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+    const-string v2, "Selecionar todas"
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    const/high16 v2, 0x41300000
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextSize(F)V
+    sget-object v2, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+    const v2, -0xe30095
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextColor(I)V
+    const/4 v2, 0x1
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setSingleLine(Z)V
+    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
+    const/4 v3, -0x2
+    invoke-direct {v2, v3, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    return-object v0
+    :try_end_select_block
+    .catch Ljava/lang/Throwable; {:try_start_select_block .. :try_end_select_block} :catch_select_block
+    :catch_select_block
+    move-exception v0
+    const/4 v0, 0x0
+    return-object v0
+.end method
+
 .method private final addHideButton(Landroid/widget/LinearLayout;)V
     .locals 12
     :try_start_hide_button
@@ -24728,8 +24721,15 @@
     new-instance v1, Landroid/widget/ImageView;
     invoke-direct {v1, p0}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
     invoke-virtual {v1, v0}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
+    const/4 v2, 0x0
+    invoke-virtual {v1, v2}, Landroid/widget/ImageView;->setColorFilter(Landroid/graphics/ColorFilter;)V
+    invoke-virtual {v1, v2}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
     sget-object v2, Landroid/widget/ImageView$ScaleType;->FIT_CENTER:Landroid/widget/ImageView$ScaleType;
     invoke-virtual {v1, v2}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
+    const/4 v2, 0x4
+    invoke-direct {p0, v2}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
+    move-result v2
+    invoke-virtual {v1, v2, v2, v2, v2}, Landroid/widget/ImageView;->setPadding(IIII)V
     const-string v2, "Ocultar"
     invoke-virtual {v1, v2}, Landroid/widget/ImageView;->setContentDescription(Ljava/lang/CharSequence;)V
     new-instance v2, Lbr/com/thomas/assistente/HideTracksClickListener;
@@ -24742,10 +24742,6 @@
     move-result v4
     const/high16 v5, 0x3f800000    # 1.0f
     invoke-direct {v2, v3, v4, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
-    const/4 v3, 0x6
-    invoke-direct {p0, v3}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
-    move-result v3
-    iput v3, v2, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
     invoke-virtual {p1, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
     goto :hide_button_done
     :hide_button_fallback
@@ -24769,10 +24765,6 @@
     move-result v4
     const/high16 v5, 0x3f800000    # 1.0f
     invoke-direct {v2, v3, v4, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
-    const/4 v3, 0x6
-    invoke-direct {p0, v3}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
-    move-result v3
-    iput v3, v2, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
     invoke-virtual {p1, v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
     :hide_button_done
     :try_end_hide_button
@@ -116344,6 +116336,20 @@
 
     move-result v2
 
+    const/16 v3, 0xa
+    if-lt v2, v3, :sel_count_full
+    new-instance v3, Ljava/lang/StringBuilder;
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    move-result-object v2
+    const-string v3, " sel."
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    move-result-object v2
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object v2
+    goto :sel_count_ready
+    :sel_count_full
+
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
@@ -116352,8 +116358,13 @@
 
     move-result-object v2
 
+    const/4 v3, 0x1
+    if-ne v2, v3, :sel_count_plural
+    const-string v3, " selecionada"
+    goto :sel_count_append
+    :sel_count_plural
     const-string v3, " selecionadas"
-
+    :sel_count_append
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v2
@@ -116362,32 +116373,13 @@
 
     move-result-object v2
 
+    :sel_count_ready
     check-cast v2, Ljava/lang/CharSequence;
 
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 2228
     :cond_4
-    iget-object v0, p0, Lbr/com/thomas/assistente/MainActivity;->selectionAll:Landroid/widget/TextView;
-
-    if-eqz v0, :cond_6
-
-    if-eqz v1, :cond_5
-
-    const-string v2, "Limpar"
-
-    goto :goto_1
-
-    :cond_5
-    const-string v2, "✓\nSelecionar todas"
-
-    :goto_1
-    check-cast v2, Ljava/lang/CharSequence;
-
-    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 2229
-    :cond_6
+    .line 2228
     .line 2230
     :cond_8
     iget-object v0, p0, Lbr/com/thomas/assistente/MainActivity;->trackAdapter:Lbr/com/thomas/assistente/MainActivity$TrackAdapter;
