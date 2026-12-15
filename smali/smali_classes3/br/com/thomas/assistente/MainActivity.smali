@@ -73829,27 +73829,9 @@
     invoke-direct {v1, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
     const/16 v2, 0x10
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setGravity(I)V
-    new-instance v2, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda0;
-    invoke-direct {v2, p0}, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda0;-><init>(Lbr/com/thomas/assistente/MainActivity;)V
-    const-string v3, "◉"
-    const-string v4, "Voltar"
-    invoke-direct {p0, v3, v4, v2}, Lbr/com/thomas/assistente/MainActivity;->textIcon(Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;)Landroid/widget/TextView;
+    invoke-direct {p0}, Lbr/com/thomas/assistente/MainActivity;->buildEyeImage()Landroid/view/View;
     move-result-object v2
-    const v3, 0xFF2EE6A6
-    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTextColor(I)V
-    invoke-virtual {v2}, Landroid/widget/TextView;->getPaintFlags()I
-    move-result v3
-    or-int/lit8 v3, v3, 0x10
-    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setPaintFlags(I)V
-    const/4 v3, 0x0
-    const/16 v4, 0x8
-    invoke-direct {p0, v4}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
-    move-result v4
-    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
-    const/4 v6, -0x2
-    invoke-direct {v5, v6, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-    invoke-virtual {v5, v3, v3, v4, v3}, Landroid/view/ViewGroup$MarginLayoutParams;->setMargins(IIII)V
-    invoke-virtual {v1, v2, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
     new-instance v2, Landroid/widget/TextView;
     invoke-direct {v2, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
     const-string v3, "Músicas ocultas"
@@ -73954,6 +73936,55 @@
     move-exception v0
     const/4 v0, 0x0
     return-object v0
+.end method
+
+.method private final buildEyeImage()Landroid/view/View;
+    .locals 12
+    :try_start_eye_image
+    invoke-static {}, Lbr/com/thomas/assistente/HiddenEyeIcon;->getBitmap()Landroid/graphics/Bitmap;
+    move-result-object v0
+    if-nez v0, :eye_image_bitmap
+    const-string v1, "◉"
+    const-string v2, "Voltar"
+    new-instance v3, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda0;
+    invoke-direct {v3, p0}, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda0;-><init>(Lbr/com/thomas/assistente/MainActivity;)V
+    invoke-direct {p0, v1, v2, v3}, Lbr/com/thomas/assistente/MainActivity;->textIcon(Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;)Landroid/widget/TextView;
+    move-result-object v1
+    return-object v1
+    :eye_image_bitmap
+    new-instance v1, Landroid/widget/ImageView;
+    invoke-direct {v1, p0}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
+    invoke-virtual {v1, v0}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
+    sget-object v2, Landroid/widget/ImageView$ScaleType;->FIT_CENTER:Landroid/widget/ImageView$ScaleType;
+    invoke-virtual {v1, v2}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
+    const/16 v2, 0x1c
+    invoke-direct {p0, v2}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
+    move-result v2
+    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
+    invoke-direct {v3, v2, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    const/16 v4, 0x8
+    invoke-direct {p0, v4}, Lbr/com/thomas/assistente/MainActivity;->dp(I)I
+    move-result v4
+    const/4 v5, 0x0
+    invoke-virtual {v3, v5, v5, v4, v5}, Landroid/view/ViewGroup$MarginLayoutParams;->setMargins(IIII)V
+    invoke-virtual {v1, v3}, Landroid/widget/ImageView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+    new-instance v6, Lbr/com/thomas/assistente/HiddenEyeClickListener;
+    invoke-direct {v6, p0}, Lbr/com/thomas/assistente/HiddenEyeClickListener;-><init>(Lbr/com/thomas/assistente/MainActivity;)V
+    invoke-virtual {v1, v6}, Landroid/widget/ImageView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    goto :eye_image_done
+    :eye_image_catch
+    move-exception v0
+    const-string v1, "◉"
+    const-string v2, "Voltar"
+    new-instance v3, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda0;
+    invoke-direct {v3, p0}, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda0;-><init>(Lbr/com/thomas/assistente/MainActivity;)V
+    invoke-direct {p0, v1, v2, v3}, Lbr/com/thomas/assistente/MainActivity;->textIcon(Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;)Landroid/widget/TextView;
+    move-result-object v1
+    move-object v0, v1
+    :eye_image_done
+    return-object v1
+    :try_end_eye_image
+    .catch Ljava/lang/Throwable; {:try_start_eye_image .. :try_end_eye_image} :eye_image_catch
 .end method
 
 .method private final addHiddenTrackRows(Landroid/widget/LinearLayout;)V
