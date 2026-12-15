@@ -8961,6 +8961,8 @@
 
     move-result-object v8
 
+    invoke-direct {v0, v8}, Lbr/com/thomas/assistente/MainActivity;->applyConfigIcon(Landroid/view/View;)V
+
     .line 577
     .local v8, "settings":Landroid/widget/TextView;
     move-object v10, v12
@@ -11382,6 +11384,53 @@
     .line 683
     return-void
 .end method
+.method private final applyConfigIcon(Landroid/view/View;)V
+    .locals 12
+    :try_start_0
+    move-object/from16 v0, p1
+    invoke-static {}, Lbr/com/thomas/assistente/HeaderIcons;->getConfig()Landroid/graphics/Bitmap;
+    move-result-object v1
+    if-eqz v1, :done_0
+    instance-of v2, v0, Landroid/widget/ImageView;
+    if-eqz v2, :text_0
+    move-object v3, v0
+    check-cast v3, Landroid/widget/ImageView;
+    invoke-virtual {v3, v1}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
+    sget-object v4, Landroid/widget/ImageView$ScaleType;->FIT_CENTER:Landroid/widget/ImageView$ScaleType;
+    invoke-virtual {v3, v4}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
+    goto :done_0
+    :text_0
+    instance-of v2, v0, Landroid/widget/TextView;
+    if-eqz v2, :done_0
+    move-object v3, v0
+    check-cast v3, Landroid/widget/TextView;
+    new-instance v4, Landroid/graphics/drawable/BitmapDrawable;
+    invoke-virtual {p0}, Lbr/com/thomas/assistente/MainActivity;->getResources()Landroid/content/res/Resources;
+    move-result-object v5
+    invoke-direct {v4, v5, v1}, Landroid/graphics/drawable/BitmapDrawable;-><init>(Landroid/content/res/Resources;Landroid/graphics/Bitmap;)V
+    invoke-virtual {v3}, Landroid/widget/TextView;->getTextSize()F
+    move-result v6
+    float-to-int v6, v6
+    if-lez v6, :fallback_size_0
+    move v7, v6
+    goto :bounds_0
+    :fallback_size_0
+    const/16 v7, 0x1a
+    :bounds_0
+    const/4 v8, 0x0
+    invoke-virtual {v4, v8, v8, v7, v7}, Landroid/graphics/drawable/Drawable;->setBounds(IIII)V
+    const/4 v9, 0x0
+    invoke-virtual {v3, v9}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v3, v4, v9, v9, v9}, Landroid/widget/TextView;->setCompoundDrawables(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
+    :done_0
+    :try_end_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+    return-void
+    :catch_0
+    move-exception v0
+    return-void
+.end method
+
 
 .method private static final buildMusicHome$lambda$27(Lbr/com/thomas/assistente/MainActivity;Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;
     .locals 4
