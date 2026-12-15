@@ -61209,6 +61209,12 @@
     move-object v2, v0
 
     :goto_3
+    invoke-direct {p0}, Lbr/com/thomas/assistente/MainActivity;->shouldShowMainList()Z
+
+    move-result v4
+
+    if-eqz v4, :goto_4
+
     invoke-virtual {v2, v3}, Landroidx/recyclerview/widget/RecyclerView;->setVisibility(I)V
 
     .line 2205
@@ -73743,12 +73749,7 @@
     invoke-direct {v3, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
     const/4 v4, 0x1
     invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->setOrientation(I)V
-    sget-object v5, Lbr/com/thomas/assistente/AppTheme;->INSTANCE:Lbr/com/thomas/assistente/AppTheme;
-    move-object v6, p0
-    check-cast v6, Landroid/content/Context;
-    invoke-virtual {v5, v6}, Lbr/com/thomas/assistente/AppTheme;->bg(Landroid/content/Context;)I
-    move-result v5
-    invoke-virtual {v3, v5}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
+    invoke-virtual {v3, v2}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
     invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->setClickable(Z)V
     invoke-direct {p0}, Lbr/com/thomas/assistente/MainActivity;->buildHiddenHeader()Landroid/widget/LinearLayout;
     move-result-object v4
@@ -73766,6 +73767,24 @@
     :hidden_screen_catch
     move-exception v0
     return-void
+.end method
+
+.method private final shouldShowMainList()Z
+    .locals 12
+    :try_start_should_show_main_list
+    iget-boolean v0, p0, Lbr/com/thomas/assistente/MainActivity;->coverRepairScreenOpen:Z
+    if-nez v0, :should_show_main_list_false
+    const/4 v0, 0x1
+    return v0
+    :should_show_main_list_false
+    const/4 v0, 0x0
+    return v0
+    :try_end_should_show_main_list
+    .catch Ljava/lang/Throwable; {:try_start_should_show_main_list .. :try_end_should_show_main_list} :should_show_main_list_catch
+    :should_show_main_list_catch
+    move-exception v0
+    const/4 v0, 0x0
+    return v0
 .end method
 
 .method private final setMainChromeVisible(Z)V
