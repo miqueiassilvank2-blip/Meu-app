@@ -59189,6 +59189,7 @@
 
     :cond_1b
     invoke-virtual {v0, v4}, Landroid/widget/LinearLayout;->setVisibility(I)V
+    invoke-direct {v1}, Lbr/com/thomas/assistente/MainActivity;->styleBarNow()V
 
     .line 2184
     :cond_1c
@@ -59682,6 +59683,21 @@
 
     invoke-direct {v1}, Lbr/com/thomas/assistente/MainActivity;->renderMusicCollections()V
 
+    return-void
+.end method
+
+.method private final styleBarNow()V
+    .locals 12
+    :try_start_style_bar
+    iget-object v0, p0, Lbr/com/thomas/assistente/MainActivity;->selectionBar:Landroid/widget/LinearLayout;
+    if-eqz v0, :style_bar_done
+    invoke-static {v0}, Lbr/com/thomas/assistente/SelectionBarStyler;->apply(Landroid/view/ViewGroup;)V
+    :style_bar_done
+    :try_end_style_bar
+    .catch Ljava/lang/Throwable; {:try_start_style_bar .. :try_end_style_bar} :style_bar_catch
+    return-void
+    :style_bar_catch
+    move-exception v0
     return-void
 .end method
 
