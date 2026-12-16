@@ -52,7 +52,7 @@
     add-int/lit8 v0, v0, 0x1
     goto :scan
     :adjust
-    if-eqz v2, :apply_done
+    if-eqz v2, :adjust_count
     :try_start_all_lp
     invoke-virtual {v2}, Landroid/widget/TextView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
     move-result-object v4
@@ -99,6 +99,65 @@
     :try_end_all_transform
     .catch Ljava/lang/Throwable; {:try_start_all_transform .. :try_end_all_transform} :catch_all_transform
     :catch_all_transform
+    move-exception v4
+    :adjust_count
+    if-eqz v1, :apply_done
+    :try_start_count
+    invoke-virtual {v1}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
+    move-result-object v4
+    invoke-interface {v4}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
+    move-result-object v4
+    const/16 v5, 0x20
+    invoke-virtual {v4, v5}, Ljava/lang/String;->indexOf(I)I
+    move-result v5
+    if-lez v5, :count_done
+    const/4 v6, 0x0
+    invoke-virtual {v4, v6, v5}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+    move-result-object v6
+    invoke-static {v6}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+    move-result v6
+    new-instance v7, Ljava/lang/StringBuilder;
+    invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-virtual {v7, v6}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    move-result-object v7
+    const-string v8, "\n"
+    invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    move-result-object v7
+    const/4 v8, 0x1
+    if-ne v6, v8, :count_plural
+    const-string v8, "selecionada"
+    goto :count_build_end
+    :count_plural
+    const-string v8, "selecionadas"
+    :count_build_end
+    invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    move-result-object v7
+    invoke-virtual {v7}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object v7
+    invoke-virtual {v1, v7}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    :count_done
+    :try_end_count
+    .catch Ljava/lang/Throwable; {:try_start_count .. :try_end_count} :catch_count
+    :catch_count
+    move-exception v4
+    :try_start_count_style
+    const/4 v4, 0x0
+    invoke-virtual {v1, v4}, Landroid/widget/TextView;->setSingleLine(Z)V
+    const/4 v4, 0x2
+    invoke-virtual {v1, v4}, Landroid/widget/TextView;->setMaxLines(I)V
+    const/4 v4, 0x0
+    invoke-virtual {v1, v4}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
+    const/16 v4, 0x13
+    invoke-virtual {v1, v4}, Landroid/widget/TextView;->setGravity(I)V
+    const/high16 v4, 0x41400000    # 12.0f
+    invoke-virtual {v1, v4}, Landroid/widget/TextView;->setTextSize(F)V
+    sget-object v4, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
+    invoke-virtual {v1, v4}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+    const/4 v4, -0x1
+    invoke-virtual {v1, v4}, Landroid/widget/TextView;->setTextColor(I)V
+    :try_end_count_style
+    .catch Ljava/lang/Throwable; {:try_start_count_style .. :try_end_count_style} :catch_count_style
+    :catch_count_style
     move-exception v4
     :apply_done
     return-void

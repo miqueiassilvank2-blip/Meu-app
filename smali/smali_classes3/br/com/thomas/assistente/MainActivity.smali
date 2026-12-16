@@ -116425,6 +116425,7 @@
 
     .line 2231
     :cond_a
+    invoke-direct/range {p0 .. p0}, Lbr/com/thomas/assistente/MainActivity;->styleBarNow()V
     return-void
 .end method
 
