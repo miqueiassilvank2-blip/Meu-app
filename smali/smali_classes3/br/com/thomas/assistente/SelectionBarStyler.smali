@@ -101,7 +101,7 @@
     :catch_all_transform
     move-exception v4
     :adjust_count
-    if-eqz v1, :apply_done
+    if-eqz v1, :adjust_hide
     :try_start_count
     invoke-virtual {v1}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
     move-result-object v4
@@ -159,6 +159,71 @@
     .catch Ljava/lang/Throwable; {:try_start_count_style .. :try_end_count_style} :catch_count_style
     :catch_count_style
     move-exception v4
+    :adjust_hide
+    const/4 v3, 0x0
+    :scan_hide
+    invoke-virtual {p0}, Landroid/view/ViewGroup;->getChildCount()I
+    move-result v4
+    if-ge v3, v4, :hide_done
+    invoke-virtual {p0, v3}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+    move-result-object v4
+    instance-of v5, v4, Landroid/widget/ImageView;
+    if-eqz v5, :scan_hide_next
+    move-object v5, v4
+    check-cast v5, Landroid/widget/ImageView;
+    invoke-virtual {v5}, Landroid/widget/ImageView;->getContentDescription()Ljava/lang/CharSequence;
+    move-result-object v6
+    if-eqz v6, :scan_hide_next
+    invoke-interface {v6}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
+    move-result-object v6
+    const-string v7, "Ocultar"
+    invoke-virtual {v6, v7}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+    move-result v6
+    if-eqz v6, :scan_hide_next
+    goto :hide_found
+    :scan_hide_next
+    add-int/lit8 v3, v3, 0x1
+    goto :scan_hide
+    :hide_found
+    :try_start_hide_lp
+    invoke-virtual {v5}, Landroid/widget/ImageView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+    move-result-object v4
+    if-eqz v4, :try_end_hide_lp
+    invoke-virtual {v5}, Landroid/widget/ImageView;->getContext()Landroid/content/Context;
+    move-result-object v6
+    invoke-virtual {v6}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+    move-result-object v6
+    invoke-virtual {v6}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+    move-result-object v6
+    iget v6, v6, Landroid/util/DisplayMetrics;->density:F
+    const/high16 v7, 0x42600000    # 56.0f
+    mul-float/2addr v6, v7
+    float-to-int v6, v6
+    iput v6, v4, Landroid/view/ViewGroup$LayoutParams;->height:I
+    invoke-virtual {v5, v4}, Landroid/widget/ImageView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+    :try_end_hide_lp
+    .catch Ljava/lang/Throwable; {:try_start_hide_lp .. :try_end_hide_lp} :catch_hide_lp
+    :catch_hide_lp
+    move-exception v4
+    :try_start_hide_style
+    sget-object v4, Landroid/widget/ImageView$ScaleType;->FIT_CENTER:Landroid/widget/ImageView$ScaleType;
+    invoke-virtual {v5, v4}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
+    invoke-virtual {v5}, Landroid/widget/ImageView;->getContext()Landroid/content/Context;
+    move-result-object v4
+    invoke-virtual {v4}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+    move-result-object v4
+    invoke-virtual {v4}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+    move-result-object v4
+    iget v4, v4, Landroid/util/DisplayMetrics;->density:F
+    const/high16 v6, 0x41400000    # 12.0f
+    mul-float/2addr v4, v6
+    float-to-int v4, v4
+    invoke-virtual {v5, v4, v4, v4, v4}, Landroid/widget/ImageView;->setPadding(IIII)V
+    :try_end_hide_style
+    .catch Ljava/lang/Throwable; {:try_start_hide_style .. :try_end_hide_style} :catch_hide_style
+    :catch_hide_style
+    move-exception v4
+    :hide_done
     :apply_done
     return-void
 .end method
