@@ -135,10 +135,10 @@
     invoke-virtual {v10}, Landroid/widget/ImageView;->getPaddingTop()I
     move-result v9
     invoke-virtual {v10}, Landroid/widget/ImageView;->getPaddingRight()I
-    move-result v10
-    invoke-virtual {v10}, Landroid/widget/ImageView;->getPaddingBottom()I
     move-result v11
-    invoke-virtual {v3, v8, v9, v10, v11}, Landroid/widget/ImageView;->setPadding(IIII)V
+    invoke-virtual {v10}, Landroid/widget/ImageView;->getPaddingBottom()I
+    move-result v6
+    invoke-virtual {v3, v8, v9, v11, v6}, Landroid/widget/ImageView;->setPadding(IIII)V
     invoke-virtual {v3, v7}, Landroid/widget/ImageView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
     :style_done
     :try_end_style

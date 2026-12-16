@@ -59189,7 +59189,7 @@
 
     :cond_1b
     invoke-virtual {v0, v4}, Landroid/widget/LinearLayout;->setVisibility(I)V
-    invoke-direct {v1}, Lbr/com/thomas/assistente/MainActivity;->styleBarNow()V
+    invoke-direct/range {p0 .. p0}, Lbr/com/thomas/assistente/MainActivity;->styleBarNow()V
 
     .line 2184
     :cond_1c
