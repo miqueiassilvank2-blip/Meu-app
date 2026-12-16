@@ -113,10 +113,6 @@
     if-eqz v2, :style_done
     const/high16 v5, 0x41300000    # 11.0f
     invoke-virtual {v2, v5}, Landroid/widget/TextView;->setTextSize(F)V
-    const/4 v5, 0x1
-    invoke-virtual {v2, v5}, Landroid/widget/TextView;->setSingleLine(Z)V
-    const/16 v5, 0x11
-    invoke-virtual {v2, v5}, Landroid/widget/TextView;->setGravity(I)V
     const v5, -0xe30095
     invoke-virtual {v2, v5}, Landroid/widget/TextView;->setTextColor(I)V
     if-eqz v3, :style_done
@@ -125,16 +121,15 @@
     move-result-object v5
     if-eqz v5, :style_done
     iget v6, v5, Landroid/view/ViewGroup$LayoutParams;->height:I
-    iget v7, v5, Landroid/view/ViewGroup$LayoutParams;->width:I
-    new-instance v8, Landroid/widget/LinearLayout$LayoutParams;
+    invoke-virtual {v2}, Landroid/widget/TextView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+    move-result-object v7
+    if-eqz v7, :style_done
+    iput v6, v7, Landroid/view/ViewGroup$LayoutParams;->height:I
+    invoke-virtual {v2, v7}, Landroid/widget/TextView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+    new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
+    const/4 v8, 0x0
     const/high16 v9, 0x3f800000    # 1.0f
-    invoke-direct {v8, v7, v6, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
-    invoke-virtual {v2, v8}, Landroid/widget/TextView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
-    const/4 v7, 0x0
-    invoke-virtual {v2, v7}, Landroid/widget/TextView;->setTranslationY(F)V
-    const v7, 0x3f4ccccd    # 0.8f
-    invoke-virtual {v2, v7}, Landroid/widget/TextView;->setScaleX(F)V
-    invoke-virtual {v2, v7}, Landroid/widget/TextView;->setScaleY(F)V
+    invoke-direct {v7, v8, v6, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
     invoke-virtual {v10}, Landroid/widget/ImageView;->getPaddingLeft()I
     move-result v8
     invoke-virtual {v10}, Landroid/widget/ImageView;->getPaddingTop()I
@@ -143,11 +138,6 @@
     move-result v11
     invoke-virtual {v10}, Landroid/widget/ImageView;->getPaddingBottom()I
     move-result v6
-    invoke-virtual {v2, v8, v9, v11, v6}, Landroid/widget/TextView;->setPadding(IIII)V
-    new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
-    const/4 v8, 0x0
-    const/high16 v9, 0x3f800000    # 1.0f
-    invoke-direct {v7, v8, v6, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
     invoke-virtual {v3, v8, v9, v11, v6}, Landroid/widget/ImageView;->setPadding(IIII)V
     invoke-virtual {v3, v7}, Landroid/widget/ImageView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
     :style_done
