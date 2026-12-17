@@ -93,6 +93,14 @@
     :try_start_all_transform
     const/4 v4, 0x0
     invoke-virtual {v2, v4}, Landroid/view/View;->setTranslationY(F)V
+    const/4 v4, 0x0
+    invoke-virtual {v2, v4}, Landroid/widget/TextView;->setSingleLine(Z)V
+    const/4 v4, 0x2
+    invoke-virtual {v2, v4}, Landroid/widget/TextView;->setMaxLines(I)V
+    const/high16 v4, 0x41200000    # 10.0f
+    invoke-virtual {v2, v4}, Landroid/widget/TextView;->setTextSize(F)V
+    const/16 v4, 0x11
+    invoke-virtual {v2, v4}, Landroid/widget/TextView;->setGravity(I)V
     const v4, 0x3f4ccccd    # 0.8f
     invoke-virtual {v2, v4}, Landroid/view/View;->setScaleX(F)V
     invoke-virtual {v2, v4}, Landroid/view/View;->setScaleY(F)V
@@ -219,6 +227,9 @@
     mul-float/2addr v4, v6
     float-to-int v4, v4
     invoke-virtual {v5, v4, v4, v4, v4}, Landroid/widget/ImageView;->setPadding(IIII)V
+    const v4, 0x3f333333    # 0.7f
+    invoke-virtual {v5, v4}, Landroid/view/View;->setScaleX(F)V
+    invoke-virtual {v5, v4}, Landroid/view/View;->setScaleY(F)V
     :try_end_hide_style
     .catch Ljava/lang/Throwable; {:try_start_hide_style .. :try_end_hide_style} :catch_hide_style
     :catch_hide_style
