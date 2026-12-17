@@ -40604,59 +40604,56 @@
 .end method
 
 .method private static final reloadTracks$lambda$366(Lbr/com/thomas/assistente/MainActivity;)V
-    .locals 4
+    .locals 5
     .param p0, "this$0"    # Lbr/com/thomas/assistente/MainActivity;
 
     .line 2113
+    move-object v2, p0
+    check-cast v2, Landroid/content/Context;
+    sget-object v0, Lbr/com/thomas/assistente/LibraryCache;->INSTANCE:Lbr/com/thomas/assistente/LibraryCache;
+    invoke-virtual {v0, v2}, Lbr/com/thomas/assistente/LibraryCache;->read(Landroid/content/Context;)Ljava/util/List;
+    move-result-object v4
+    move-object v1, v4
+    check-cast v1, Ljava/util/Collection;
+    invoke-interface {v1}, Ljava/util/Collection;->isEmpty()Z
+    move-result v1
+    if-nez v1, :cond_0
+    new-instance v1, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda37;
+    invoke-direct {v1, p0, v4}, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda37;-><init>(Lbr/com/thomas/assistente/MainActivity;Ljava/util/List;)V
+    invoke-virtual {p0, v1}, Lbr/com/thomas/assistente/MainActivity;->runOnUiThread(Ljava/lang/Runnable;)V
+    :cond_0
     sget-object v0, Lbr/com/thomas/assistente/MusicLibrary;->INSTANCE:Lbr/com/thomas/assistente/MusicLibrary;
-
-    move-object v1, p0
-
-    check-cast v1, Landroid/content/Context;
-
-    invoke-virtual {v0, v1}, Lbr/com/thomas/assistente/MusicLibrary;->load(Landroid/content/Context;)Ljava/util/List;
-
+    invoke-virtual {v0, v2}, Lbr/com/thomas/assistente/MusicLibrary;->load(Landroid/content/Context;)Ljava/util/List;
     move-result-object v0
-
     .local v0, "found":Ljava/util/List;
     move-object v1, v0
-
     check-cast v1, Ljava/util/Collection;
-
     invoke-interface {v1}, Ljava/util/Collection;->isEmpty()Z
-
     move-result v1
-
-    if-nez v1, :cond_0
-
+    if-nez v1, :cond_1
+    sget-object v1, Lbr/com/thomas/assistente/LibraryCache;->INSTANCE:Lbr/com/thomas/assistente/LibraryCache;
+    invoke-virtual {v1, v2, v0}, Lbr/com/thomas/assistente/LibraryCache;->write(Landroid/content/Context;Ljava/util/List;)V
     sget-object v1, Lbr/com/thomas/assistente/DownloadedCoverStore;->INSTANCE:Lbr/com/thomas/assistente/DownloadedCoverStore;
-
-    move-object v2, p0
-
-    check-cast v2, Landroid/content/Context;
-
     invoke-virtual {v1, v2}, Lbr/com/thomas/assistente/DownloadedCoverStore;->migrate(Landroid/content/Context;)V
-
-    :cond_0
+    new-instance v1, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda37;
+    invoke-direct {v1, p0, v0}, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda37;-><init>(Lbr/com/thomas/assistente/MainActivity;Ljava/util/List;)V
+    invoke-virtual {p0, v1}, Lbr/com/thomas/assistente/MainActivity;->runOnUiThread(Ljava/lang/Runnable;)V
+    return-void
+    :cond_1
+    move-object v1, v4
+    check-cast v1, Ljava/util/Collection;
+    invoke-interface {v1}, Ljava/util/Collection;->isEmpty()Z
+    move-result v1
+    if-eqz v1, :cond_2
     sget-object v1, Lbr/com/thomas/assistente/DownloadedCoverStore;->INSTANCE:Lbr/com/thomas/assistente/DownloadedCoverStore;
-
-    move-object v2, p0
-
-    check-cast v2, Landroid/content/Context;
-
     new-instance v3, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda36;
-
     invoke-direct {v3, p0}, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda36;-><init>(Lbr/com/thomas/assistente/MainActivity;)V
-
     invoke-virtual {v1, v2, v3}, Lbr/com/thomas/assistente/DownloadedCoverStore;->recoverIfEmpty(Landroid/content/Context;Lkotlin/jvm/functions/Function4;)V
-
+    :cond_2
     .line 2135
     new-instance v1, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda37;
-
     invoke-direct {v1, p0, v0}, Lbr/com/thomas/assistente/MainActivity$$ExternalSyntheticLambda37;-><init>(Lbr/com/thomas/assistente/MainActivity;Ljava/util/List;)V
-
     invoke-virtual {p0, v1}, Lbr/com/thomas/assistente/MainActivity;->runOnUiThread(Ljava/lang/Runnable;)V
-
     .line 2153
     return-void
 .end method
